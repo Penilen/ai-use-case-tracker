@@ -1,6 +1,8 @@
 # AI Use-Case Tracker roadmap
 
-**Current phase — 00 · Project Planning & Setup**
+**Current phase — 01 · Database & Security**
+
+Phase 00 — Project Planning & Setup is complete. Phase 01 covers Step 3 on `feature/database-security`.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -19,15 +21,20 @@ The numbered steps follow the Academy specification's suggested order. Checked i
 - [x] Run lint and production build checks successfully.
 - [x] Visually verify the placeholder page.
 - [x] Configure `.gitignore` and commit `.env.example`.
-- [ ] Open the initial setup pull request from `chore/project-setup` to `main`.
-- [ ] Merge the setup pull request after approval.
+- [x] Open the initial setup pull request (#1) from `chore/project-setup` to `main`.
+- [x] Merge PR #1 into `main` at `3c2bec6`.
 
 ## 3. Plan and migrate the database
 
-- [ ] Design the `departments`, `profiles` and `use_cases` tables, relationships and constraints.
-- [ ] Plan triggers and row-level security (RLS) policies to enforce ownership, role and review restrictions.
-- [ ] Write SQL migrations in `supabase/migrations/` and execute them in Supabase.
+- [x] Design the `departments`, `profiles` and `use_cases` tables, relationships and constraints.
+- [x] Approve the [database and security plan](AGENTS.md#database), including six RLS policies, restricted grants and three triggers.
+- [ ] Inspect the hosted Supabase database before executing any migrations.
+- [ ] Write and review the five planned migrations in `supabase/migrations/`.
+- [ ] Apply the migrations in order in the Supabase SQL Editor.
+- [ ] Verify the schema, five departments, functions, triggers, grants and six RLS policies.
+- [ ] Verify automatic employee profile creation and rejection of invalid registration data.
 - [ ] Test allowed and denied operations directly through the Supabase Data API.
+- [ ] Remove temporary test submissions and accounts and record verification results.
 
 ## 4. Implement authentication and deploy
 

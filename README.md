@@ -4,7 +4,9 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 ## Current status
 
-**Phase 00 — Project Planning & Setup.** The local app displays a Tailwind-styled placeholder with the message “Project setup successful”. The placeholder has been visually verified, and lint and production build checks have passed.
+**Phase 01 — Database & Security** is current. The [database and security design](AGENTS.md#database) is approved. Hosted database inspection, migration creation and execution, and authorization testing are pending.
+
+Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`. The local app displays a Tailwind-styled placeholder with the message “Project setup successful”. The placeholder has been visually verified, and lint and production build checks have passed.
 
 A Supabase Free project exists with email confirmation disabled. The frontend does not yet connect to Supabase. Authentication, database integration, use case management, manager review, analytics and deployment are pending. See the [project roadmap](PROJECT_ROADMAP.md) for progress and next steps.
 

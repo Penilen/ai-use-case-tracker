@@ -40,6 +40,8 @@ package.json
 
 ## Database
 
+The Phase 01 design is approved. Implementation and verification are pending. Use exactly three application tables in `public`.
+
 | Required table | Purpose and relationships |
 | --- | --- |
 | `departments` | Stores departments referenced by profiles and use cases. |
@@ -53,16 +55,38 @@ package.json
 | `use_cases.user_id` | `profiles.id` |
 | `use_cases.department_id` | `departments.id` |
 
+Use UUID primary keys. Generate department and use case IDs with `gen_random_uuid()`. Reuse the Auth UUID for profiles. Cascade deletion from Auth to profiles and restrict deletion on the other three foreign keys. A user's department and a use case's department are independent.
+
+All columns are required except `manager_comment`. Use UUIDs for foreign keys, `timestamptz` with a `now()` default for timestamps, `numeric` for weekly hours and text for the remaining fields.
+
+- `departments` — `id`, unique `name`.
+- `profiles` — `id`, `full_name`, `department_id`, `role` (default `employee`), `created_at`.
+- `use_cases` — `id`, `user_id`, `title`, `problem`, `ai_tool`, `department_id`, `hours_saved_per_week`, `status` (default `Idea`), `manager_comment` (default NULL), `created_at`, `updated_at`.
+
+Require at least one non-whitespace character in `name`, `full_name`, `title` and `problem`. Reject empty strings and whitespace-only input, including tabs and newlines. Weekly hours must be finite and non-negative. Allow zero and fractions, and reject NaN and both infinities.
+
 Enforce these allowed values in the database and preserve their capitalization.
 
 - Roles — `employee`, `manager`
 - Statuses — `Idea`, `Testing`, `In use`, `Rejected`
 - AI tools — `ChatGPT`, `Claude`, `Copilot`, `Gemini`, `Other`
 
+### Planned migrations
+
+Before executing any migration, inspect the hosted Supabase project. Confirm the target, PostgreSQL version, existing Auth users, database objects, exposed schemas, ownership and effective privileges. Resolve conflicts and identify any users needing profiles before enabling registration triggers.
+
+Use timestamped files in `supabase/migrations/` in the following order. Apply each in a transaction and record its verification results.
+
+1. `<timestamp>_create_application_schema.sql` — Create the private function schema and public tables with constraints. Enable RLS and revoke broad grants immediately. Index both department foreign keys and `use_cases(user_id, created_at DESC)`.
+2. `<timestamp>_seed_departments.sql` — Seed Sales, Marketing, Finance, HR and IT without duplicates. Leave demo use cases for Step 9.
+3. `<timestamp>_create_security_functions.sql` — Define the four private functions below and restrict their privileges.
+4. `<timestamp>_create_application_triggers.sql` — Attach the profile creation, use case validation and timestamp triggers.
+5. `<timestamp>_configure_access_policies.sql` — Create exactly six RLS policies and grant only the required access.
+
 ## Security Rules
 
 - Enable row-level security (RLS) on every application table. Never rely on frontend restrictions for authorization.
-- All authenticated users can read `departments`.
+- Anonymous and authenticated users can read departments for registration. Anonymous users have no access to profiles or use cases. Application users cannot write directly to departments or profiles.
 - Every new use case starts with `status` set to `Idea` and no manager comment, including submissions by managers.
 - Employees can create, read, update and delete only their own use cases. They cannot set or change `status` or `manager_comment`.
 - Managers can read all use cases and update the review fields `status` and `manager_comment`. On their own use cases, they also have all employee CRUD permissions.
@@ -75,6 +99,29 @@ Enforce these allowed values in the database and preserve their capitalization.
 - The frontend must use only the Supabase anon or publishable key. Never store the `service_role` key in frontend code, the repository or Netlify environment variables.
 - Never expose `service_role` keys or other secrets in client code, build output, logs or version control.
 - Test authorization directly through the Supabase Data API. Verify allowed operations and attempts to bypass restrictions on row access, ownership, roles and review fields.
+
+### Approved RLS policies
+
+Each row represents one planned policy. Use the authenticated UUID for ownership checks and `private.is_manager()` for manager checks.
+
+| Table | Operation | Roles | Row access |
+| --- | --- | --- | --- |
+| `departments` | SELECT | `anon`, `authenticated` | All departments |
+| `profiles` | SELECT | `authenticated` | Own profile or manager |
+| `use_cases` | SELECT | `authenticated` | Owner or manager |
+| `use_cases` | INSERT | `authenticated` | Caller must be the new owner |
+| `use_cases` | UPDATE | `authenticated` | Owner or manager for both existing and resulting rows |
+| `use_cases` | DELETE | `authenticated` | Owner only |
+
+### Grants, functions and triggers
+
+- Revoke broad table grants before granting column access. For use cases, allow authenticated users to select and delete subject to RLS. Limit inserts to `user_id` and the business fields (`title`, `problem`, `ai_tool`, `department_id`, `hours_saved_per_week`). Limit updates to business and review fields, with the trigger enforcing the caller's permissions.
+- Keep `private` outside the Data API's exposed schemas. Deny application roles schema creation rights. Revoke default function execution from `PUBLIC`, `anon` and `authenticated`. Grant `authenticated` only the required schema usage and execution of `private.is_manager()`. Trigger functions need no direct application execution grants.
+- Use trusted owners, an empty `search_path` and fully qualified references for both `SECURITY DEFINER` functions. Verify their owners can perform the required operations.
+- `private.handle_new_user()` runs as definer after insertion into `auth.users`. Validate the metadata name and department UUID, require an existing department and create the employee profile. Ignore role metadata. Invalid data must abort registration.
+- `private.is_manager()` is a stable, parameterless definer function. Check only the current `auth.uid()` against the stored profile role. Return false without a matching user and profile. Ensure the owner can read profiles without recursively invoking profile RLS.
+- `private.guard_use_case_fields()` runs as invoker before insert or update. Reject invalid initial review values for every author. On update, compare old and new values with `IS DISTINCT FROM`. Protect `id`, `user_id`, `created_at` and `updated_at`. Reject unauthorized changes with `RAISE EXCEPTION`, including mixed permitted and forbidden edits. Do not add an administrative bypass or treat missing identity as privileged.
+- `private.set_updated_at()` runs as invoker before update, after the guard. Set `updated_at` from the database clock.
 
 ## Coding Rules
 
@@ -119,6 +166,8 @@ Keep `AGENTS.md` and `PROJECT_ROADMAP.md` updated as the project evolves. Store 
 
 ## Current Scope
 
-Phase 00 — Project Planning & Setup. The setup branch is `chore/project-setup`.
+Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`.
 
-Prioritize mandatory requirements over optional features and visual polish. Consult `PROJECT_ROADMAP.md` once it exists and follow the scope of the current approved task.
+The current phase is Phase 01 — Database & Security on `feature/database-security`.
+
+Prioritize mandatory requirements over optional features and visual polish. Consult `PROJECT_ROADMAP.md` and follow the scope of the current approved task.
