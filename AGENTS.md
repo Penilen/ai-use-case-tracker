@@ -87,15 +87,15 @@ Enforce these allowed values in the database and preserve their capitalization.
 
 ## Development Commands
 
-These planned commands will become available after project initialization. They have not been tested.
+Setup was verified with Node.js 26.14.0 and npm 11.21.3. Run commands from the repository root.
 
-| Task | Command |
-| --- | --- |
-| Install dependencies | `npm install` |
-| Start the development server | `npm run dev` |
-| Run lint checks | `npm run lint` |
-| Create a production build | `npm run build` |
-| Preview the production build | `npm run preview` |
+| Task | Command | Setup verification |
+| --- | --- | --- |
+| Install dependencies | `npm install` | Dependencies installed and verified with `npm ls --depth=0` |
+| Start the development server | `npm run dev` | Verified with `-- --host 127.0.0.1` (HTTP 200) |
+| Run lint checks | `npm run lint` | Passed |
+| Create a production build | `npm run build` | Passed |
+| Preview the production build | `npm run preview` | Available after building, unverified |
 
 ## Git Workflow
 
