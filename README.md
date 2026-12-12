@@ -1,2 +1,52 @@
-# ai-use-case-tracker
-AI Use-Case Tracker
+# AI Use-Case Tracker
+
+AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is to help employees document how they use AI at work and help managers assess how much time those uses save each week.
+
+## Current status
+
+**Phase 00 — Project Planning & Setup.** The local app displays a Tailwind-styled placeholder with the message “Project setup successful”. The placeholder has been visually verified, and lint and production build checks have passed.
+
+A Supabase Free project exists with email confirmation disabled. The frontend does not yet connect to Supabase. Authentication, database integration, use case management, manager review, analytics and deployment are pending. See the [project roadmap](PROJECT_ROADMAP.md) for progress and next steps.
+
+## Planned functionality
+
+- **Employees** will create, view, edit and delete their own AI use cases and see each submission's review status and manager comment.
+- **Managers** will review and filter all submissions, change statuses, leave comments and analyze weekly time savings. They will also manage their own submissions. On other employees' submissions, they will only be able to edit the status and manager comment.
+
+## Technology stack
+
+| Area | Installed packages |
+| --- | --- |
+| Frontend | React and React DOM 19.3.1, TypeScript 7.0.2 |
+| Development and build | Vite 8.4.2, `@vitejs/plugin-react` 6.3.1 |
+| Styling | Tailwind CSS and `@tailwindcss/vite` 4.3.5 |
+| Linting | Oxlint 1.97.0 |
+| Installed for future integration | `react-router` 8.5.4, `@supabase/supabase-js` 2.120.0 |
+
+## Local development
+
+Setup was verified with Node.js 26.14.0 and npm 11.21.3. From the repository root, install dependencies and start Vite.
+
+```sh
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. The placeholder runs without environment variables.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check the source with Oxlint. |
+| `npm run build` | Run TypeScript checks and build the app into `dist/`. |
+| `npm run preview` | Serve an existing production build locally. This command is unverified. |
+
+## Environment variables
+
+For the planned Supabase integration, copy [`.env.example`](.env.example) to `.env.local` and supply the following values.
+
+| Variable | Value |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon or publishable key |
+
+Keep `.env.local` out of version control. Use only public client values in `VITE_` variables. Never put a `service_role` key in the frontend, repository or Netlify environment variables.
