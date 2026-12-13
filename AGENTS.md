@@ -40,7 +40,7 @@ package.json
 
 ## Database
 
-The Phase 01 design is approved. Implementation and verification are pending. Use exactly three application tables in `public`.
+The Phase 01 database design has been implemented and verified. Use exactly three application tables in `public`.
 
 | Required table | Purpose and relationships |
 | --- | --- |
@@ -71,7 +71,7 @@ Enforce these allowed values in the database and preserve their capitalization.
 - Statuses — `Idea`, `Testing`, `In use`, `Rejected`
 - AI tools — `ChatGPT`, `Claude`, `Copilot`, `Gemini`, `Other`
 
-### Planned migrations
+### Applied Phase 01 migrations
 
 Before executing any migration, inspect the hosted Supabase project. Confirm the target, PostgreSQL version, existing Auth users, database objects, exposed schemas, ownership and effective privileges. Resolve conflicts and identify any users needing profiles before enabling registration triggers.
 
@@ -102,7 +102,7 @@ Use timestamped files in `supabase/migrations/` in the following order. Apply ea
 
 ### Approved RLS policies
 
-Each row represents one planned policy. Use the authenticated UUID for ownership checks and `private.is_manager()` for manager checks.
+Each row represents one implemented policy. Use the authenticated UUID for ownership checks and `private.is_manager()` for manager checks.
 
 | Table | Operation | Roles | Row access |
 | --- | --- | --- | --- |
@@ -168,6 +168,8 @@ Keep `AGENTS.md` and `PROJECT_ROADMAP.md` updated as the project evolves. Store 
 
 Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`.
 
-The current phase is Phase 01 — Database & Security on `feature/database-security`.
+Phase 01 — Database & Security is complete. PR #2 merged `feature/database-security` into `main` at `c8a5cb7`, completing Task 01.11.
+
+Phase 02 — Authentication has not started.
 
 Prioritize mandatory requirements over optional features and visual polish. Consult `PROJECT_ROADMAP.md` and follow the scope of the current approved task.
