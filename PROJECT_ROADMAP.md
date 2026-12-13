@@ -2,7 +2,7 @@
 
 **Phase 01 — Database & Security is complete.**
 
-Phase 00 — Project Planning & Setup is complete. Phase 02 — Authentication has not started.
+Phase 00 — Project Planning & Setup is complete. Phase 02 remains open. Authentication implementation is next.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -44,6 +44,7 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 ## 4. Implement authentication and deploy
 
+- [x] Task 02.0 — Impeccable Setup & Visual Design Foundation. The product owner approved [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).
 - [ ] Integrate Supabase Auth on `feature/auth`.
 - [ ] Implement email/password sign-up and login, plus logout.
 - [ ] Redirect unauthenticated users who visit protected routes to the login page.
@@ -77,7 +78,7 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 ## 8. Build the analytics dashboard with a custom Codex skill
 
-- [ ] Create a reusable Codex skill under `.agents/skills/`.
+- [ ] Create the mandatory original, reusable Phase 06 Codex skill under `.agents/skills/`. Impeccable cannot fulfill this requirement.
 - [ ] Use the skill at least once during development of the manager dashboard.
 - [ ] Commit the skill to the repository.
 - [ ] Show total weekly hours saved, counting only use cases with status `In use`.

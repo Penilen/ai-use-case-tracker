@@ -61,3 +61,21 @@ For the planned Supabase integration, copy [`.env.example`](.env.example) to `.e
 | `VITE_SUPABASE_ANON_KEY` | Supabase anon or publishable key |
 
 Keep `.env.local` out of version control. Use only public client values in `VITE_` variables. Never put a `service_role` key in the frontend, repository or Netlify environment variables.
+
+## Optional Design Tooling
+
+[Impeccable](https://impeccable.style) is an optional development tool. The application has no dependency on it. The security review covered skill `4.13.11` and native engine `0.1.46` from the [official repository](https://github.com/pbakaus/impeccable).
+
+Run the reviewed command from the project root to install for Codex only, with hooks and telemetry disabled during installation. Keep `DO_NOT_TRACK=1` set for subsequent use.
+
+```sh
+CI=1 DO_NOT_TRACK=1 IMPECCABLE_CHANNEL=stable \
+npx --yes --ignore-scripts impeccable@4.13.11 \
+install -y --providers=codex --scope=project --no-hooks
+```
+
+The command pins the npm launcher, but the installer resolves the stable skill bundle dynamically. A later install may fetch a different version. The reviewed [4.13.11 release ZIP](https://github.com/pbakaus/impeccable/releases/download/skill-v4.13.11/universal.zip) had the following SHA-256 digest.
+
+```text
+40b0df40318a0ab6be0d5665aa03700ee8e214ac806c8d27a798ada4ceddfcc5
+```

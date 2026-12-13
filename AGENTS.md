@@ -4,6 +4,8 @@
 
 The AI Use-Case Tracker is a secure web application for the Brainster AI Implementers Academy. Employees report AI use cases. Managers review submissions and analyze weekly productivity savings.
 
+Read [PRODUCT.md](PRODUCT.md) for product context, user workflows and scope. Follow [DESIGN.md](DESIGN.md) for Burgundy Forest Editorial UI implementation and accessibility rules. Design guidance does not change functional or security requirements.
+
 ## Technology Stack
 
 - Build the UI with React, TypeScript, Vite, Tailwind CSS and React Router.
@@ -164,12 +166,20 @@ OpenAI Codex is an approved replacement for Claude Code.
 
 Keep `AGENTS.md` and `PROJECT_ROADMAP.md` updated as the project evolves. Store reusable Codex skills under `.agents/skills/`.
 
+### Impeccable
+
+- Follow the original Academy Project Specification and project requirements whenever Impeccable guidance conflicts with them.
+- Use Impeccable only when the user explicitly requests it.
+- Obtain user approval before enabling hooks, using Live Mode or running Impeccable with elevated permissions.
+- Keep telemetry disabled.
+- Phase 06 still requires an original custom Codex skill. Impeccable cannot fulfill that requirement.
+
 ## Current Scope
 
 Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`.
 
 Phase 01 — Database & Security is complete. PR #2 merged `feature/database-security` into `main` at `c8a5cb7`, completing Task 01.11.
 
-Phase 02 — Authentication has not started.
+Task 02.0 — Impeccable Setup & Visual Design Foundation is complete. Phase 02 remains open. Authentication implementation is next.
 
 Prioritize mandatory requirements over optional features and visual polish. Consult `PROJECT_ROADMAP.md` and follow the scope of the current approved task.
