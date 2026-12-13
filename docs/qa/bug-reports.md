@@ -70,13 +70,15 @@ The expanded mobile menu occupies substantial vertical space. Navigation worked 
 
 ### UX-AUTH-001 — Strengthen the Burgundy Forest Editorial identity
 
-**REG-M14** · Initial visual review **Rejected** · Current phase **Provisionally accepted** · Final approval **Deferred to Task 02.6**
+**REG-M14** · Initially rejected, then provisionally accepted. Authentication UI accepted in Tasks 02.6.4–02.6.6. **Open for workspace and navigation review.**
 
 The product owner rejected the registration page’s appearance during the initial Safari inspection. The page looks overly basic and does not sufficiently express the approved [Burgundy Forest Editorial identity](../../DESIGN.md). The owner requests a stronger visual expression of that identity. Track this as design feedback outside functional defect counts.
 
 **Revision** — The approved direction pairs local Manrope and Inter fonts with a compact AI Use-Case Tracker mark, a forest editorial panel and a cream registration workspace. On 13 December 2026 the owner accepted the revision provisionally for development, then reported continued dissatisfaction with the overall composition. Revisit visual cohesion and the custom dropdown proposal in Task 02.6. The two verified defects remain closed.
 
 **Task 02.4 · 13 December 2026 · Chrome Incognito** — The owner could open the department menu and select a department (D01) but found the menu positioning unsatisfactory. Review positioning in Task 02.6 under UX-AUTH-001. The earlier Safari control-height defect remains closed.
+
+**Tasks 02.6.4–02.6.6** — The owner accepted the Hybrid Editorial authentication layout, password feedback and native Department refinement in [V01–V08](test-execution.md#hybrid-editorial-authentication-ui). The D01 positioning concern is addressed for this scope. Platform pickers may differ. Keep sidebar proportions, workspace hierarchy, active navigation and expanded mobile menu height open for later review.
 
 ### UX-AUTH-002 — Clarify registration recovery
 

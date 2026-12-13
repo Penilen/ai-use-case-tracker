@@ -30,6 +30,8 @@ export default function RegistrationForm() {
     return () => controller.abort()
   }, [attempt])
 
+  const completed = checks.filter(check => check.met).length
+  const percentage = (completed / checks.length) * 100
   const ready = !!departments?.length
   const departmentMessage = failed ? 'Could not load departments.'
     : departments === null ? 'Loading departments…'
@@ -119,15 +121,26 @@ export default function RegistrationForm() {
         )}
         {issue && <p role="alert" id={name + '-error'}>{issue}</p>}
         {name === 'password' && (
-          <ul id="password-rules" aria-label="Password requirements" aria-live="polite">
-            {checks.map(({ label, met }) => (
-              <li key={label} className={met ? 'met' : undefined} aria-atomic="true">
-                <span aria-hidden="true">{met ? '✓' : '○'}</span>
-                <span className="sr-only">{met ? 'Met: ' : 'Required: '}</span>
-                {label}
-              </li>
-            ))}
-          </ul>
+          <div className="password-requirements">
+            <div className="requirements-heading">
+              <h2 id="requirements-title">Password requirements</h2>
+              <span aria-hidden="true">{percentage}%</span>
+            </div>
+            <div className="requirements-track" role="progressbar"
+              aria-labelledby="requirements-title" aria-valuenow={percentage}
+              aria-valuetext={`${completed} of ${checks.length} requirements met (${percentage}%)`}>
+              <span style={{ width: `${percentage}%` }} />
+            </div>
+            <ul id="password-rules" aria-labelledby="requirements-title" aria-live="polite">
+              {checks.map(({ label, met }) => (
+                <li key={label} className={met ? 'met' : undefined} aria-atomic="true">
+                  <span aria-hidden="true">{met ? '✓' : '○'}</span>
+                  <span className="sr-only">{met ? 'Met: ' : 'Required: '}</span>
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
     )

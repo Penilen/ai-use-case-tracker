@@ -41,9 +41,9 @@ export default function App() {
       <Route element={<ResolveAuth />}>
         <Route index element={<Home />} />
         <Route element={<SignedOutOnly />}>
-          <Route path="login" element={<AuthLayout title="Sign in"><LoginForm /></AuthLayout>} />
+          <Route path="login" element={<AuthLayout variant="login" title="Sign in"><LoginForm /></AuthLayout>} />
           <Route path="register" element={
-            <AuthLayout title="Create your account" subtitle="Start documenting your AI-powered work.">
+            <AuthLayout variant="register" title="Create your account" subtitle="Start documenting your AI-powered work.">
               <RegistrationForm />
             </AuthLayout>
           } />

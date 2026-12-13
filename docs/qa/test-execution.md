@@ -332,3 +332,32 @@ After the fix, Codex mounted React DOM in Strict Mode with MemoryRouter, a minim
 These **14/14** retests verified the reported behavior. A scheduled profile read does not establish token renewal or manager-only page gating. The five-minute freshness interval and 1.5-second recovery delay are implementation choices. LIFE-S14 checked shared state only. Manager review drafts may be lost when elevated verification unmounts the manager outlet. Revisit with review forms.
 
 **Follow-up** — Task 02.7 covers remaining browser and hosted conditions, extended accessibility and network recovery. Repeat direct Data API authorization regression and coordinate controlled cleanup in Phase 08. Verify Netlify deep links and public repository access after deployment. See the [roadmap](../../PROJECT_ROADMAP.md).
+
+## Hybrid Editorial authentication UI
+
+Tasks 02.6.4–02.6.6 · 13 December 2026 · Local changes based on `859728a`. The product owner approved Direction C and accepted the authentication portion of [UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity). This supersedes the earlier REG-M14 deferral for authentication only.
+
+### Manual browser acceptance
+
+The product owner reported **8/8 passed**. These are scoped acceptance checks, separate from earlier formal case totals.
+
+| ID | Owner check | Result |
+| --- | --- | --- |
+| V01 | Department alignment | PASS |
+| V02 | Department selection | PASS |
+| V03 | Keyboard navigation | PASS |
+| V04 | Password progress | PASS |
+| V05 | Password visibility | PASS |
+| V06 | Mobile registration | PASS |
+| V07 | Safari rendering | PASS |
+| V08 | Validation regression | PASS |
+
+No Safari version, physical-device coverage or screen-reader results were supplied. Safari acceptance does not establish which picker rendered.
+
+### Local evidence
+
+- **Simulations.** All five isolated password rule failures blocked signup. Adding and removing characters exercised 0–100% in 20% steps in both directions. Both visibility controls, confirmation and simulated signup metadata checks passed.
+- **Headless Chrome.** Offline registration and login fixtures with production CSS confirmed the 416px and 512px caps and paired passwords at 959, 960 and 978px. After adding the bar, the ready registration form fit 1366×768. The loading message added 36px of natural scrolling. No horizontal overflow appeared across 11 widths from 320 to 1440px.
+- **Native picker.** Chrome opened an opaque white menu aligned below the trigger at 320, 375, 768, 960 and 1366px. Arrow and Enter selection preserved a synthetic UUID in FormData. Escape dismissed the menu. After correcting flex alignment, screenshots confirmed centered placeholder and selected text in a 48px trigger. Forced colors restored native appearance. Removing enhancement rules simulated fallback and preserved programmatic selection. Fallback keyboard behavior remains unconfirmed.
+
+Keep workspace and navigation review, zoom, assistive technology, password managers and extended lifecycle verification open. No new hosted authentication tests were performed during consolidation.

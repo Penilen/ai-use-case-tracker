@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react'
 import ProductName from '../../components/ProductName'
 
-type AuthLayoutProps = { title: string; subtitle?: string; children: ReactNode }
+type AuthLayoutProps = {
+  variant?: 'login' | 'register'
+  title: string
+  subtitle?: string
+  children: ReactNode
+}
 
-export default function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
+export default function AuthLayout({ variant, title, subtitle, children }: AuthLayoutProps) {
   return (
     <main className="auth">
       <header className="auth-brand">
@@ -15,12 +20,12 @@ export default function AuthLayout({ title, subtitle, children }: AuthLayoutProp
           </p>
         </div>
         <ol className="brand-steps">
-          <li><span>01</span> — Document</li>
-          <li><span>02</span> — Evaluate</li>
-          <li><span>03</span> — Measure</li>
+          <li><span>01</span> Document</li>
+          <li><span>02</span> Evaluate</li>
+          <li><span>03</span> Measure</li>
         </ol>
       </header>
-      <section className="auth-workspace" aria-labelledby="title">
+      <section className="auth-workspace" data-variant={variant} aria-labelledby="title">
         <h1 id="title">{title}</h1>
         {subtitle && <p className="auth-subtitle">{subtitle}</p>}
         {children}
