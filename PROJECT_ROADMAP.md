@@ -2,7 +2,7 @@
 
 **Phase 01 — Database & Security is complete.**
 
-Phase 00 — Project Planning & Setup is complete. Phase 02 remains open. Authentication implementation is next.
+Phase 00 — Project Planning & Setup is complete. Phase 02 remains open. Authentication forms are next.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -46,7 +46,8 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 - [x] Task 02.0 — Impeccable Setup & Visual Design Foundation. The product owner approved [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).
 - [x] Task 02.1 — Supabase Client Integration. Validate public configuration and verify anonymous department access with a read-only request.
-- [ ] Integrate Supabase Auth on `feature/auth`.
+- [x] Task 02.2 — Authentication State & Profile Management. Mount the shared provider and synchronize sessions with database profiles.
+- [ ] Verify authenticated profile loading, refresh and sign-out against hosted Supabase on `feature/auth`.
 - [ ] Implement email/password sign-up and login, plus logout.
 - [ ] Redirect unauthenticated users who visit protected routes to the login page.
 - [ ] Add `public/_redirects` containing the single line `/* /index.html 200` for SPA routing.

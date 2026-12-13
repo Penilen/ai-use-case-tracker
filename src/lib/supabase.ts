@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 
+// Vite embeds these values in the browser bundle, so only public keys belong here.
 const url = import.meta.env.VITE_SUPABASE_URL?.trim()
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
 
@@ -15,6 +16,7 @@ if (!projectRef) {
 function isPublicKey(value: string, ref: string): boolean {
   if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(value)) return true
 
+  // Legacy anon keys are JWTs whose project reference must match the configured URL.
   const parts = value.split('.')
   if (parts.length !== 3 || parts.some(part => !part)) return false
 
