@@ -45,6 +45,7 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 ## 4. Implement authentication and deploy
 
 - [x] Task 02.0 — Impeccable Setup & Visual Design Foundation. The product owner approved [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).
+- [x] Task 02.1 — Supabase Client Integration. Validate public configuration and verify anonymous department access with a read-only request.
 - [ ] Integrate Supabase Auth on `feature/auth`.
 - [ ] Implement email/password sign-up and login, plus logout.
 - [ ] Redirect unauthenticated users who visit protected routes to the login page.

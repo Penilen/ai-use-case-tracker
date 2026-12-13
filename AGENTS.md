@@ -180,6 +180,6 @@ Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `
 
 Phase 01 — Database & Security is complete. PR #2 merged `feature/database-security` into `main` at `c8a5cb7`, completing Task 01.11.
 
-Task 02.0 — Impeccable Setup & Visual Design Foundation is complete. Phase 02 remains open. Authentication implementation is next.
+Task 02.0 — Impeccable Setup & Visual Design Foundation is complete. Task 02.1 — Supabase Client Integration is complete. Import the shared client from `src/lib/supabase.ts`. Phase 02 remains open. Authentication implementation is next.
 
 Prioritize mandatory requirements over optional features and visual polish. Consult `PROJECT_ROADMAP.md` and follow the scope of the current approved task.

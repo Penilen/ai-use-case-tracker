@@ -6,7 +6,7 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
-**Phase 02 — Authentication** has not started.
+**Phase 02 — Authentication** is in progress. Task 02.1 added the shared client in `src/lib/supabase.ts`. Authentication flows are pending.
 
 The hosted Supabase database has three application tables, five departments, four security functions, three triggers and six row-level security policies. Structure, ownership and permission checks passed. The private schema is excluded from the Data API.
 
@@ -16,7 +16,7 @@ All five [migrations](supabase/migrations/) were applied manually through the Su
 
 Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`. The local app displays a Tailwind-styled placeholder with the message “Project setup successful”. The placeholder has been visually verified, and lint and production build checks have passed.
 
-The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Frontend authentication and database integration, use case management, manager review, analytics and deployment remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
+The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Frontend authentication, use case management, manager review, analytics and deployment remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
 
 ## Planned functionality
 
@@ -53,7 +53,7 @@ Open the local URL printed by Vite. The placeholder runs without environment var
 
 ## Environment variables
 
-For the planned Supabase integration, copy [`.env.example`](.env.example) to `.env.local` and supply the following values.
+The shared client validates the hosted project URL and public key on import. To configure it, copy [`.env.example`](.env.example) to `.env.local` and supply the following values.
 
 | Variable | Value |
 | --- | --- |
