@@ -29,3 +29,4 @@ dist-ssr
 !.env.example
 
 .agents/skills/impeccable/
+.agents/skills/unslop/

@@ -104,6 +104,10 @@ Keep `.env.local` out of version control. Use only public client values in `VITE
 
 ## Optional Design Tooling
 
+Invoke only the requested skill, one per pass. Use `$impeccable` for design-system or accessibility review and `$unslop` for composition feedback. Both are advisory. See [project rules](AGENTS.md#design-skills). Git ignores these two installations individually so the original Phase 06 skill can be tracked.
+
+### Impeccable
+
 [Impeccable](https://impeccable.style) is an optional development tool. The application has no dependency on it. The security review covered skill `4.13.11` and native engine `0.1.46` from the [official repository](https://github.com/pbakaus/impeccable).
 
 Run the reviewed command from the project root to install for Codex only, with hooks and telemetry disabled during installation. Keep `DO_NOT_TRACK=1` set for subsequent use.
@@ -119,3 +123,97 @@ The command pins the npm launcher, but the installer resolves the stable skill b
 ```text
 40b0df40318a0ab6be0d5665aa03700ee8e214ac806c8d27a798ada4ceddfcc5
 ```
+
+### Unslop (reference only)
+
+[Unslop by Damir Sokolovsky](https://github.com/heydamir/unslop/tree/896748a3220f50b16070b065941d9abba9e9b4f3) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve the attribution, license and modification notice. Script-based snapshots and story videos are unavailable and prohibited. Do not add browser tooling, external services or uploads. Keep the existing Impeccable installation untouched.
+
+For a fresh project-local install, run from the repository root with Python 3, curl and Ruby's standard YAML library. This procedure checks the reviewed archive and its ordered entry types and paths before reading file contents. Stop on any mismatch. It refuses to overwrite an existing installation.
+
+```sh
+(
+set -eu
+rev=896748a3220f50b16070b065941d9abba9e9b4f3
+tmp=$(mktemp -d)
+curl -qfsSL --proto '=https' --proto-redir '=https' \
+  "https://codeload.github.com/heydamir/unslop/tar.gz/$rev" -o "$tmp/source.tar.gz"
+python3 -I - "$tmp/source.tar.gz" "$rev" <<'PY'
+from pathlib import Path
+import hashlib, io, json, os, subprocess, sys, tarfile
+
+rev = sys.argv[2]
+data = Path(sys.argv[1]).read_bytes()
+digest = "8b97df2ddeb7af42a5e175572021e28d18d065327c225e694e86a061e4cd8b8b"
+if hashlib.sha256(data).hexdigest() != digest:
+    sys.exit("Archive checksum mismatch")
+tar = tarfile.open(fileobj=io.BytesIO(data), mode="r:gz")
+entries = tar.getmembers()
+manifest = b"".join(e.type + e.name.encode() + b"\n" for e in entries)
+if hashlib.sha256(manifest).hexdigest() != "f323229fa7f3514d78f473e8cf98be0181e8152f9b9a0315402bac4962d6eb85":
+    sys.exit("Unexpected archive path or type")
+if any(not (e.isdir() or e.isfile()) for e in entries):
+    sys.exit("Links and special files prohibited")
+
+root = "unslop-" + rev + "/"
+base = root + "skills/unslop/"
+files = {}
+for e in entries:
+    if not e.isfile():
+        continue
+    if e.name in [root + n for n in ("README.md", "CITATION.cff", "LICENSE")]:
+        name = e.name[len(root):]
+    elif e.name in (base + "SKILL.md", base + "agents/openai.yaml") or e.name.startswith(base + "references/"):
+        name = e.name[len(base):]
+    else:
+        continue
+    if e.mode & 0o111 or Path(name).is_absolute() or ".." in Path(name).parts:
+        sys.exit("Unsafe member")
+    files[name] = tar.extractfile(e).read()
+
+def parse(data):
+    return json.loads(subprocess.check_output(["ruby", "-ryaml", "-rjson", "-e",
+        "puts JSON.generate(YAML.safe_load(STDIN.read))"], input=data))
+
+key = "agents/openai.yaml"
+original = parse(files[key])
+if list(original) != ["interface"] or b"policy:" in files[key]:
+    sys.exit("Review upstream metadata")
+files[key] += b"policy:\n  allow_implicit_invocation: false\n"
+if parse(files[key]) != dict(original, policy={"allow_implicit_invocation": False}):
+    sys.exit("Invalid policy")
+files["UPSTREAM.md"] = """# Unslop
+
+Created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)).
+[Upstream repository](https://github.com/heydamir/unslop) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Revision: {rev}
+Archive SHA-256: {digest}
+
+This project-local adaptation retains the original instructions, references, license,
+citation and README. It adds this notice and disables implicit invocation in
+agents/openai.yaml. Scripts, tests, examples and Claude integrations are omitted.
+Script-dependent workflows are unavailable and prohibited, including snapshots and
+story videos. Do not install tools, connect external services or upload content.
+Invoke $unslop explicitly and follow the project rules in AGENTS.md.
+No endorsement by the author is implied.
+""".format(rev=rev, digest=digest).encode()
+
+dest = Path(".agents/skills/unslop")
+if len(files) != 18 or any(d.is_symlink() for d in (dest, *dest.parents)):
+    sys.exit("Check inventory and destination")
+os.umask(0o077)
+dest.mkdir(parents=True)
+for name, data in files.items():
+    target = dest / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("xb") as out:
+        out.write(data)
+    if target.read_bytes() != data:
+        sys.exit("Installed file differs")
+PY
+rm "$tmp/source.tar.gz"
+rmdir "$tmp"
+)
+```
+
+Verify both skill paths with `git check-ignore -v`. Check that a future original skill path is not ignored. In Codex, type `$unslop` to check autocomplete without submitting a prompt. Restart the session if the skill is missing. Unslop disables implicit invocation through metadata. Impeccable follows the explicit-only project instruction with its original metadata unchanged.

@@ -167,13 +167,12 @@ OpenAI Codex is an approved replacement for Claude Code.
 
 Keep `AGENTS.md` and `PROJECT_ROADMAP.md` updated as the project evolves. Store reusable Codex skills under `.agents/skills/`.
 
-### Impeccable
+### Design skills
 
-- Follow the original Academy Project Specification and project requirements whenever Impeccable guidance conflicts with them.
-- Use Impeccable only when the user explicitly requests it.
-- Obtain user approval before enabling hooks, using Live Mode or running Impeccable with elevated permissions.
-- Keep telemetry disabled.
-- Phase 06 still requires an original custom Codex skill. Impeccable cannot fulfill that requirement.
+- Invoke `$impeccable` or `$unslop` only when the user explicitly requests that skill. Use one at a time. If both reviews are requested, separate them into distinct passes.
+- Treat recommendations as advisory. Preserve Academy requirements, `PRODUCT.md` and `DESIGN.md` unless the product owner explicitly approves a change. Keep the original Phase 06 custom Codex skill requirement. Neither third-party skill satisfies it.
+- Keep telemetry disabled. Use `DO_NOT_TRACK=1` for Impeccable. Obtain explicit approval before enabling hooks, using Live Mode or requesting elevated access.
+- Unslop is [project-local and reference-only](README.md#unslop-reference-only). Script-dependent workflows are unavailable and prohibited. Do not run bundled scripts, install browser tooling, connect external services or upload screenshots or authenticated content.
 
 ## Current Scope
 

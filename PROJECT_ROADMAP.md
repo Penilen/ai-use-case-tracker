@@ -58,6 +58,8 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] Task 02.5 — Separate initial loading from same-session revalidation and verify the [lifecycle policy](README.md#authentication-lifecycle) locally.
 - [x] Task 02.5 — Complete [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) on 13 December 2026. All 41 routing checks passed. Close BUG-AUTH-002 for refresh and tab-return flicker after nine manager and five employee retests.
 - [x] Commit Task 02.5 after approval.
+- [x] Task 02.6.2 — Install [reference-only Unslop](README.md#unslop-reference-only) locally for explicit use. Verify archive integrity, attribution, metadata and unchanged Impeccable files.
+- [x] Task 02.6.2 complete — The product owner manually verified Codex autocomplete for both `$unslop` and `$impeccable`. Both checks passed.
 - [ ] Task 02.6 — Refine the visual composition, reduce the expanded mobile menu footprint, review department menu positioning and the custom dropdown proposal and obtain final UX-AUTH-001 approval.
 - [ ] Task 02.7 — Complete outstanding manual registration checks, including loading and recovery, duplicate submission, full department UUID comparison, accessibility, password managers and responsive error states.
 - [ ] Task 02.7 — Finish the [manual route matrix](docs/qa/test-execution.md#task-025-routing-and-layout), rapid submissions, network recovery, validation focus, password managers and detailed accessibility. Verify actual token renewal, active manager-page gating, prolonged loading and profile failure recovery.
@@ -92,7 +94,7 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 ## 8. Build the analytics dashboard with a custom Codex skill
 
-- [ ] Create the mandatory original, reusable Phase 06 Codex skill under `.agents/skills/`. Impeccable cannot fulfill this requirement.
+- [ ] Create the mandatory original, reusable Phase 06 Codex skill under `.agents/skills/`. Neither Impeccable nor Unslop fulfills this requirement.
 - [ ] Use the skill at least once during development of the manager dashboard.
 - [ ] Commit the skill to the repository.
 - [ ] Show total weekly hours saved, counting only use cases with status `In use`.
