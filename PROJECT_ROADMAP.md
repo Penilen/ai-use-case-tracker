@@ -1,6 +1,8 @@
 # AI Use-Case Tracker roadmap
 
-**Current phase — 00 · Project Planning & Setup**
+**Current phase — 01 · Database & Security**
+
+Phase 00 — Project Planning & Setup is complete. Phase 01 covers Step 3 on `feature/database-security`.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -19,15 +21,26 @@ The numbered steps follow the Academy specification's suggested order. Checked i
 - [x] Run lint and production build checks successfully.
 - [x] Visually verify the placeholder page.
 - [x] Configure `.gitignore` and commit `.env.example`.
-- [ ] Open the initial setup pull request from `chore/project-setup` to `main`.
-- [ ] Merge the setup pull request after approval.
+- [x] Open the initial setup pull request (#1) from `chore/project-setup` to `main`.
+- [x] Merge PR #1 into `main` at `3c2bec6`.
 
 ## 3. Plan and migrate the database
 
-- [ ] Design the `departments`, `profiles` and `use_cases` tables, relationships and constraints.
-- [ ] Plan triggers and row-level security (RLS) policies to enforce ownership, role and review restrictions.
-- [ ] Write SQL migrations in `supabase/migrations/` and execute them in Supabase.
-- [ ] Test allowed and denied operations directly through the Supabase Data API.
+**Phase 01 — Database & Security.** Tasks 01.01–01.10 are complete. Task 01.11 and phase completion remain pending until the pull request merges.
+
+- [x] Design the `departments`, `profiles` and `use_cases` tables, relationships and constraints.
+- [x] Approve the [database and security plan](AGENTS.md#database), including six RLS policies, restricted grants and three triggers.
+- [x] Inspect the hosted Supabase database before executing any migrations.
+- [x] Write and review all five migrations in `supabase/migrations/`.
+- [x] Apply all five migrations manually in order through the Supabase SQL Editor.
+- [x] Verify three application tables, five departments, four security functions, three triggers and six RLS policies.
+- [x] Verify ownership, table, column and function permissions and exclusion of `private` from the Data API.
+- [x] Verify automatic employee profile creation, all seven invalid signup causes in Auth logs and manual manager promotion.
+- [x] Test allowed and denied operations through the Data API. The [final hosted run](docs/database-security-testing.md#final-hosted-run) recorded 73 PASS, 0 FAIL, 0 BLOCKED.
+- [x] Verify cleanup left 0 Auth users, 0 profiles, 0 use cases and 5 departments.
+- [ ] Task 01.11 — Merge the pull request from `feature/database-security` into `main` and mark Phase 01 complete.
+
+Before using the Supabase CLI, reconcile its migration history with the hosted database. Do not replay the manually applied migrations.
 
 ## 4. Implement authentication and deploy
 
