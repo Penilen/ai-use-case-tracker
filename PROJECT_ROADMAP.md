@@ -26,15 +26,21 @@ The numbered steps follow the Academy specification's suggested order. Checked i
 
 ## 3. Plan and migrate the database
 
+**Phase 01 — Database & Security.** Tasks 01.01–01.10 are complete. Task 01.11 and phase completion remain pending until the pull request merges.
+
 - [x] Design the `departments`, `profiles` and `use_cases` tables, relationships and constraints.
 - [x] Approve the [database and security plan](AGENTS.md#database), including six RLS policies, restricted grants and three triggers.
-- [ ] Inspect the hosted Supabase database before executing any migrations.
-- [ ] Write and review the five planned migrations in `supabase/migrations/`.
-- [ ] Apply the migrations in order in the Supabase SQL Editor.
-- [ ] Verify the schema, five departments, functions, triggers, grants and six RLS policies.
-- [ ] Verify automatic employee profile creation and rejection of invalid registration data.
-- [ ] Test allowed and denied operations directly through the Supabase Data API.
-- [ ] Remove temporary test submissions and accounts and record verification results.
+- [x] Inspect the hosted Supabase database before executing any migrations.
+- [x] Write and review all five migrations in `supabase/migrations/`.
+- [x] Apply all five migrations manually in order through the Supabase SQL Editor.
+- [x] Verify three application tables, five departments, four security functions, three triggers and six RLS policies.
+- [x] Verify ownership, table, column and function permissions and exclusion of `private` from the Data API.
+- [x] Verify automatic employee profile creation, all seven invalid signup causes in Auth logs and manual manager promotion.
+- [x] Test allowed and denied operations through the Data API. The [final hosted run](docs/database-security-testing.md#final-hosted-run) recorded 73 PASS, 0 FAIL, 0 BLOCKED.
+- [x] Verify cleanup left 0 Auth users, 0 profiles, 0 use cases and 5 departments.
+- [ ] Task 01.11 — Merge the pull request from `feature/database-security` into `main` and mark Phase 01 complete.
+
+Before using the Supabase CLI, reconcile its migration history with the hosted database. Do not replay the manually applied migrations.
 
 ## 4. Implement authentication and deploy
 

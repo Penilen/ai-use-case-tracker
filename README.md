@@ -4,11 +4,17 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 ## Current status
 
-**Phase 01 — Database & Security** is current. The [database and security design](AGENTS.md#database) is approved. Hosted database inspection, migration creation and execution, and authorization testing are pending.
+**Phase 01 — Database & Security** is current. Tasks 01.01–01.10 are complete. Task 01.11 and Phase 01 completion await the merge of the database pull request into `main`.
+
+The hosted Supabase database has three application tables, five departments, four security functions, three triggers and six row-level security policies. Structure, ownership and permission checks passed. The private schema is excluded from the Data API.
+
+The [final hosted security run](docs/database-security-testing.md#final-hosted-run) recorded **73 PASS, 0 FAIL, 0 BLOCKED**. Cleanup left 0 Auth users, 0 profiles, 0 use cases and all 5 departments.
+
+All five [migrations](supabase/migrations/) were applied manually through the Supabase SQL Editor. Before using the Supabase CLI, reconcile its migration history with the hosted database to avoid reapplying them.
 
 Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`. The local app displays a Tailwind-styled placeholder with the message “Project setup successful”. The placeholder has been visually verified, and lint and production build checks have passed.
 
-A Supabase Free project exists with email confirmation disabled. The frontend does not yet connect to Supabase. Authentication, database integration, use case management, manager review, analytics and deployment are pending. See the [project roadmap](PROJECT_ROADMAP.md) for progress and next steps.
+The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Frontend authentication and database integration, use case management, manager review, analytics and deployment remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
 
 ## Planned functionality
 
@@ -23,7 +29,8 @@ A Supabase Free project exists with email confirmation disabled. The frontend do
 | Development and build | Vite 8.4.2, `@vitejs/plugin-react` 6.3.1 |
 | Styling | Tailwind CSS and `@tailwindcss/vite` 4.3.5 |
 | Linting | Oxlint 1.97.0 |
-| Installed for future integration | `react-router` 8.5.4, `@supabase/supabase-js` 2.120.0 |
+| Hosted security tests | `@supabase/supabase-js` 2.120.0 |
+| Installed for future routing | `react-router` 8.5.4 |
 
 ## Local development
 
