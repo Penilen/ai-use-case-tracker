@@ -185,6 +185,8 @@ Task 02.0 — Impeccable Setup & Visual Design Foundation is complete. Task 02.1
 
 Task 02.2 — Authentication State & Profile Management is complete. Use `useAuth` from `src/features/auth/AuthContext.ts` for session and profile state. Only a loaded database profile can supply the application role. Phase 02 remains open.
 
-Task 02.3 — Employee Registration is implemented at the application root. Send only `full_name` and `department_id` as sign-up metadata. The database trigger creates the employee profile. Current acceptance checks are complete. The commit is pending. See [registration QA](docs/qa/test-execution.md#current-acceptance) for deferred checks.
+Task 02.3 — Employee Registration is available at `/?view=register`. Send only `full_name` and `department_id` as sign-up metadata. The database trigger creates the employee profile. Current acceptance checks are complete. Committed in `321765a`. See [registration QA](docs/qa/test-execution.md#current-acceptance) for deferred checks.
+
+Task 02.4 — Login and logout are implemented. Signed-out visitors see login at `/`. [Current acceptance](docs/qa/test-execution.md#task-024-login-and-logout) is complete. Extended QA remains open. Keep session and profile changes in AuthProvider.
 
 Prioritize mandatory requirements over optional features and visual polish. Consult `PROJECT_ROADMAP.md` and follow the scope of the current approved task.

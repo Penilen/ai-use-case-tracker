@@ -1,4 +1,8 @@
-# Task 02.3 · Registration execution record
+# Authentication execution record
+
+[Task 02.4 login and logout](#task-024-login-and-logout)
+
+## Task 02.3 · Registration
 
 [UC-AUTH-001](use-cases.md) · [Test cases](test-cases.md)
 
@@ -8,7 +12,7 @@ For a new run, append the date, tester, revision, environment and relevant rows.
 
 ## Current acceptance
 
-**13 December 2026 · Task 02.3 implementation and current acceptance complete · Commit pending.** Phase 02 remains open. The product owner supplied the browser and Dashboard observations. No new hosted tests were run during consolidation.
+**13 December 2026 · Task 02.3 implementation and current acceptance complete · Commit pending at that checkpoint, subsequently committed in `321765a`.** Phase 02 remains open. The product owner supplied the browser and Dashboard observations. No new hosted tests were run during consolidation.
 
 | Latest disposition | Formal IDs (REG- prefix) | Count |
 | --- | --- | ---: |
@@ -179,3 +183,55 @@ Planned only. No automation added.
 | REG-A02 | — | Not Executed | — | — |
 | REG-A03 | — | Not Executed | — | — |
 | REG-A04 | — | Not Executed | — | — |
+
+## Task 02.4 Login and logout
+
+**13 December 2026 · Implementation and current acceptance complete.** Phase 02 remains open. The 15 [formal cases](test-cases.md#task-024--login-and-logout) comprise seven simulated passes and eight manual cases (one Pass, five Partial, two Not Executed). The 26 owner checks are evidence within these cases.
+
+### Local simulations
+
+13 December 2026 · Codex · feature/auth working tree based on `321765a` · Node 26.14.0. [Cases](test-cases.md#task-024--login-and-logout). Local simulations used in-memory Vite transforms, mock hooks, form objects, router targets and Supabase calls. A separate React static render with MemoryRouter verified both link URLs, autofill hints, registration-only password rules and sign-out on profile failure. No browser, real storage or hosted requests. Historical registration results above remain separate.
+
+| Case | Status | Actual result | Evidence | Bug ID |
+| --- | --- | --- | --- | --- |
+| AUTH-S01 | Pass | Invalid input blocked and focused. Short password and spaces preserved. | Handler assertions | — |
+| AUTH-S02 | Pass | One pending call, disabled submit and matching credential messages. | Deferred promise and alert comparison | — |
+| AUTH-S03 | Pass | Rate and network guidance appeared. Retry cleared errors. | Mock responses and exception | — |
+| AUTH-S04 | Pass | Masked, visible, masked with correct names, type and autofill hint. | Rendered props | — |
+| AUTH-S05 | Pass | Both database roles loaded, stale and unsupported roles withheld. Sign out available during lookup. | Provider event and profile mocks | — |
+| AUTH-S06 | Pass | Duplicate blocked. Both failure paths allowed retry. Sign-out cleared session and profile and returned login. | Mock action and provider event | — |
+| AUTH-S07 | Pass | Form selection, links, confirmation guard, metadata and autofill hints matched. | Render and signup assertions | — |
+
+### Manual and hosted results
+
+Product owner · 13 December 2026 · Chrome Incognito. All 26 checks passed after retest. Browser observations cover the interface and navigation. Hosted results come from the owner's Supabase-backed run. No additional hosted requests were made during consolidation.
+
+| Case | Status | Actual result | Evidence | Bug ID |
+| --- | --- | --- | --- | --- |
+| AUTH-M01 | Partial | Employee login, profile readiness and refresh passed. Hosted manager login and refresh Not Executed. | B03–B06, C04, owner screenshot | — |
+| AUTH-M02 | Partial | Field validation passed. Both hosted credential failures showed identical generic messaging. Detailed error associations, focus and absence of network requests Not Executed. | A02–A03, B01–B02 | — |
+| AUTH-M03 | Not Executed | Throttling, simultaneous submits, offline recovery and browser 429 handling remain open. Recovery from incorrect credentials does not cover network failures. | — | — |
+| AUTH-M04 | Partial | Login visibility toggle passed. Keyboard, assistive technology, value retention with autofill and password-manager checks Not Executed. | A04 | — |
+| AUTH-M05 | Pass | Both forms, history and inline recovery navigation worked. Hosted duplicate rejection exercised the generic failure path. Static link inspection confirmed credential-free destinations. | A01, A05–A08, D07 and rendered links | — |
+| AUTH-M06 | Partial | Employee sign-out, refresh, Back, re-login and repeated sign-out passed. Manager logout and rapid repeat clicks under throttling Not Executed. | C01–C05 | — |
+| AUTH-M07 | Not Executed | Profile failure, failed sign-out and recovery remain open. | — | — |
+| AUTH-M08 | Partial | Registration controls, validation, duplicate rejection and recovery link passed. New employee registration succeeded during preparation. Separate stubbed success paths with and without a session Not Executed. | D01–D07 and hosted preparation | — |
+
+### Owner checklist mapping
+
+Each row lists checks in execution order. The mapping uses the existing manual case numbers. No additional formal IDs were created.
+
+| Group | Checks and primary formal case | Final result |
+| --- | --- | --- |
+| A · Browser validation and navigation | A01 default login (M05), A02 required fields and A03 malformed email (M02), A04 password visibility (M04), A05 no signup rules on login, A06 login to registration, A07 registration to login and A08 Back and Forward (M05) | 8/8 Pass |
+| B · Hosted employee login | B01 incorrect password and B02 nonexistent account rejected with matching messages (M02), B03 successful recovery, B04 employee login, B05 profile synchronization and B06 session persisted after refresh (M01) | 6/6 Pass |
+| C · Hosted logout and browser history | C01 sign out, C02 still signed out after refresh, C03 Back did not restore account, C04 sign in again after correction and C05 sign out again (M06) | 5/5 Pass after retest |
+| D · Registration regression | D01 department available and selectable, D02 required fields, D03 dynamic requirements, D04 confirmation mismatch, D05 independent toggles retained values and D06 hosted duplicate rejection (M08), D07 recovery link opened login (M05) | 7/7 Pass |
+
+**B05 evidence** — The owner reported a screenshot showing “You're signed in. Your profile is ready.” Only the status text is recorded.
+
+**Test data and cleanup** — The original designated employee account could not be accessed because its password was uncertain. The owner successfully registered an additional controlled employee and used it for the remaining hosted checks. Retain this account for future QA and include it alongside the four earlier accounts in the cleanup inventory. The Task 02.3 Dashboard counts are historical. No fresh record count was taken during consolidation.
+
+**C04 attempt history** — The first attempt failed with HTTP 400 `invalid_credentials` after an incorrect email alias was entered. Correcting the alias resolved the issue. The C04 login retest and C05 logout passed. This was a test-data issue. No application defect was filed.
+
+**Follow-up** — [UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity) tracks D01 menu positioning for Task 02.6. Task 02.7 covers manager sessions, rapid submissions, network retry, validation focus and request checks, password managers and detailed accessibility. Phase 08 covers isolated rate-limit, logout and profile failure recovery, both signup session outcomes and controlled cleanup. See the [roadmap](../../PROJECT_ROADMAP.md).

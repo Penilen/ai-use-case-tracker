@@ -82,6 +82,13 @@ body {
   --field-focus: rgb(47 93 80 / 14%);
   gap: 8px;
 }
+.auth a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .auth label { font-size: 0.875rem; }
 .auth label, .auth button { font-weight: 600; }
 

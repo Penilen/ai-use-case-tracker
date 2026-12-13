@@ -1,4 +1,4 @@
-# Task 02.3 · Employee Registration
+# Authentication use cases
 
 ## UC-AUTH-001 — Employee Registration
 
@@ -6,7 +6,7 @@
 
 **Preconditions** — The application has public Supabase configuration, email/password signup is enabled and the profile trigger is installed. The main flow assumes a new email, at least one readable department and the Academy setting of email confirmation disabled.
 
-**Trigger** — The employee opens `/` to create an account.
+**Trigger** — The employee chooses **Create account** at `/` or opens `/?view=register`.
 
 ### Main flow
 
@@ -32,3 +32,26 @@
 **Postconditions** — A successful new registration creates one Auth user and one profile with the same ID, the selected department and role `employee`. Only a valid session and loaded profile yield readiness. Local validation failures send no signup request. Registration never grants manager access.
 
 [Cases](test-cases.md) · [Execution record](test-execution.md) · [Prior database checks](../database-security-testing.md#final-hosted-run)
+
+## UC-AUTH-002 — Login
+
+**Actor and trigger** — A signed-out employee or manager opens `/` or follows **Sign in**. Email/password authentication is configured.
+
+1. Enter an existing account’s email and password. Submit once.
+2. The form validates email format and presence of both fields. Supabase receives the original password regardless of current signup rules.
+3. AuthProvider receives the session and loads the matching database profile. Only a verified profile yields account readiness.
+
+**Alternatives** — Invalid input stays local. Credential failures share one message. Connection and rate-limit failures offer recovery. An unavailable or unsupported profile leaves sign-out available without granting access.
+
+**Postcondition** — The session and profile reflect the provider state. Failed login leaves the visitor signed out.
+
+## UC-AUTH-003 — Logout
+
+**Actor and trigger** — A signed-in employee or manager chooses **Sign out**, including while the profile is pending or unavailable.
+
+1. Send one sign-out request and indicate progress.
+2. AuthProvider clears session, user and profile on sign-out. Show login.
+
+**Alternative** — On failure, report the error and allow retry while the session remains active.
+
+**Postcondition** — After success, refreshing the page still shows login.

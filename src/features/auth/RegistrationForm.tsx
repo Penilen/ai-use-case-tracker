@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
+import { Link } from 'react-router'
+import PasswordInput from './PasswordInput'
 import { getDepartments, passwordChecks, register, validate, type Department, type Errors, type Fields } from './registration'
 
 const labels = {
@@ -11,10 +13,9 @@ export default function RegistrationForm() {
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [errors, setErrors] = useState<Errors>({})
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState<React.ReactNode>('')
   const [busy, setBusy] = useState(false)
   const [success, setSuccess] = useState('')
-  const [visible, setVisible] = useState({ password: false, confirm: false })
   const [checks, setChecks] = useState(() => passwordChecks(''))
   const submitting = useRef(false)
 
@@ -74,7 +75,7 @@ export default function RegistrationForm() {
       } else if (error?.status === 429) {
         setMessage('Too many attempts. Wait a few minutes and try again.')
       } else if (error || !data.user) {
-        setMessage('Unable to create an account. If you already have an account, please sign in.')
+        setMessage(<>Unable to create an account. If you already have an account, please <Link to="/">sign in</Link>.</>)
       } else {
         setSuccess(data.session ? 'Account created. Checking your session…'
           : 'Check your email for a confirmation link to finish registration.')
@@ -111,17 +112,8 @@ export default function RegistrationForm() {
             {departments?.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
         ) : name === 'password' || name === 'confirm' ? (
-          <div className="password-control">
-            {/* Keep the same uncontrolled input and autofill hint when toggling visibility. */}
-            <input {...props} type={visible[name] ? 'text' : 'password'} readOnly={busy}
-              onInput={name === 'password' ? event => setChecks(passwordChecks(event.currentTarget.value)) : undefined}
-              autoComplete="new-password" autoCapitalize="none" spellCheck={false} />
-            <button type="button" className="reveal" aria-controls={name}
-              aria-label={`${visible[name] ? 'Hide' : 'Show'} ${name === 'confirm' ? 'confirm password' : 'password'}`}
-              onClick={() => setVisible(current => ({ ...current, [name]: !current[name] }))}>
-              {visible[name] ? 'Hide' : 'Show'}
-            </button>
-          </div>
+          <PasswordInput {...props} readOnly={busy} autoComplete="new-password"
+            onInput={name === 'password' ? event => setChecks(passwordChecks(event.currentTarget.value)) : undefined} />
         ) : (
           <input {...props} type={type} readOnly={busy} autoComplete={type === 'email' ? 'email' : 'name'} />
         )}
@@ -141,7 +133,8 @@ export default function RegistrationForm() {
     )
   }
 
-  if (success) return <p role="status">{success}</p>
+  const signIn = <p>Already have an account? <Link to="/">Sign in</Link></p>
+  if (success) return <><p role="status">{success}</p>{signIn}</>
 
   return (
     <form noValidate onSubmit={submit}>
@@ -162,6 +155,7 @@ export default function RegistrationForm() {
       <button type="submit" disabled={!ready || busy} aria-live="polite">
         {busy ? 'Creating account…' : 'Create account'}
       </button>
+      {!busy && signIn}
     </form>
   )
 }

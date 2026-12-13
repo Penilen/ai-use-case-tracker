@@ -1,6 +1,8 @@
-# Task 02.3 · Registration test cases
+# Authentication test cases
 
-All cases reference [UC-AUTH-001](use-cases.md). Numbers in **Step** refer to its main flow. P0 covers account integrity and core registration. P1 covers input, recovery and usability.
+## Task 02.3 · Registration
+
+Registration cases reference [UC-AUTH-001](use-cases.md). Numbers in **Step** refer to its main flow. P0 covers account integrity and core registration. P1 covers input, recovery and usability.
 
 **Sources** — Academy Project Spec (7 December 2026), Roles, Authentication, Data model and Security. See [account requirements](../../PRODUCT.md#operating-context), [security rules](../../AGENTS.md#security-rules) and [form and accessibility guidance](../../DESIGN.md#components).
 
@@ -101,3 +103,25 @@ Planned integration tests only. Use isolated fixtures, never the hosted project.
 | REG-A04 | 4 | P1 | Mock HTTP 429 | Submit, wait, retry after recovery | Wait guidance, retained input, no automatic retry, one new request on retry. |
 
 [Execution record](test-execution.md)
+
+## Task 02.4 · Login and logout
+
+These cases define full coverage. [Current acceptance](test-execution.md#task-024-login-and-logout) maps owner checks to these IDs. Partial means some expectations remain unverified. L references [UC-AUTH-002](use-cases.md#uc-auth-002--login), O references [UC-AUTH-003](use-cases.md#uc-auth-003--logout) and R references UC-AUTH-001. S cases use mock responses only. M cases require a browser. Use approved existing accounts only for hosted checks. Keep credentials and session data out of evidence.
+
+| Case | Ref / priority | Preconditions, data and steps | Expected result |
+| --- | --- | --- | --- |
+| AUTH-S01 | L P0 | Submit empty, malformed email and missing password, then a padded email and short password containing spaces | Invalid forms focus first issue without a call. Trim email only. |
+| AUTH-S02 | L P0 | Hold login pending, submit twice, then simulate invalid credentials and unknown user | One pending request, disabled submit and identical generic errors. |
+| AUTH-S03 | L P1 | Simulate 429, status 0 and thrown network failure, then retry successfully | Wait or connection guidance, retry enabled and stale errors cleared. |
+| AUTH-S04 | L P1 | Render login and switch visibility twice | Masked by default, correct button names, non-submit type and current-password hint retained. |
+| AUTH-S05 | L P0 | Emit sessions for employee, manager and unsupported database roles with manager metadata | Pending profile clears prior role. Only valid database roles load. Sign out stays available. |
+| AUTH-S06 | O P0 | Double-click pending logout, return error, throw, then retry and emit sign-out | One pending call, failures allow retry, provider clears session and profile and login renders. |
+| AUTH-S07 | R/L P0 | Switch query selection, mock departments, omit then supply confirmation and simulate generic signup failure | Correct forms and link targets, two new-password hints, invalid submission blocked, only name and department metadata sent. |
+| AUTH-M01 | L P0 | In separate private sessions, sign in with each approved role and refresh | Matching profile loads and persists. No role selection or privileged content. |
+| AUTH-M02 | L P0 | Submit blank fields and malformed email, then compare incorrect password and unused synthetic address | Local errors linked and focused without requests. Both hosted credential errors match. |
+| AUTH-M03 | L P1 | Throttle login, repeat submit, simulate offline failure, restore connection and retry. Stub 429 separately. | Busy label, one pending request, preserved input and appropriate retry or wait guidance. |
+| AUTH-M04 | L P1 | Use keyboard and password manager to fill and toggle Show/Hide twice | Visible focus, announced labels, unchanged value and no accidental submit. |
+| AUTH-M05 | R/L P1 | Open root, follow Create account, Sign in and browser Back. Simulate generic registration failure and follow inline sign in. | Correct forms, working links, no credentials in URL. |
+| AUTH-M06 | O P0 | Sign out each role, repeat click under throttling, refresh and use Back | One pending request, login after success and refresh, no restored account state. |
+| AUTH-M07 | O P0 | Stub profile failure and failed logout, then allow retry | Sign out remains available, alert on failure, no false success and login after successful retry. |
+| AUTH-M08 | R P0 | Open registration, check department list, checklist, both toggles and mismatch. Stub signup success with and without session. | Existing validation and visibility remain independent. Session leads to account then login on logout. No session shows confirmation and sign-in link. |

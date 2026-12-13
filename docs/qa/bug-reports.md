@@ -56,6 +56,8 @@ The product owner rejected the registration page’s appearance during the initi
 
 **Revision** — The approved direction pairs local Manrope and Inter fonts with a compact AI Use-Case Tracker mark, a forest editorial panel and a cream registration workspace. On 13 December 2026 the owner accepted the revision provisionally for development, then reported continued dissatisfaction with the overall composition. Revisit visual cohesion and the custom dropdown proposal in Task 02.6. The two verified defects remain closed.
 
+**Task 02.4 · 13 December 2026 · Chrome Incognito** — The owner could open the department menu and select a department (D01) but found the menu positioning unsatisfactory. Review positioning in Task 02.6 under UX-AUTH-001. The earlier Safari control-height defect remains closed.
+
 ### UX-AUTH-002 — Clarify registration recovery
 
 **UX improvement** · Implemented · Local simulation passed · REG-M08 owner browser retest **Pass** · 13 December 2026
@@ -64,6 +66,6 @@ Generic signup failures now share one alert, including when Auth reports an exis
 
 > Unable to create an account. If you already have an account, please sign in.
 
-The owner verified the exact message above on duplicate registration. The user remained signed out and Dashboard inspection showed no new or changed profile. Sign-in remains plain text until Task 02.4. This wording avoids confirming registration in the UI. It does not change Auth API responses or prevent account enumeration through the API.
+The owner verified the exact message above on duplicate registration. The user remained signed out and Dashboard inspection showed no new or changed profile. Sign-in was plain text during that retest. During Task 02.4 the owner verified duplicate rejection and followed the inline sign-in link to login in Chrome Incognito (D06–D07). This wording avoids confirming registration in the UI. It does not change Auth API responses or prevent account enumeration through the API.
 
 Local mocks verified the same alert for existing-email errors, other generic failures and a missing user. Password, invalid-email, rate-limit and connection guidance remained distinct.

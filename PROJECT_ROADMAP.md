@@ -2,7 +2,7 @@
 
 **Phase 01 — Database & Security is complete.**
 
-Phase 00 — Project Planning & Setup is complete. Phase 02 remains open. Task 02.3 implementation and current acceptance checks are complete. Task 02.4 is next.
+Phase 00 — Project Planning & Setup is complete. Phase 02 remains open. Task 02.3 implementation and current acceptance checks are complete. Task 02.4 implementation and current acceptance checks are complete.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -50,13 +50,15 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] Task 02.3 — Implement employee registration with Supabase departments and trigger-based profile creation.
 - [x] Task 02.3 — Complete [current acceptance checks](docs/qa/test-execution.md#current-acceptance) on 13 December 2026, including hosted signup, profile loading, session persistence after refresh, duplicate rejection and password enforcement. Both reported defects are closed.
 - [x] Commit Task 02.3 after approval.
-- [ ] Task 02.4 — Implement email/password login and the functional sign-in link. Preserve the designated employee test account for this task.
-- [ ] Implement logout and verify hosted sign-out.
-- [ ] Redirect unauthenticated users who visit protected routes to the login page.
+- [x] Task 02.4 — Implement login, registration links and logout with the shared AuthProvider. Run local simulations.
+- [x] Task 02.4 — Complete [current acceptance checks](docs/qa/test-execution.md#task-024-login-and-logout) on 13 December 2026. The owner verified employee login, session persistence, logout, navigation and registration regression in Chrome Incognito.
+- [x] Commit Task 02.4 after approval.
+- [ ] Task 02.5 — Redirect unauthenticated users who visit protected routes to the login page.
 - [ ] Add `public/_redirects` containing the single line `/* /index.html 200` for SPA routing.
-- [ ] Task 02.6 — Refine the visual composition, review the custom dropdown proposal and obtain final UX-AUTH-001 approval.
+- [ ] Task 02.6 — Refine the visual composition, review department menu positioning and the custom dropdown proposal and obtain final UX-AUTH-001 approval.
 - [ ] Task 02.7 — Complete outstanding manual registration checks, including loading and recovery, duplicate submission, full department UUID comparison, accessibility, password managers and responsive error states.
-- [ ] Phase 08 — Cover remaining authorization and API edge cases and planned isolated automation. Coordinate controlled cleanup of the four test accounts after required testing.
+- [ ] Task 02.7 — Verify hosted manager login and logout when an approved account is available, rapid submissions, network recovery, error focus and request behavior, password managers and detailed accessibility.
+- [ ] Phase 08 — Cover authorization and API edge cases, isolated automation, rate limits, profile and logout failure recovery and both signup session outcomes. Reconcile the four earlier test accounts and the additional Task 02.4 employee account before controlled cleanup after testing.
 - [ ] Verify authentication and merge the branch through a GitHub pull request.
 - [ ] Connect Netlify to the GitHub repository for automatic deployments from `main`.
 - [ ] Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Netlify.

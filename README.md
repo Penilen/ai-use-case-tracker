@@ -6,7 +6,9 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
-**Phase 02 — Authentication** is in progress. Task 02.3 added employee registration at `/`. AuthProvider handles session and profile synchronization. Implementation and [current acceptance checks](docs/qa/test-execution.md#current-acceptance) are complete as of 13 December 2026. The owner verified hosted registration and duplicate rejection. Final design review and extended QA remain scheduled. The Task 02.3 commit is pending.
+**Phase 02 — Authentication** is in progress. Signed-out users see login at `/` and can choose **Create account** for registration at `/?view=register`. Signed-in users can sign out even if their profile fails to load. AuthProvider handles session and profile synchronization. Registration implementation and [current acceptance checks](docs/qa/test-execution.md#current-acceptance) are complete as of 13 December 2026. The owner verified hosted registration and duplicate rejection. Final design review and extended QA remain scheduled.
+
+Task 02.4 login and logout implementation and [current acceptance](docs/qa/test-execution.md#task-024-login-and-logout) are complete. All seven simulations and 26 owner checks passed, including hosted employee login, profile synchronization and logout in Chrome Incognito. Hosted manager testing and extended verification remain open.
 
 The hosted Supabase database has three application tables, five departments, four security functions, three triggers and six row-level security policies. Structure, ownership and permission checks passed. The private schema is excluded from the Data API.
 
@@ -14,9 +16,9 @@ The [final hosted security run](docs/database-security-testing.md#final-hosted-r
 
 All five [migrations](supabase/migrations/) were applied manually through the Supabase SQL Editor. Before using the Supabase CLI, reconcile its migration history with the hosted database to avoid reapplying them.
 
-Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`. The registration page replaces the original setup placeholder.
+Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`. The authentication workspace replaces the original setup placeholder.
 
-The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Login, logout, protected routes, use case management, manager review, analytics and deployment remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
+The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Protected routes, use case management, manager review, analytics and deployment remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
 
 ## Planned functionality
 
@@ -63,7 +65,7 @@ The form checks these rules while typing and again before signup. Password paste
 
 ### Manual registration check
 
-Use a private browser window and an approved test address. Verify that departments load and invalid fields show errors. Submitting valid details creates a hosted Auth user. Verify the matching profile ID, trimmed name, selected department and employee role in Supabase. With email confirmation disabled, check that the profile is ready after registration and a refresh. If confirmation is required, expect email instructions instead. Login and logout controls are pending.
+In a private browser window, choose **Create account** and use an approved test address. Verify that departments load and invalid fields show errors. Submitting valid details creates a hosted Auth user. Verify the matching profile ID, trimmed name, selected department and employee role in Supabase. With email confirmation disabled, check that the profile is ready after registration and a refresh. If confirmation is required, expect email instructions instead. After signing out, refresh and confirm that login remains visible.
 
 ## Environment variables
 
