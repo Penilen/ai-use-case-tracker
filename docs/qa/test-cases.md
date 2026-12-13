@@ -1,0 +1,103 @@
+# Task 02.3 · Registration test cases
+
+All cases reference [UC-AUTH-001](use-cases.md). Numbers in **Step** refer to its main flow. P0 covers account integrity and core registration. P1 covers input, recovery and usability.
+
+**Sources** — Academy Project Spec (7 December 2026), Roles, Authentication, Data model and Security. See [account requirements](../../PRODUCT.md#operating-context), [security rules](../../AGENTS.md#security-rules) and [form and accessibility guidance](../../DESIGN.md#components).
+
+**Base data** — Use fictional Alex Example, `alex@example.test`, Finance and matching temporary passwords. For hosted tests only, substitute an approved unused test alias and a password meeting the current project policy. Never record passwords, tokens, real addresses or raw request bodies. Each row overrides only the specified data.
+
+## Simulated · S
+
+Use local validation or form handlers with mocked Supabase responses and the base data. No network or real accounts. These are one-off checks, not an installed suite.
+
+| ID | Step | Priority | Preconditions and data | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- |
+| REG-S01 | 3 | P1 | All five fields empty | Run validation | All five fields have errors. |
+| REG-S02 | 3 | P1 | Name contains only spaces | Validate | Name rejected. |
+| REG-S03 | 3 | P1 | Email `bad` then `bad@` | Validate each | Both rejected. |
+| REG-S04 | 3 | P0 | ID absent from loaded list | Validate | Department rejected. |
+| REG-S05 | 3 | P1 | Confirmation differs by whitespace | Validate | Mismatch reported. |
+| REG-S06 | 3–4 | P1 | Matching passwords with surrounding spaces | Validate and inspect mock arguments | Password preserved exactly. |
+| REG-S07 | 1 | P1 | Department request returns error | Render form | Failure message shown. |
+| REG-S08 | 1 | P1 | Empty department list | Render form | Empty message shown. |
+| REG-S09 | 1 | P0 | Finance row returned | Render form | Finance appears in markup. |
+| REG-S10 | 3 | P0 | Blank name, other fields valid | Submit | Name error and zero signup calls. |
+| REG-S11 | 3 | P0 | Signup pending | Submit twice before resolution | One call and busy feedback. |
+| REG-S12 | 4 | P0 | Padded name and email | Inspect mocked signup arguments | Trimmed email and name. Metadata contains only full_name and department_id. No role or confirmation sent. |
+| REG-S13 | 4 | P1 | Auth returns weak_password | Submit | Password-specific guidance appears. |
+| REG-S14 | 4 | P1 | Previous weak_password response | Resubmit with a mocked success | Form accepts retry. |
+| REG-S15 | 6 | P0 | User and session returned | Resolve signup | Form reports creation and session check. |
+| REG-S16 | 6 | P0 | User returned without session | Resolve signup | Email confirmation instructions appear. |
+| REG-S17 | 2 | P1 | Two distinct synthetic values | Toggle each field twice with overlapping visible states | Only the target changes. Both nodes, values and new-password hints persist. |
+| REG-S18 | 2 | P1 | Simulated form with mocked signup | Inspect each toggle and invoke its click handler | Native non-submit buttons, distinct action names and matching controls. Zero signup calls. |
+
+### Password policy · Local simulations
+
+Use the [configured policy](../../README.md#registration-password-policy) and valid base fields with matching confirmation. Generate synthetic values locally. Omit only the specified requirement in each negative case.
+
+| ID | Step | Priority | Preconditions and data | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- |
+| REG-S19 | 3 | P0 | Seven characters, all required groups | Submit | Length unmet, no signup. |
+| REG-S20 | 3 | P0 | Eight characters, all required groups | Validate | All five rules pass. |
+| REG-S21 | 3 | P0 | Eight characters without lowercase | Submit | Lowercase unmet, no signup. |
+| REG-S22 | 3 | P0 | Eight characters without uppercase | Submit | Uppercase unmet, no signup. |
+| REG-S23 | 3 | P0 | Eight characters without a digit | Submit | Digit unmet, no signup. |
+| REG-S24 | 3 | P0 | Eight characters without a symbol | Submit and check symbol set separately | No signup. Only the 32 documented punctuation marks satisfy the symbol rule. |
+| REG-S25 | 3 | P1 | More than eight characters with all groups | Validate | All rules pass. |
+| REG-S26 | 2–3 | P1 | Empty password | Simulate typing, replacing and clearing text | Each indicator tracks its rule in both directions. |
+
+## Hosted checks · H
+
+H01 is read-only. H02 is a separate owner-controlled integration test for a test environment with the configured policy. Never run it against real accounts or with a privileged key. An unexpected acceptance could create a test account.
+
+| ID | Step | Priority | Preconditions and data | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- |
+| REG-H01 | 1 | P0 | Anonymous public client, seeded project | Read department IDs and names ordered by name | HTTP 200 with Finance, HR, IT, Marketing and Sales. |
+| REG-H02 | 4 | P0 | Public Auth client, unused synthetic test alias, valid profile metadata | Bypass the UI and call Auth signup separately for each invalid S19 and S21–S24 category | Auth rejects each with weak_password and creates no user, profile or session. Rate limits and transport failures are inconclusive. |
+
+## Manual browser · M
+
+Start signed out at `/` in a private window unless continuing a case. Only the owner performs hosted submissions. Reuse M04 for M05–M07. Use separate approved aliases for independent attempts. Leave hosted settings unchanged.
+
+| ID | Step | Priority | Preconditions and data | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- |
+| REG-M01 | 1 | P0 | Anonymous access, seeded departments | Reload with slow network, open dropdown | Loading announced, submission disabled until ready, five H01 options in order. |
+| REG-M02 | 1 | P1 | Block department request locally | Open form, type name, restore network, choose Reload departments | Error and blocked submission, then populated list and name retained. |
+| REG-M03 | 3 | P1 | Departments loaded | Submit empty, then try spaces for name, malformed email and mismatched confirmation | Relevant errors, first invalid field focused, no signup request. |
+| REG-M04 | 2–6 | P0 | New alias, padded name, confirmation disabled | Fill form, activate Create account twice quickly, observe request count | One signup, busy feedback, then signed-in profile readiness. No protected content. |
+| REG-M05 | 5 | P0 | M04, owner has Dashboard access | Compare Auth ID with profiles and inspect name and department | Exactly one matching profile, trimmed name and correct department UUID. |
+| REG-M06 | 2, 5 | P0 | M04, Dashboard access | Check form controls and stored role | No role chooser. Profile role is employee. |
+| REG-M07 | 6 | P0 | M04 session still active | Refresh in the same tab | Same account remains signed in, profile ready, no repeat signup. |
+| REG-M08 | 4 | P0 | Existing approved alias, fresh private session, confirmation disabled | Submit valid details with existing email | No new user, profile or session. Existing profile unchanged. Show the generic [UX-AUTH-002 message](bug-reports.md#ux-auth-002--clarify-registration-recovery). |
+| REG-M09 | 3–4 | P1 | Owner-approved test alias and disposable passwords | Try seven then eight characters with all groups and matching confirmation | Seven blocked locally. Eight passes local checks and reaches Auth for enforcement. |
+| REG-M10 | 1–4 | P1 | Keyboard and screen reader | Tab through fields, submit invalid data, correct errors | Logical order, visible focus, labels and associated errors announced, no color-only cues. |
+| REG-M11 | 1–3 | P1 | 320, 375 and 1280 CSS px widths | Inspect default and error states | No clipping or horizontal page scroll. Passwords stack on mobile and align on desktop. |
+
+### Safari inspection · Product owner
+
+Use Safari on macOS with the local Vite registration page. No submission is required. See [findings](bug-reports.md). The visual review records a design decision separately from functional outcomes.
+
+| ID | Step | Priority | Preconditions and data | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- |
+| REG-M12 | 1–2 | Medium | Departments loaded | Select Finance manually and compare the closed select with text and password fields | Consistent height and alignment with native select accessibility preserved. |
+| REG-M13 | 1 | Low | Localhost port 5173, console open | Reload the page and inspect the favicon request | Favicon loads without a missing-resource error. |
+| REG-M14 | 1 | — | Approved DESIGN.md available | Review the page against Burgundy Forest Editorial with the product owner | Owner assesses whether the page clearly expresses the approved identity. |
+| REG-M15 | 2 | P1 | Safari, two distinct synthetic values | Tab to each Show button. Use Space and Enter to reveal and hide each field. | Initially masked. Visible focus stays on each button. The correct field and action are announced. No submission or validation. |
+| REG-M16 | 2 | P1 | Browser password manager enabled with disposable test data | Autofill both fields, reveal each independently, hide again and check at 320px and desktop widths | Values persist, no overlap with autofill controls, no submission or signup request. |
+| REG-M17 | 2–3 | P1 | Safari with screen reader, blank form | Type, paste, remove a symbol and clear Password | All five states update. Check marks and circles distinguish states without color. Descriptions communicate met and required rules. |
+| REG-M18 | 2 | P1 | Matching autofilled values | Toggle each field by keyboard and edit confirmation only | Values, checklist and autofill remain intact. No toggle submits the form. Confirmation changes do not alter the checklist. |
+
+Password paste is intentionally allowed. Repeat the M09 boundary check with the S21–S25 variations and observe the M17 indicators. These are substeps of existing cases.
+
+## Future automated · A
+
+Planned integration tests only. Use isolated fixtures, never the hosted project.
+
+| ID | Step | Priority | Preconditions and data | Steps | Expected result |
+| --- | --- | --- | --- | --- | --- |
+| REG-A01 | 5 | P0 | Isolated Auth and trigger, valid base metadata | Include a manager claim during signup | Database still assigns employee. |
+| REG-A02 | 5 | P0 | Isolated Auth and trigger | Submit a nonexistent department UUID | Trigger rejects registration. No orphan user or profile. |
+| REG-A03 | 6 | P0 | Mock session and failed profile fetch | Complete signup, then simulate refresh with valid profile | No premature readiness or privileges. Recovery succeeds. |
+| REG-A04 | 4 | P1 | Mock HTTP 429 | Submit, wait, retry after recovery | Wait guidance, retained input, no automatic retry, one new request on retry. |
+
+[Execution record](test-execution.md)

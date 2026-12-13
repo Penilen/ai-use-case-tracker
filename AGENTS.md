@@ -183,6 +183,8 @@ Phase 01 — Database & Security is complete. PR #2 merged `feature/database-sec
 
 Task 02.0 — Impeccable Setup & Visual Design Foundation is complete. Task 02.1 — Supabase Client Integration is complete. Import the shared client from `src/lib/supabase.ts`.
 
-Task 02.2 — Authentication State & Profile Management is complete. Use `useAuth` from `src/features/auth/AuthContext.ts` for session and profile state. Only a loaded database profile can supply the application role. Phase 02 remains open. Authentication forms and hosted integration tests are pending.
+Task 02.2 — Authentication State & Profile Management is complete. Use `useAuth` from `src/features/auth/AuthContext.ts` for session and profile state. Only a loaded database profile can supply the application role. Phase 02 remains open.
+
+Task 02.3 — Employee Registration is implemented at the application root. Send only `full_name` and `department_id` as sign-up metadata. The database trigger creates the employee profile. Current acceptance checks are complete. The commit is pending. See [registration QA](docs/qa/test-execution.md#current-acceptance) for deferred checks.
 
 Prioritize mandatory requirements over optional features and visual polish. Consult `PROJECT_ROADMAP.md` and follow the scope of the current approved task.

@@ -1,18 +1,19 @@
+import AuthLayout from './features/auth/AuthLayout'
+import { useAuth } from './features/auth/AuthContext'
+import RegistrationForm from './features/auth/RegistrationForm'
+
 export default function App() {
+  const { session, loading, error, profile } = useAuth()
+
   return (
-    <main className="grid min-h-svh place-items-center bg-slate-50 px-6 text-center text-slate-950">
-      <div>
-        <p className="text-sm font-semibold text-indigo-700">
-          Brainster AI Implementers Academy
-        </p>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">
-          AI Use-Case Tracker
-        </h1>
-        <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-4 py-2 text-sm font-medium text-emerald-900">
-          <span aria-hidden="true" className="size-2 rounded-full bg-emerald-600" />
-          Project setup successful
-        </p>
-      </div>
-    </main>
+    <AuthLayout
+      title={session ? 'Your account' : 'Create your account'}
+      subtitle={session ? undefined : 'Start documenting your AI-powered work.'}
+    >
+      {loading ? <p role="status">Checking your account…</p>
+        : !session ? <RegistrationForm />
+        : error || !profile ? <p role="alert">You’re signed in, but your profile could not be loaded. Refresh to retry.</p>
+        : <p role="status">You’re signed in. Your profile is ready.</p>}
+    </AuthLayout>
   )
 }

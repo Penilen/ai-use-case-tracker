@@ -2,7 +2,7 @@
 
 **Phase 01 — Database & Security is complete.**
 
-Phase 00 — Project Planning & Setup is complete. Phase 02 remains open. Authentication forms are next.
+Phase 00 — Project Planning & Setup is complete. Phase 02 remains open. Task 02.3 implementation and current acceptance checks are complete. Task 02.4 is next.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -47,10 +47,16 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] Task 02.0 — Impeccable Setup & Visual Design Foundation. The product owner approved [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).
 - [x] Task 02.1 — Supabase Client Integration. Validate public configuration and verify anonymous department access with a read-only request.
 - [x] Task 02.2 — Authentication State & Profile Management. Mount the shared provider and synchronize sessions with database profiles.
-- [ ] Verify authenticated profile loading, refresh and sign-out against hosted Supabase on `feature/auth`.
-- [ ] Implement email/password sign-up and login, plus logout.
+- [x] Task 02.3 — Implement employee registration with Supabase departments and trigger-based profile creation.
+- [x] Task 02.3 — Complete [current acceptance checks](docs/qa/test-execution.md#current-acceptance) on 13 December 2026, including hosted signup, profile loading, session persistence after refresh, duplicate rejection and password enforcement. Both reported defects are closed.
+- [x] Commit Task 02.3 after approval.
+- [ ] Task 02.4 — Implement email/password login and the functional sign-in link. Preserve the designated employee test account for this task.
+- [ ] Implement logout and verify hosted sign-out.
 - [ ] Redirect unauthenticated users who visit protected routes to the login page.
 - [ ] Add `public/_redirects` containing the single line `/* /index.html 200` for SPA routing.
+- [ ] Task 02.6 — Refine the visual composition, review the custom dropdown proposal and obtain final UX-AUTH-001 approval.
+- [ ] Task 02.7 — Complete outstanding manual registration checks, including loading and recovery, duplicate submission, full department UUID comparison, accessibility, password managers and responsive error states.
+- [ ] Phase 08 — Cover remaining authorization and API edge cases and planned isolated automation. Coordinate controlled cleanup of the four test accounts after required testing.
 - [ ] Verify authentication and merge the branch through a GitHub pull request.
 - [ ] Connect Netlify to the GitHub repository for automatic deployments from `main`.
 - [ ] Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Netlify.

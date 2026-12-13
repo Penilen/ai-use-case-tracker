@@ -30,7 +30,7 @@ The Brainster AI Implementers Academy's AI Use-Case Tracker connects each report
 
 ## Brand Commitments
 
-Burgundy Forest Editorial. Use calm, precise language and familiar workplace terms. DESIGN.md governs presentation only.
+Use AI Use-Case Tracker as the sole product name in the interface. Keep Academy attribution in project documentation. The approved Burgundy Forest Editorial palette combines Modern Professional typography with editorial composition. Use calm, precise language and familiar workplace terms. DESIGN.md governs presentation only.
 
 ## Evidence on Hand
 

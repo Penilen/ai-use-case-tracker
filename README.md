@@ -6,17 +6,17 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
-**Phase 02 — Authentication** is in progress. Task 02.2 added a root AuthProvider using the shared Supabase client. The useAuth hook exposes session, user, profile, loading and error. Profile synchronization has been checked with simulated events. Hosted authentication testing is pending.
+**Phase 02 — Authentication** is in progress. Task 02.3 added employee registration at `/`. AuthProvider handles session and profile synchronization. Implementation and [current acceptance checks](docs/qa/test-execution.md#current-acceptance) are complete as of 13 December 2026. The owner verified hosted registration and duplicate rejection. Final design review and extended QA remain scheduled. The Task 02.3 commit is pending.
 
 The hosted Supabase database has three application tables, five departments, four security functions, three triggers and six row-level security policies. Structure, ownership and permission checks passed. The private schema is excluded from the Data API.
 
-The [final hosted security run](docs/database-security-testing.md#final-hosted-run) recorded **73 PASS, 0 FAIL, 0 BLOCKED**. Cleanup left 0 Auth users, 0 profiles, 0 use cases and all 5 departments.
+The [final hosted security run](docs/database-security-testing.md#final-hosted-run) recorded **73 PASS, 0 FAIL, 0 BLOCKED**. That earlier Phase 01 cleanup left 0 Auth users, 0 profiles, 0 use cases and all 5 departments.
 
 All five [migrations](supabase/migrations/) were applied manually through the Supabase SQL Editor. Before using the Supabase CLI, reconcile its migration history with the hosted database to avoid reapplying them.
 
-Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`. The local app displays a Tailwind-styled placeholder with the message “Project setup successful”. The placeholder has been visually verified, and lint and production build checks have passed.
+Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`. The registration page replaces the original setup placeholder.
 
-The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Authentication forms, protected routes, use case management, manager review, analytics and deployment remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
+The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Login, logout, protected routes, use case management, manager review, analytics and deployment remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
 
 ## Planned functionality
 
@@ -50,6 +50,20 @@ Open the local URL printed by Vite. The root provider imports the Supabase clien
 | `npm run lint` | Check the source with Oxlint. |
 | `npm run build` | Run TypeScript checks and build the app into `dist/`. |
 | `npm run preview` | Serve an existing production build locally. This command is unverified. |
+
+### Registration password policy
+
+The configured Supabase Auth policy requires at least **8 characters**, including a lowercase letter (`a–z`), an uppercase letter (`A–Z`), a digit (`0–9`) and at least one of these 32 ASCII symbols.
+
+```text
+!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~
+```
+
+The form checks these rules while typing and again before signup. Password paste is allowed. Spaces are preserved and count toward length but do not satisfy the symbol rule. Confirmation must match exactly. Supabase Auth enforces the policy and may still reject a password. See [Supabase password security](https://supabase.com/docs/guides/auth/password-security) and the [Auth length check](https://github.com/supabase/auth/blob/master/internal/api/password.go).
+
+### Manual registration check
+
+Use a private browser window and an approved test address. Verify that departments load and invalid fields show errors. Submitting valid details creates a hosted Auth user. Verify the matching profile ID, trimmed name, selected department and employee role in Supabase. With email confirmation disabled, check that the profile is ready after registration and a refresh. If confirmation is required, expect email instructions instead. Login and logout controls are pending.
 
 ## Environment variables
 

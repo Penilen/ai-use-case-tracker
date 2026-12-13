@@ -1,1 +1,255 @@
 @import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  --color-canvas: #f7f3ed;
+  --color-surface: #fff;
+  --color-primary: #6b2c3e;
+  --color-secondary: #2f5d50;
+  --color-ink: #22201d;
+  --color-divider: #ddd6cf;
+  --color-control: #756c64;
+  --font-heading: "Manrope", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --spacing: 4px;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.auth {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.auth-brand {
+  background: var(--color-secondary);
+  color: var(--color-canvas);
+  padding: 24px 16px;
+}
+
+.product-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 1rem/1.5 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.brand-copy, .brand-steps { display: none; }
+
+.auth-workspace {
+  width: min(100%, 34rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding: 32px 16px;
+  container-type: inline-size;
+}
+
+.auth h1 {
+  font: 750 2rem/1.25 var(--font-heading);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.auth-subtitle {
+  margin-top: 8px;
+  color: var(--color-secondary);
+}
+
+.auth-workspace > form, .auth-workspace > [role] {
+  margin-top: 32px;
+}
+
+.auth form, .passwords, .field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.passwords { align-items: start; margin-top: 8px; }
+.field {
+  --field-border: #928a81;
+  --field-focus: rgb(47 93 80 / 14%);
+  gap: 8px;
+}
+.auth label { font-size: 0.875rem; }
+.auth label, .auth button { font-weight: 600; }
+
+.field > :is(input, select, .password-control) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 3rem;
+  font: inherit;
+  color: var(--color-ink);
+  border: 1px solid var(--field-border);
+  border-radius: 4px;
+  background-color: var(--color-surface);
+}
+
+.field input, .field select { padding: 0 16px; }
+
+/* The reveal button has its own focus indicator. */
+.field > :is(input, select):focus,
+.field > .password-control:focus-within:where(:not(:has(.reveal:focus))) {
+  border-color: var(--color-secondary);
+  outline: 2px solid var(--field-focus);
+  outline-offset: 0;
+}
+
+/* Normalize the closed Safari control while keeping the native menu and keyboard behavior. */
+.auth select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 5.5l5 5 5-5' fill='none' stroke='%232F5D50' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.auth select:enabled { cursor: pointer; }
+.auth select:required:invalid { color: var(--color-control); }
+.field > select:enabled:where(:hover) { border-color: var(--color-secondary); }
+
+@media (forced-colors: active) {
+  .field { --field-focus: Highlight; }
+  .auth select { appearance: auto; background-image: none; }
+}
+
+.field > :is(input, select)[aria-invalid="true"],
+.field .password-control:has([aria-invalid="true"]) { border-color: var(--color-primary); }
+.auth [role="alert"] { color: var(--color-primary); }
+.auth [role="status"] { color: var(--color-secondary); }
+
+.auth button {
+  cursor: pointer;
+  min-height: 48px;
+  padding: 12px 16px;
+  margin-top: 8px;
+  border-radius: 4px;
+}
+
+.auth button[type="button"]:not(.reveal) {
+  color: var(--color-secondary);
+  border: 1px solid currentColor;
+}
+
+.auth button[type="submit"] {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.auth button:enabled:hover { text-decoration: underline; }
+.auth button:disabled { background: var(--color-control); cursor: not-allowed; }
+
+/* Keep the toggle outside the input so it does not cover autofill controls. */
+.password-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.password-control input {
+  min-width: 0;
+  border: 0;
+  border-radius: 3px 0 0 3px;
+  padding-right: 4px;
+}
+
+/* Show one ring around the combined field while the input keeps keyboard focus. */
+.password-control:has(input:focus) input { outline: none; }
+
+.auth .reveal {
+  margin: 0;
+  padding: 0 8px;
+  min-height: 44px;
+  width: 4rem;
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+}
+
+.auth .reveal:is(:hover, :focus-visible) {
+  background: var(--color-canvas);
+  text-decoration: none;
+}
+
+.auth .reveal:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: -3px;
+}
+
+#password-rules {
+  display: grid;
+  gap: 4px;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+#password-rules li {
+  display: flex;
+  gap: 8px;
+}
+
+#password-rules [aria-hidden] { width: 1em; text-align: center; }
+#password-rules .met { color: var(--color-secondary); }
+
+@container (min-width: 30rem) {
+  .passwords { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 60rem) {
+  .auth {
+    grid-template-columns: 46% minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .auth-brand {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: clamp(40px, 5vw, 96px);
+    gap: 64px;
+  }
+
+  .brand-copy {
+    display: block;
+    align-self: center;
+  }
+
+  .brand-headline {
+    font: 750 clamp(2.75rem, 4.5vw, 5rem)/1.08 var(--font-heading);
+    letter-spacing: -0.04em;
+  }
+
+  .brand-headline span { display: block; }
+
+  .product-purpose {
+    margin-top: 24px;
+    max-width: 42ch;
+    line-height: 1.65;
+  }
+
+  .brand-steps {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-divider);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .brand-steps span { font-variant-numeric: tabular-nums; }
+
+  .auth-workspace { align-self: center; padding: 48px 24px; }
+}
