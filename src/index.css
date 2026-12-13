@@ -73,8 +73,27 @@ body {
   color: var(--color-secondary);
 }
 
-.auth-workspace > form, .auth-workspace > [role] {
+.auth-workspace > form {
   margin-top: 32px;
+}
+
+/* Keep recovery links and sign-out actions on separate lines, including after a failed retry. */
+.auth-workspace > [role],
+.auth-workspace > [role="status"] + p {
+  margin-top: 16px;
+  max-width: 48ch;
+}
+
+.auth-workspace > a,
+.auth .auth-workspace > button {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 16px;
+}
+
+.auth-workspace > a {
+  padding-block: 12px;
 }
 
 .auth form, .passwords, .field {
@@ -183,6 +202,18 @@ body {
 .field .password-control:has([aria-invalid="true"]) { border-color: var(--color-primary); }
 .auth [role="alert"] { color: var(--color-primary); }
 .auth [role="status"] { color: var(--color-secondary); }
+.field [role="alert"] { font-size: 0.875rem; }
+
+.auth-workspace > [role="alert"],
+.auth-workspace[data-variant="register"] > [role="status"],
+.auth form > [role="alert"],
+.auth form > div:not(.field) > [role="alert"],
+.account-loading [role="alert"] {
+  border-inline-start: 4px solid currentColor;
+  padding-inline-start: 12px;
+}
+
+.auth-workspace:not([data-variant]) > [role="status"] { color: var(--color-ink); }
 
 .auth button {
   cursor: pointer;
@@ -359,6 +390,8 @@ body {
   justify-items: center;
   gap: 16px;
   padding: 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
   color: var(--color-secondary);
 }
 
@@ -370,4 +403,10 @@ body {
   cursor: pointer;
 }
 
-.account-loading [role="alert"] { color: var(--color-primary); }
+.account-loading button:enabled:hover { text-decoration: underline; }
+.account-loading button:disabled { cursor: wait; }
+.account-loading [role="alert"] {
+  color: var(--color-primary);
+  max-width: 44ch;
+  text-align: start;
+}

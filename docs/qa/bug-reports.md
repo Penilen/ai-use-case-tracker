@@ -62,6 +62,20 @@
 
 **Future functional risk** — RequireManager replaces its outlet during verification. Review forms may lose component-local drafts even though the shared workspace stays mounted. Revisit when review forms are built. No data loss was observed.
 
+### BUG-AUTH-003 — Successful sign-out leaves the user on Page not found
+
+**Closed — Verified** · Task 02.6.8 · Product-owner report
+
+**Reproduce** — Sign in as an employee, open `/missing` directly, confirm My Use Cases and Sign out are available, then select Sign out.
+
+**Observed** — The session cleared but the URL stayed at `/missing` and the signed-out missing-page view appeared. **Expected** — Successful sign-out should replace the current entry with `/login`. Back must never reveal protected content while signed out.
+
+**Cause and fix** — The wildcard route sits outside `RequireAuth` and accepts either session state, so clearing the session alone did not redirect it. The shared SignOutButton now calls `navigate('/login', { replace: true })` only after successful sign-out. AuthProvider still clears the session. Failed requests preserve feedback and retry.
+
+**Local verification** — Offline Chrome with mocked Auth and React Router memory history passed for employee and manager workspaces, the missing page, unavailable profile on `/register` and delayed loading recovery on `/missing`. Checked duplicate prevention, returned and thrown errors, retry, successful replacement and Back to a guarded entry.
+
+**Owner verification** — [R01–R06](test-execution.md#recovery-and-sign-out-navigation) passed. Signing out from `/missing` reached Login. Back did not restore protected content, refresh preserved sign-out and a direct signed-out visit retained the missing-page recovery link. Employee and manager workspace sign-out passed with real sessions.
+
 ## Mentor UX observation · Task 02.6
 
 The expanded mobile menu occupies substantial vertical space. Navigation worked at the tested browser viewport sizes. The owner accepted the compact disclosure in Task 02.6.7. This remains outside functional defect counts.

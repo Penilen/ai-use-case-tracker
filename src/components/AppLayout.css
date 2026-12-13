@@ -99,8 +99,13 @@
 
 .app-identity p:first-child { font-weight: 600; }
 .app-identity p + p { color: var(--color-canvas); }
-.app-account [role="alert"] { grid-column: 1 / -1; }
+.app-account [role="alert"] {
+  grid-column: 1 / -1;
+  border-inline-start: 4px solid var(--color-canvas);
+  padding-inline-start: 12px;
+}
 .app-account button { grid-column: -2; font-size: 0.875rem; }
+.app-account [role="alert"] + button { grid-column: 1 / -1; justify-self: start; }
 
 .app-layout main { padding: var(--gutter); }
 .app-layout main:focus { outline-offset: -4px; }
@@ -111,6 +116,8 @@
   border-bottom: 1px solid var(--color-divider);
 }
 .app-layout main p { max-width: 56ch; margin-top: 16px; }
+.app-layout main > [role="status"] { margin-top: 0; color: var(--color-secondary); }
+.app-layout main > p + a { margin-top: 8px; min-height: 44px; }
 .app-layout footer {
   margin-inline: var(--gutter);
   padding-block: 16px;

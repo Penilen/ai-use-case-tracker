@@ -387,3 +387,43 @@ An earlier HTTP 400 console entry was absent from subsequent screenshots. Its ca
 - **Headless Chrome with synthetic profiles.** At 960, 1024, 1280 and 1440px the sidebar measured 252px. At 320, 375, 440 and 768px the header measured 60px collapsed and 294px expanded including the sample manager menu. Targets measured 44px. Long Cyrillic names wrapped without horizontal overflow. Space opened the menu, Tab exposed the focus outline and Escape restored trigger focus. Activating a navigation icon moved focus to content.
 - **Mocked checks.** Routing and lifecycle simulations covered role restrictions, refresh gating, demotion and stale responses. The offline fixture hid manager links during revalidation and showed a disabled pending action followed by an error and enabled retry after simulated sign-out failure.
 - **Deferred.** Keep [UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity) open for combined visual and accessibility review. Preserve zoom, reflow, contrast, screen-reader, physical-device and cross-browser checks, including initials support. Existing lifecycle follow-ups still apply, including real token renewal, manager-page gating and hosted failure recovery.
+
+## Recovery and sign-out navigation
+
+Task 02.6.8 · 13 December 2026 · Changes based on `c5b3beb`. CSS aligned recovery actions, separated field errors from form-wide alerts, highlighted registration success and kept initial loading minimal. The only behavioral change was success-only navigation for [BUG-AUTH-003](bug-reports.md#bug-auth-003--successful-sign-out-leaves-the-user-on-page-not-found).
+
+### Product-owner manual acceptance
+
+All **9/9 criteria passed**. S03 and S05 reuse the defect retest evidence. Count seven other checks plus six retest checks for **13 distinct manual checks**. IDs below are local to this task.
+
+| ID | Criterion | Result | Evidence |
+| --- | --- | --- | --- |
+| S01 | Invalid login | PASS | Owner review |
+| S02 | Registration validation | PASS | Owner review |
+| S03 | Signed-out page not found | PASS | R04 |
+| S04 | Access denied | PASS | Owner review |
+| S05 | Signed-in page not found | PASS | R01 |
+| S06 | Loading regression | PASS | Owner review |
+| S07 | Mobile error presentation | PASS | Owner review |
+| S08 | Keyboard recovery | PASS | Owner review |
+| S09 | Safari compatibility | PASS | Owner review |
+
+### BUG-AUTH-003 manual retest
+
+The product owner verified browser history and real employee and manager sessions. **6/6 passed.**
+
+| ID | Check | Result | Observed outcome |
+| --- | --- | --- | --- |
+| R01 | Original defect | PASS | Employee signed out from `/missing` and reached `/login`. |
+| R02 | Browser Back | PASS | Protected content stayed inaccessible. |
+| R03 | Session persistence | PASS | Refresh preserved signed-out state. |
+| R04 | Signed-out recovery | PASS | Direct access to `/missing` offered the sign-in link. |
+| R05 | Employee logout regression | PASS | Employee workspace sign-out returned to Login. |
+| R06 | Manager logout regression | PASS | Manager workspace sign-out returned to Login. |
+
+### Local verification and limits
+
+- **Offline rendered checks.** Headless Chrome passed 51/51 checks with mocked responses, 17 per width at 320, 375 and 1024px. Checked missing pages, unavailable profiles, denial, manager revalidation, sign-out errors, form validation, department retry, both registration success messages and initial loading. No horizontal overflow was observed.
+- **Separate sign-out simulation.** Offline Chrome used mocked Auth and memory history in five contexts. Duplicate prevention, returned and thrown failures, retry, history replacement and guarded Back passed. See the defect record for contexts.
+- **Local simulations.** Seven routing groups and the form regressions passed. Lifecycle checks covered Strict Mode cleanup, session replay, refresh gating, shared state, demotion, identity change and stale responses after sign-out. Session-backed recovery remained hidden at 1,499ms and appeared at 1,500ms. Profile failure retained Sign out.
+- **Deferred.** Preserve hosted failure recovery, actual token renewal, manager-page revalidation, extended authentication checks and final visual and accessibility review. No exact Safari version, physical-device testing or comprehensive screen-reader coverage is established.
