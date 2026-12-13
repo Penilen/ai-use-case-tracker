@@ -360,4 +360,30 @@ No Safari version, physical-device coverage or screen-reader results were suppli
 - **Headless Chrome.** Offline registration and login fixtures with production CSS confirmed the 416px and 512px caps and paired passwords at 959, 960 and 978px. After adding the bar, the ready registration form fit 1366×768. The loading message added 36px of natural scrolling. No horizontal overflow appeared across 11 widths from 320 to 1440px.
 - **Native picker.** Chrome opened an opaque white menu aligned below the trigger at 320, 375, 768, 960 and 1366px. Arrow and Enter selection preserved a synthetic UUID in FormData. Escape dismissed the menu. After correcting flex alignment, screenshots confirmed centered placeholder and selected text in a 48px trigger. Forced colors restored native appearance. Removing enhancement rules simulated fallback and preserved programmatic selection. Fallback keyboard behavior remains unconfirmed.
 
-Keep workspace and navigation review, zoom, assistive technology, password managers and extended lifecycle verification open. No new hosted authentication tests were performed during consolidation.
+At this checkpoint workspace review, zoom, assistive technology, password managers and extended lifecycle verification remained open. No new hosted authentication tests were performed during consolidation.
+
+## Editorial workspace navigation
+
+Task 02.6.7 · 13 December 2026 · Changes based on `e33c1ce`. The product owner reviewed employee and manager screenshots on desktop and mobile and accepted Direction B. The forest sidebar decreased from 288px to 252px. Outline navigation icons and a cream leading edge distinguish the active destination. The compact account section includes initials, full name, role and a labeled Sign out icon on desktop and mobile.
+
+### Manual hosted regression
+
+The product owner reported **7/7 passed**. These checks supplement the earlier routing and lifecycle records without changing their totals.
+
+| ID | Check | Owner result | Status |
+| --- | --- | --- | --- |
+| N01 | Manager navigation | Manager navigation worked. | PASS |
+| N02 | Mobile navigation | Compact disclosure worked. | PASS |
+| N03 | Small viewport | Small viewport review passed. | PASS |
+| N04 | Keyboard navigation | Keyboard navigation worked. | PASS |
+| N05 | Manager sign out | Real manager session signed out successfully. | PASS |
+| N06 | Employee authorization | Direct access to manager-only routes was denied. | PASS |
+| N07 | Employee sign out | Real employee session signed out successfully. | PASS |
+
+An earlier HTTP 400 console entry was absent from subsequent screenshots. Its cause remains unconfirmed. No connection to the historical C04 attempt or a specific fix was established.
+
+### Offline evidence and remaining coverage
+
+- **Headless Chrome with synthetic profiles.** At 960, 1024, 1280 and 1440px the sidebar measured 252px. At 320, 375, 440 and 768px the header measured 60px collapsed and 294px expanded including the sample manager menu. Targets measured 44px. Long Cyrillic names wrapped without horizontal overflow. Space opened the menu, Tab exposed the focus outline and Escape restored trigger focus. Activating a navigation icon moved focus to content.
+- **Mocked checks.** Routing and lifecycle simulations covered role restrictions, refresh gating, demotion and stale responses. The offline fixture hid manager links during revalidation and showed a disabled pending action followed by an error and enabled retry after simulated sign-out failure.
+- **Deferred.** Keep [UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity) open for combined visual and accessibility review. Preserve zoom, reflow, contrast, screen-reader, physical-device and cross-browser checks, including initials support. Existing lifecycle follow-ups still apply, including real token renewal, manager-page gating and hosted failure recovery.

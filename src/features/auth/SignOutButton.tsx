@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { supabase } from '../../lib/supabase'
 
-export default function SignOutButton() {
+export default function SignOutButton({ icon }: { icon?: ReactNode }) {
   const pending = useRef(false)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -27,6 +27,7 @@ export default function SignOutButton() {
     <>
       {failed && <p role="alert">Could not sign out. Check your connection and try again.</p>}
       <button type="button" disabled={busy} onClick={signOut} aria-live="polite">
+        {icon}
         {busy ? 'Signing out…' : 'Sign out'}
       </button>
     </>

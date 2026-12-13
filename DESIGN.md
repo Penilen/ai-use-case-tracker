@@ -57,7 +57,7 @@ Use a forest sidebar to anchor the cream workspace. Use a compact geometric mark
 
 ### Direction C — Hybrid Editorial Workspace
 
-The product owner approved Direction C after reviewing concepts and screenshots and accepted the authentication UI in Tasks 02.6.4–02.6.6. Workspace and navigation refinement remain pending. Preserve the split screen and forest sidebar. Exclude a shared masthead and two-column checklist.
+The product owner approved Direction C after reviewing concepts and screenshots and accepted the authentication UI in Tasks 02.6.4–02.6.6. The authenticated layout follows Direction B, Editorial Workspace. The product owner accepted both roles on desktop and mobile in Task 02.6.7. Preserve the split screen and forest sidebar. Exclude a shared masthead and two-column checklist.
 
 | Evidence | Finding |
 | --- | --- |
@@ -99,7 +99,9 @@ Pair password fields from 30rem of usable form width. With 16px side gutters bel
 
 ### Authenticated workspace
 
-Target a 248–256px forest desktop sidebar. Verify the wordmark, link labels and long user names before fixing its width. Align page headings, explanatory text and the existing GitHub footer link to one content edge. Preserve the three placeholder pages and their wording. Leave business functionality to its scheduled phases.
+From 60rem use a 252px forest sidebar with 16px side padding. Separate the wordmark from the 12px WORKSPACE label with a fine rule. Anchor the account at the bottom. Keep the full name and role visible alongside a 36px initials circle, with the labeled Sign out action below. Use the first and last word’s initial graphemes or one for single-word names.
+
+Use a cream workspace with a shared gutter of `clamp(16px, 4vw, 56px)`. Set Manrope page titles at 650, 28–32px at default sizing, with 16px before a fine divider. Align page headings, explanatory text and the existing GitHub footer link to one content edge. Preserve the three placeholder pages and their wording. Leave business functionality to its scheduled phases.
 
 Use a 4px grid with 8px label gaps, 16px field gaps and 24–32px between sections. Cap forms at 40rem. Give tables the remaining workspace. When navigation crowds content, replace the sidebar with a labeled menu button exposing its expanded state. Stack fields and filters with 16px gutters. At 320 CSS px, contain necessary horizontal scrolling within a labeled, keyboard-accessible table region.
 
@@ -113,8 +115,8 @@ Use 4px corners on controls and status labels, up to 8px on work surfaces.
 
 ## Components
 
-- **Navigation.** Show My Use Cases to both roles. Restrict Manager Review and Analytics to verified managers. Pair visible labels with restrained, consistently sized inline icons using current text color and no new dependency. Hide redundant icons from assistive technology. Use a quiet active surface with an underline and `aria-current="page"`. Keep focus distinct from selection.
-- **Mobile disclosure.** Keep the menu in the page flow. Reduce section gaps before shrinking controls. Group the full name and role together beside Sign out when space permits, wrapping for long names. Aim for 44px touch targets. Preserve the labeled trigger, `aria-expanded`, `aria-controls`, skip link, keyboard order, Escape dismissal, trigger focus on dismissal and content focus on navigation.
+- **Navigation.** Show My Use Cases to both roles. Restrict Manager Review and Analytics to verified managers. Pair visible labels with restrained, consistently sized inline icons using current text color and no new dependency. Hide redundant icons from assistive technology. Use 20px outline documents, checked clipboard, bars and logout icons with a 1.75 stroke on a 24-unit grid. Mark `aria-current="page"` with a 4px cream leading edge, 13% white overlay and semibold text. Keep focus distinct from selection.
+- **Mobile disclosure.** Keep the menu in the page flow. Below 60rem target a 60px closed header and 280–310px total for the expanded manager header. Use 44px minimum targets, 4px link gaps and 12px section gaps. Keep the logout icon beside its label. Let long names and errors increase height. Group the full name and role together beside Sign out when space permits, wrapping for long names. Aim for 44px touch targets. Preserve the labeled trigger, `aria-expanded`, `aria-controls`, skip link, keyboard order, Escape dismissal, trigger focus on dismissal and content focus on navigation.
 - **Buttons.** Use one burgundy primary action per task. Use outlined secondary actions and explicit verbs such as Save changes or Delete use case.
 - **Forms.** Use persistent labels, multiline problem text and visible hours per week units. Preserve input on errors and associate corrective text with fields. Present employee review feedback as text. Keep manager review controls separate from submission editing.
 - **Tables.** Use semantic headers, compact rows with 8px vertical padding and wrapping titles. Keep status and department filters above manager rows. Keep author, status and hours easy to compare.
@@ -133,6 +135,6 @@ Avoid gradients, glass effects, decorative icons, excessive cards, heavy shadows
 
 ## Decisions pending approval
 
-Verify sidebar fit, navigation icons and mobile account wrapping in rendered layouts. Obtain final UX-AUTH-001 approval after workspace and regression review.
+The workspace and navigation review is complete. Obtain final UX-AUTH-001 approval after the remaining recovery-state, accessibility and cross-browser regression checks.
 
 The approved Department implementation retains native semantics. Any future custom replacement needs separate approval and accessibility testing.
