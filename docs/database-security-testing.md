@@ -71,7 +71,7 @@ The original classifier required an error code that the Auth client can omit on 
 | Use cases | 0 |
 | Departments | 5 |
 
-Task 01.10 is complete. Task 01.11 and Phase 01 completion remain pending until the pull request merges.
+Tasks 01.10 and 01.11 are complete. PR #2 merged into `main` at `c8a5cb7`, completing Phase 01 — Database & Security. Phase 02 — Authentication has not started.
 
 ## Cleanup after every run
 

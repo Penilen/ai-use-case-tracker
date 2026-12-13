@@ -1,8 +1,8 @@
 # AI Use-Case Tracker roadmap
 
-**Current phase — 01 · Database & Security**
+**Phase 01 — Database & Security is complete.**
 
-Phase 00 — Project Planning & Setup is complete. Phase 01 covers Step 3 on `feature/database-security`.
+Phase 00 — Project Planning & Setup is complete. Phase 02 — Authentication has not started.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -26,7 +26,7 @@ The numbered steps follow the Academy specification's suggested order. Checked i
 
 ## 3. Plan and migrate the database
 
-**Phase 01 — Database & Security.** Tasks 01.01–01.10 are complete. Task 01.11 and phase completion remain pending until the pull request merges.
+Tasks 01.01–01.11 are complete.
 
 - [x] Design the `departments`, `profiles` and `use_cases` tables, relationships and constraints.
 - [x] Approve the [database and security plan](AGENTS.md#database), including six RLS policies, restricted grants and three triggers.
@@ -38,7 +38,7 @@ The numbered steps follow the Academy specification's suggested order. Checked i
 - [x] Verify automatic employee profile creation, all seven invalid signup causes in Auth logs and manual manager promotion.
 - [x] Test allowed and denied operations through the Data API. The [final hosted run](docs/database-security-testing.md#final-hosted-run) recorded 73 PASS, 0 FAIL, 0 BLOCKED.
 - [x] Verify cleanup left 0 Auth users, 0 profiles, 0 use cases and 5 departments.
-- [ ] Task 01.11 — Merge the pull request from `feature/database-security` into `main` and mark Phase 01 complete.
+- [x] Task 01.11 — PR #2 merged `feature/database-security` into `main` at `c8a5cb7`, completing Phase 01.
 
 Before using the Supabase CLI, reconcile its migration history with the hosted database. Do not replay the manually applied migrations.
 

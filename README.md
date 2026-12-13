@@ -4,7 +4,9 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 ## Current status
 
-**Phase 01 — Database & Security** is current. Tasks 01.01–01.10 are complete. Task 01.11 and Phase 01 completion await the merge of the database pull request into `main`.
+**Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
+
+**Phase 02 — Authentication** has not started.
 
 The hosted Supabase database has three application tables, five departments, four security functions, three triggers and six row-level security policies. Structure, ownership and permission checks passed. The private schema is excluded from the Data API.
 
