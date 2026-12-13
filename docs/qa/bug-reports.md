@@ -1,4 +1,4 @@
-# Task 02.3 · Registration findings
+# Authentication findings
 
 [Manual cases](test-cases.md) · [Execution record](test-execution.md)
 
@@ -45,6 +45,26 @@
 **Implementation** — The page had no icon declaration or fallback file. The HTML now links an original SVG and a matching 32px ICO at the previously missing path.
 
 **Owner retest** — After the fix, the owner confirmed that the favicon appeared and no favicon-related HTTP 404 occurred.
+
+### BUG-AUTH-002 — Repeated account loading interrupts an authenticated page
+
+**Task 02.5 · Lifecycle UX defect · Closed — Verified** · [Lifecycle tests](test-execution.md#authentication-lifecycle)
+
+**Reproduction and evidence** — During manual testing the owner refreshed an authenticated page and returned to an existing tab. Both briefly showed “Checking your account” and a button before the workspace returned. Code review identified Sign out. The actual browser event was not captured.
+
+**Expected** — A fresh load verifies access with minimal feedback. Routine same-session events keep the shared workspace mounted and hide privileged content during revalidation.
+
+**Cause and impact** — AuthProvider cleared the profile for every session notification. ResolveAuth replaced the route subtree with AuthLayout. Repeated notifications reproduced the reset locally. A future form could lose unsaved input on unmount. No actual data loss was reported.
+
+**Fix** — Coalesce duplicates, revalidate on rotation and a fixed freshness deadline, withhold elevated access and delay only the initial recovery control. All 16 local lifecycle simulations passed. The fix was initially marked Fixed — Pending Retest.
+
+**Owner retest · 13 December 2026 · Chrome Incognito** — Manager 9/9 first, then employee 5/5. A genuine refresh briefly showed only “Checking your account…” as expected. No Sign out flash or tab-return interruption remained. Close the reported flicker. The [shared workspace checks](test-execution.md#post-fix-browser-retests) do not establish hosted token renewal or gating on an active manager-only page.
+
+**Future functional risk** — RequireManager replaces its outlet during verification. Review forms may lose component-local drafts even though the shared workspace stays mounted. Revisit when review forms are built. No data loss was observed.
+
+## Mentor UX observation · Task 02.6
+
+The expanded mobile menu occupies substantial vertical space. Navigation worked at the tested browser viewport sizes. Review the footprint in Task 02.6 outside functional defect counts.
 
 ## Product owner improvement requests
 

@@ -82,7 +82,7 @@ export default function LoginForm() {
       <button type="submit" disabled={busy} aria-live="polite">
         {busy ? 'Signing in…' : 'Sign in'}
       </button>
-      {!busy && <p>Don't have an account? <Link to="?view=register">Create account</Link></p>}
+      {!busy && <p>Don't have an account? <Link to="/register">Create account</Link></p>}
     </form>
   )
 }

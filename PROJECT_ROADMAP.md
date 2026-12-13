@@ -2,7 +2,7 @@
 
 **Phase 01 — Database & Security is complete.**
 
-Phase 00 — Project Planning & Setup is complete. Phase 02 remains open. Task 02.3 implementation and current acceptance checks are complete. Task 02.4 implementation and current acceptance checks are complete.
+Phase 00 — Project Planning & Setup is complete. Phase 02 remains open. Task 02.3 implementation and current acceptance checks are complete. Task 02.4 implementation and current acceptance checks are complete. Task 02.5 implementation and current acceptance checks are complete.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -53,17 +53,20 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] Task 02.4 — Implement login, registration links and logout with the shared AuthProvider. Run local simulations.
 - [x] Task 02.4 — Complete [current acceptance checks](docs/qa/test-execution.md#task-024-login-and-logout) on 13 December 2026. The owner verified employee login, session persistence, logout, navigation and registration regression in Chrome Incognito.
 - [x] Commit Task 02.4 after approval.
-- [ ] Task 02.5 — Redirect unauthenticated users who visit protected routes to the login page.
-- [ ] Add `public/_redirects` containing the single line `/* /index.html 200` for SPA routing.
-- [ ] Task 02.6 — Refine the visual composition, review department menu positioning and the custom dropdown proposal and obtain final UX-AUTH-001 approval.
+- [x] Task 02.5 — Add dedicated public routes, profile and role guards, unauthorized and missing page states, and the responsive authenticated layout with three placeholder pages.
+- [x] Add `public/_redirects` containing the single line `/* /index.html 200` for SPA routing. Verify the built file and local preview paths.
+- [x] Task 02.5 — Separate initial loading from same-session revalidation and verify the [lifecycle policy](README.md#authentication-lifecycle) locally.
+- [x] Task 02.5 — Complete [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) on 13 December 2026. All 41 routing checks passed. Close BUG-AUTH-002 for refresh and tab-return flicker after nine manager and five employee retests.
+- [x] Commit Task 02.5 after approval.
+- [ ] Task 02.6 — Refine the visual composition, reduce the expanded mobile menu footprint, review department menu positioning and the custom dropdown proposal and obtain final UX-AUTH-001 approval.
 - [ ] Task 02.7 — Complete outstanding manual registration checks, including loading and recovery, duplicate submission, full department UUID comparison, accessibility, password managers and responsive error states.
-- [ ] Task 02.7 — Verify hosted manager login and logout when an approved account is available, rapid submissions, network recovery, error focus and request behavior, password managers and detailed accessibility.
-- [ ] Phase 08 — Cover authorization and API edge cases, isolated automation, rate limits, profile and logout failure recovery and both signup session outcomes. Reconcile the four earlier test accounts and the additional Task 02.4 employee account before controlled cleanup after testing.
+- [ ] Task 02.7 — Finish the [manual route matrix](docs/qa/test-execution.md#task-025-routing-and-layout), rapid submissions, network recovery, validation focus, password managers and detailed accessibility. Verify actual token renewal, active manager-page gating, prolonged loading and profile failure recovery.
+- [ ] Phase 08 — Repeat direct Data API authorization checks and cover isolated automation, rate limits, logout failures and both signup session outcomes. Reconcile test accounts before controlled cleanup. Retain the designated employee and manager until testing is complete.
 - [ ] Verify authentication and merge the branch through a GitHub pull request.
 - [ ] Connect Netlify to the GitHub repository for automatic deployments from `main`.
 - [ ] Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Netlify.
 - [ ] Set the Supabase Site URL to the Netlify production URL.
-- [ ] Deploy to Netlify and verify the deployed app.
+- [ ] Deploy to Netlify and verify the deployed app, including direct URL entry and refresh (ROUTE-M09).
 
 ## 5. Implement employee use case management
 
@@ -76,11 +79,12 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 ## 6. Create the manager account
 
-- [ ] Create the account and verify its initial role is `employee`.
-- [ ] Manually assign the `manager` role in the Supabase Dashboard.
+- [x] Register the separate controlled manager test account and verify its initial `employee` role.
+- [x] Assign `manager` manually with a targeted administrative SQL update. See [setup history](docs/qa/test-execution.md#manager-test-account). Keep grading credentials separate from QA records.
 
 ## 7. Implement manager review
 
+- [ ] When building review forms, protect unsaved drafts across manager route unmounts during revalidation without exposing data after access loss.
 - [ ] Show managers all use cases with each author's name.
 - [ ] Provide filters by status and department.
 - [ ] Let managers add or edit comments and change the status to `Idea`, `Testing`, `In use` or `Rejected`.
@@ -100,7 +104,8 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 - [ ] Add at least 10 sample use cases across at least 3 departments.
 - [ ] Display the demo manager account's email and password on the login page.
-- [ ] Add a footer link to the project's public GitHub repository.
+- [x] Add the project GitHub link to the authenticated footer in Task 02.5.
+- [ ] Verify public repository access from the deployed footer.
 
 ## 10. Evaluate and submit
 

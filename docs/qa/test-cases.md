@@ -59,14 +59,14 @@ H01 is read-only. H02 is a separate owner-controlled integration test for a test
 
 ## Manual browser · M
 
-Start signed out at `/` in a private window unless continuing a case. Only the owner performs hosted submissions. Reuse M04 for M05–M07. Use separate approved aliases for independent attempts. Leave hosted settings unchanged.
+Start signed out at `/register` in a private window unless continuing a case. Only the owner performs hosted submissions. Reuse M04 for M05–M07. Use separate approved aliases for independent attempts. Leave hosted settings unchanged.
 
 | ID | Step | Priority | Preconditions and data | Steps | Expected result |
 | --- | --- | --- | --- | --- | --- |
 | REG-M01 | 1 | P0 | Anonymous access, seeded departments | Reload with slow network, open dropdown | Loading announced, submission disabled until ready, five H01 options in order. |
 | REG-M02 | 1 | P1 | Block department request locally | Open form, type name, restore network, choose Reload departments | Error and blocked submission, then populated list and name retained. |
 | REG-M03 | 3 | P1 | Departments loaded | Submit empty, then try spaces for name, malformed email and mismatched confirmation | Relevant errors, first invalid field focused, no signup request. |
-| REG-M04 | 2–6 | P0 | New alias, padded name, confirmation disabled | Fill form, activate Create account twice quickly, observe request count | One signup, busy feedback, then signed-in profile readiness. No protected content. |
+| REG-M04 | 2–6 | P0 | New alias, padded name, confirmation disabled | Fill form, activate Create account twice quickly, observe request count | One signup, busy feedback, then My Use Cases only after profile readiness. |
 | REG-M05 | 5 | P0 | M04, owner has Dashboard access | Compare Auth ID with profiles and inspect name and department | Exactly one matching profile, trimmed name and correct department UUID. |
 | REG-M06 | 2, 5 | P0 | M04, Dashboard access | Check form controls and stored role | No role chooser. Profile role is employee. |
 | REG-M07 | 6 | P0 | M04 session still active | Refresh in the same tab | Same account remains signed in, profile ready, no repeat signup. |
@@ -125,3 +125,53 @@ These cases define full coverage. [Current acceptance](test-execution.md#task-02
 | AUTH-M06 | O P0 | Sign out each role, repeat click under throttling, refresh and use Back | One pending request, login after success and refresh, no restored account state. |
 | AUTH-M07 | O P0 | Stub profile failure and failed logout, then allow retry | Sign out remains available, alert on failure, no false success and login after successful retry. |
 | AUTH-M08 | R P0 | Open registration, check department list, checklist, both toggles and mismatch. Stub signup success with and without session. | Existing validation and visibility remain independent. Session leads to account then login on logout. No session shows confirmation and sign-in link. |
+
+## Task 02.5 routing and layout
+
+[UC-AUTH-004](use-cases.md#uc-auth-004--navigate-the-application) · S uses synthetic provider states, L uses local build files, M requires a browser. Use only approved existing accounts for hosted steps. Simulate invalid profiles in isolation. Protected paths are `/use-cases`, `/manager/review` and `/manager/analytics`.
+
+| Case | Priority | Preconditions and steps | Acceptance criteria |
+| --- | --- | --- | --- |
+| ROUTE-S01 | P0 | Render root, legacy registration and protected paths signed out, then root and public forms with both roles | Replace with login when signed out except legacy registration. Both valid roles go to My Use Cases from public entry points. |
+| ROUTE-S02 | P0 | Employee with manager metadata opens each protected URL | Own page available. Both manager URLs deny access with a safe return link and no manager navigation. |
+| ROUTE-S03 | P0 | Manager opens all three pages | Matching heading, three links and one current page indicator. |
+| ROUTE-S04 | P0 | Render each route during initialization and lookup, then with missing, failed, mismatched and unsupported profiles | No early redirects or protected content. Invalid profiles expose recovery and sign-out. |
+| ROUTE-S05 | P1 | Render unknown URL for each state and inspect authenticated shell markup | Correct recovery link, identity, menu semantics, skip link and exact GitHub destination. |
+| ROUTE-S06 | P1 | Render both public forms signed out | Dedicated links, login and signup autofill hints, registration-only checklist and native select. |
+| ROUTE-S07 | P0 | Compare both roles with signed-out snapshots at each protected path | Sign out available before session loss. Afterwards login redirect and no authenticated shell. |
+| ROUTE-L01 | P1 | Compare rewrite file and request root, legacy URL, both public forms, three protected URLs and an unknown URL in Vite preview | Rewrite copied unchanged. All eight requests return app HTML. |
+| ROUTE-M01 | P0 | Private signed-out window, open and refresh every protected URL, root and legacy registration | Login or expected registration page without protected flash or loops. |
+| ROUTE-M02 | P0 | Employee opens both public routes, root and all protected URLs directly, then refreshes | My Use Cases or access denial as appropriate. Correct name, employee role and one navigation link. |
+| ROUTE-M03 | P0 | Manager repeats M02 and uses each sidebar link | All three placeholders available, manager identity and correct active page. |
+| ROUTE-M04 | P0 | Both roles use Back and Forward, sign out from each allowed page, refresh and revisit history | History respects current access. No protected page after logout. |
+| ROUTE-M05 | P0 | In isolated browser fixtures delay auth and profile, simulate invalid role or lookup error, retry and sign out | No early content, usable recovery, login after protected sign-out. |
+| ROUTE-M06 | P1 | Both roles at 320px and desktop widths, keyboard through skip link, menu, Escape, links and sign-out | No overflow, visible focus, correct expanded state, Escape restores trigger focus and selection closes menu. |
+| ROUTE-M07 | P1 | Open missing path signed out and signed in, return via provided link and follow authenticated footer | Correct recovery. GitHub opens the intended repository. |
+| ROUTE-M08 | P0 | Follow both auth links, test invalid inputs, toggles and department selection, stub generic signup error and follow recovery link, then use approved login | Forms retain validation and independent controls. Both sign-in links open login. Valid session reaches My Use Cases. |
+| ROUTE-M09 | P1 | After deployment directly open and refresh all five named paths | Netlify serves the app and guards resolve access without server 404s. |
+
+## Authentication lifecycle
+
+Task 02.5 · UC-AUTH-004 · BUG-AUTH-002. The five-minute and 1.5-second thresholds test implementation decisions. Scheduled profile verification and token renewal require separate evidence. S cases use synthetic sessions, profile responses and a controlled clock. M cases require owner browser verification. Use existing approved accounts only. Never record session contents.
+
+| ID | Priority | Steps | Expected |
+| --- | --- | --- | --- |
+| LIFE-S01 | P0 | Mount at a protected path, emit empty initial session | Neutral wait, then login. |
+| LIFE-S02 | P0 | Restore a session with deferred employee profile | No synchronous query or early access. Show workspace after verification. |
+| LIFE-S03 | P1 | Replay identical SIGNED_IN after success | No new query or loading state. |
+| LIFE-S04 | P0 | Rotate access token in the same session then replay TOKEN_REFRESHED | Update session and verify once without replacing shared work. |
+| LIFE-S05 | P1 | Burst identical notifications before and during a pending lookup | One request, no cancellation or restart. |
+| LIFE-S06 | P0 | Replay every 59 seconds, advance to five minutes and return manager role | Deadline stays fixed. Fresh database role takes effect. |
+| LIFE-S07 | P0 | Change session for same user, switch user during lookup, deliver late initial event and old response | Clear previous profile immediately. Only latest user loads. |
+| LIFE-S08 | P0 | Rotate manager token on review page, return employee | Hide elevated links and content immediately, then deny access. |
+| LIFE-S09 | P0 | Return missing, unknown-role and wrong-ID profiles | Fail closed with sign-out recovery. |
+| LIFE-S10 | P0 | Reject background read then repeat sign-in with unchanged token | Remove access, allow recovery and retry. |
+| LIFE-S11 | P0 | Sign out mid-lookup, then resolve old request | Abort request. Late result cannot restore session. |
+| LIFE-S12 | P0 | Expire without renewal and emit null, expired, malformed or mismatched sessions | Clear session and profile. |
+| LIFE-S13 | P0 | Strict Mode remount and cleanup during pending lookup, invoke stale callbacks | Single active subscription, no late work after unmount. |
+| LIFE-S14 | P1 | Set local state under AppLayout, replay sign-in, rotate token and advance freshness timer | Preserve value during and after safe checks. |
+| LIFE-S15 | P1 | Delay initial session then hold profile lookup | Neutral status. No recovery button until 1.5 seconds with session. |
+| LIFE-S16 | P0 | Enter Analytics directly with pending, employee and manager states | Withhold content until manager verification. |
+| LIFE-M01 | P1 | Refresh a signed-in shared page, switch tabs repeatedly within five minutes and return after the deadline | No branded interruption. Brief checks hide Sign out. Duplicate notifications do not trigger extra reads. |
+| LIFE-M02 | P0 | Observe natural token renewal on shared and manager pages with approved roles, then sign out | Shared layout stays mounted, manager content waits for verification, logout clears access. |
+| LIFE-M03 | P1 | In an isolated browser fixture delay profile response beyond 1.5 seconds, activate Sign out by keyboard, release old response | Recovery is usable. No protected flash or restored session. |

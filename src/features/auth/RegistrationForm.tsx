@@ -75,7 +75,7 @@ export default function RegistrationForm() {
       } else if (error?.status === 429) {
         setMessage('Too many attempts. Wait a few minutes and try again.')
       } else if (error || !data.user) {
-        setMessage(<>Unable to create an account. If you already have an account, please <Link to="/">sign in</Link>.</>)
+        setMessage(<>Unable to create an account. If you already have an account, please <Link to="/login">sign in</Link>.</>)
       } else {
         setSuccess(data.session ? 'Account created. Checking your session…'
           : 'Check your email for a confirmation link to finish registration.')
@@ -133,7 +133,7 @@ export default function RegistrationForm() {
     )
   }
 
-  const signIn = <p>Already have an account? <Link to="/">Sign in</Link></p>
+  const signIn = <p>Already have an account? <Link to="/login">Sign in</Link></p>
   if (success) return <><p role="status">{success}</p>{signIn}</>
 
   return (

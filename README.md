@@ -6,9 +6,9 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
-**Phase 02 — Authentication** is in progress. Signed-out users see login at `/` and can choose **Create account** for registration at `/?view=register`. Signed-in users can sign out even if their profile fails to load. AuthProvider handles session and profile synchronization. Registration implementation and [current acceptance checks](docs/qa/test-execution.md#current-acceptance) are complete as of 13 December 2026. The owner verified hosted registration and duplicate rejection. Final design review and extended QA remain scheduled.
+**Phase 02 — Authentication** is in progress. Signed-out users reach `/login` from `/` and can choose **Create account** for `/register`. The legacy `/?view=register` link still works. Signed-in users can sign out even if their profile fails to load. AuthProvider handles session and profile synchronization. Registration implementation and [current acceptance checks](docs/qa/test-execution.md#current-acceptance) are complete as of 13 December 2026. The owner verified hosted registration and duplicate rejection. Final design review and extended QA remain scheduled.
 
-Task 02.4 login and logout implementation and [current acceptance](docs/qa/test-execution.md#task-024-login-and-logout) are complete. All seven simulations and 26 owner checks passed, including hosted employee login, profile synchronization and logout in Chrome Incognito. Hosted manager testing and extended verification remain open.
+Task 02.4 login and logout implementation and [current acceptance](docs/qa/test-execution.md#task-024-login-and-logout) are complete. All seven simulations and 26 owner checks passed, including hosted employee login, profile synchronization and logout in Chrome Incognito. The owner subsequently verified manager login, profile persistence and logout during Task 02.5. Extended verification remains open.
 
 The hosted Supabase database has three application tables, five departments, four security functions, three triggers and six row-level security policies. Structure, ownership and permission checks passed. The private schema is excluded from the Data API.
 
@@ -18,7 +18,31 @@ All five [migrations](supabase/migrations/) were applied manually through the Su
 
 Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`. The authentication workspace replaces the original setup placeholder.
 
-The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Protected routes, use case management, manager review, analytics and deployment remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
+The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Use case management, manager review, analytics and deployment remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
+
+## Task 02.5 routes
+
+AuthProvider resolves the session and matching database profile before protected content appears. Signed-out visitors requesting protected pages go to `/login`. Signed-in users with a verified profile go to `/use-cases` from the root or either authentication page.
+
+| Route | Access |
+| --- | --- |
+| `/use-cases` | Employees and managers |
+| `/manager/review`, `/manager/analytics` | Managers only. Employees see Access denied. |
+
+These pages are placeholders. Profile errors offer refresh and sign-out. Unknown paths show a recovery link. Database policies and triggers continue to enforce authorization. The Netlify rewrite in `public/_redirects` supports direct entry. Task 02.5 implementation and [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) are complete. Phase 02 remains open.
+
+On 13 December 2026 the owner passed 41 routing checks and 14 post-fix retests in Chrome Incognito against hosted Supabase. BUG-AUTH-002 is closed for the reported flicker. Actual token renewal, active manager-page revalidation, failure recovery, extended accessibility and network checks, direct API regression and deployed deep links remain open.
+
+### Authentication lifecycle
+
+The five-minute freshness window and 1.5-second recovery-button delay are implementation choices. The Academy specification sets neither timing.
+
+- AuthProvider blocks protected routes until Supabase resolves the session and the matching database profile has a supported role. A different user or session starts over. A late initial notification cannot overwrite a newer event.
+- The client compares the user ID with the token subject and compares Supabase session IDs across rotations. Decoding is a continuity and expiry check only. Supabase validates access on the profile request. Only the database supplies roles.
+- A successful profile read starts a five-minute window and schedules a fresh read at its end. Identical `SIGNED_IN` or `TOKEN_REFRESHED` notifications with unchanged access token and expiry reuse a fresh result. They never extend the deadline. An overdue notification starts verification even if browser timers were throttled. Identical pending requests are coalesced.
+- A changed token in the same valid session or another session-bearing event such as `USER_UPDATED` triggers verification. Keep shared pages mounted during same-session revalidation. Withhold manager links and pages until the role is confirmed. Never infer manager access from a retained profile during revalidation.
+- Expiry without renewal, sign-out, missing sessions and malformed or inconsistent session data clear local application access. Supabase still manages refresh and token storage. Failed profile checks block access and permit sign-out. Refresh or a later valid session notification retries the lookup.
+- Initial checks show a neutral status. Only the recovery button waits 1.5 seconds during a pending session-backed check. Profile errors offer sign-out immediately.
 
 ## Planned functionality
 

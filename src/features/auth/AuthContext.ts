@@ -17,6 +17,8 @@ export type AuthState = {
   // A session can remain valid while the profile is loading or unavailable.
   profile: Profile | null
   loading: boolean
+  // Only previously verified, same-session access can continue during a refresh.
+  revalidating: boolean
   error: string | null
 }
 

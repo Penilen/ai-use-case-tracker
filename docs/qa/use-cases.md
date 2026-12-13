@@ -6,7 +6,7 @@
 
 **Preconditions** — The application has public Supabase configuration, email/password signup is enabled and the profile trigger is installed. The main flow assumes a new email, at least one readable department and the Academy setting of email confirmation disabled.
 
-**Trigger** — The employee chooses **Create account** at `/` or opens `/?view=register`.
+**Trigger** — The employee chooses **Create account** at `/login` or opens `/register`.
 
 ### Main flow
 
@@ -15,7 +15,7 @@
 3. The [password checklist](../../README.md#registration-password-policy) updates as the employee types. The form rechecks the password and other fields on submission and prevents repeat submissions while the request is pending.
 4. Supabase Auth receives the trimmed email, unchanged password and only `full_name` (trimmed) and `department_id` as signup metadata.
 5. The database trigger validates the metadata and creates a matching employee profile.
-6. AuthProvider synchronizes the session and loads the profile by user ID. The page confirms readiness.
+6. AuthProvider synchronizes the session and loads the profile by user ID. Once the profile is ready, the employee reaches My Use Cases.
 
 ### Alternative flows
 
@@ -35,11 +35,11 @@
 
 ## UC-AUTH-002 — Login
 
-**Actor and trigger** — A signed-out employee or manager opens `/` or follows **Sign in**. Email/password authentication is configured.
+**Actor and trigger** — A signed-out employee or manager opens `/login` or follows **Sign in**. Email/password authentication is configured.
 
 1. Enter an existing account’s email and password. Submit once.
 2. The form validates email format and presence of both fields. Supabase receives the original password regardless of current signup rules.
-3. AuthProvider receives the session and loads the matching database profile. Only a verified profile yields account readiness.
+3. AuthProvider receives the session and loads the matching database profile. Only a verified profile opens My Use Cases.
 
 **Alternatives** — Invalid input stays local. Credential failures share one message. Connection and rate-limit failures offer recovery. An unavailable or unsupported profile leaves sign-out available without granting access.
 
@@ -55,3 +55,18 @@
 **Alternative** — On failure, report the error and allow retry while the session remains active.
 
 **Postcondition** — After success, refreshing the page still shows login.
+
+## UC-AUTH-004 — Navigate the application
+
+**Actor and trigger** — A visitor, employee or manager opens a URL or follows an application link. AuthProvider is mounted.
+
+1. Wait for session initialization and any profile lookup. A session with a missing, failed, mismatched or unsupported profile offers refresh and sign-out.
+2. Signed-out visitors may use login and registration. Protected URLs redirect to login. The legacy registration URL opens registration.
+3. A verified employee or manager reaches My Use Cases from the root or either public form. Only managers see and can open Manager Review and Analytics.
+4. Use the sidebar or mobile menu to navigate. Signing out from a protected page returns to login.
+
+**Alternatives** — Employees visiting manager URLs see Access denied and a link to their own page. Unknown URLs show Page not found and a safe destination.
+
+**Session continuity** — On tab return, reuse a fresh, verified session. During same-session profile checks retain shared work and withhold elevated content. Account or session changes require fresh verification. Manager-only content unmounts during verification. Test draft preservation when review forms are implemented. See the [lifecycle policy](../../README.md#authentication-lifecycle).
+
+**Postcondition** — Only authorized placeholders render. Navigation makes no business data requests and grants no database permissions.

@@ -1,6 +1,6 @@
 # Authentication execution record
 
-[Task 02.4 login and logout](#task-024-login-and-logout)
+[Task 02.4 login and logout](#task-024-login-and-logout) · [Task 02.5 routing and layout](#task-025-routing-and-layout)
 
 ## Task 02.3 · Registration
 
@@ -186,7 +186,7 @@ Planned only. No automation added.
 
 ## Task 02.4 Login and logout
 
-**13 December 2026 · Implementation and current acceptance complete.** Phase 02 remains open. The 15 [formal cases](test-cases.md#task-024--login-and-logout) comprise seven simulated passes and eight manual cases (one Pass, five Partial, two Not Executed). The 26 owner checks are evidence within these cases.
+**13 December 2026 · Implementation and current acceptance complete.** Phase 02 remains open. At the Task 02.4 checkpoint the 15 [formal cases](test-cases.md#task-024--login-and-logout) comprise seven simulated passes and eight manual cases (one Pass, five Partial, two Not Executed). The 26 owner checks are evidence within these cases.
 
 ### Local simulations
 
@@ -202,7 +202,7 @@ Planned only. No automation added.
 | AUTH-S06 | Pass | Duplicate blocked. Both failure paths allowed retry. Sign-out cleared session and profile and returned login. | Mock action and provider event | — |
 | AUTH-S07 | Pass | Form selection, links, confirmation guard, metadata and autofill hints matched. | Render and signup assertions | — |
 
-### Manual and hosted results
+### Manual and hosted results at the Task 02.4 checkpoint
 
 Product owner · 13 December 2026 · Chrome Incognito. All 26 checks passed after retest. Browser observations cover the interface and navigation. Hosted results come from the owner's Supabase-backed run. No additional hosted requests were made during consolidation.
 
@@ -235,3 +235,100 @@ Each row lists checks in execution order. The mapping uses the existing manual c
 **C04 attempt history** — The first attempt failed with HTTP 400 `invalid_credentials` after an incorrect email alias was entered. Correcting the alias resolved the issue. The C04 login retest and C05 logout passed. This was a test-data issue. No application defect was filed.
 
 **Follow-up** — [UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity) tracks D01 menu positioning for Task 02.6. Task 02.7 covers manager sessions, rapid submissions, network retry, validation focus and request checks, password managers and detailed accessibility. Phase 08 covers isolated rate-limit, logout and profile failure recovery, both signup session outcomes and controlled cleanup. See the [roadmap](../../PROJECT_ROADMAP.md).
+
+## Task 02.5 routing and layout
+
+**13 December 2026 · Implementation and current acceptance complete.** Phase 02 remains open. The product owner used Chrome Incognito with the local app connected to hosted Supabase. All 55 manual checklist checks passed across the original run and post-fix retests. These checks supply evidence for existing cases.
+
+| Formal cases | Pass | Partial | Not Executed | Total |
+| --- | ---: | ---: | ---: | ---: |
+| ROUTE | 8 | 7 | 2 | 17 |
+| LIFE | 17 | 0 | 2 | 19 |
+| Total | 25 | 7 | 4 | 36 |
+
+**Local checkpoint** — Codex · feature/auth based on `7e591ec` · [Cases](test-cases.md#task-025-routing-and-layout). Seven route simulations and one build check passed. All nine browser cases were Not Executed then. The table now incorporates the owner's later evidence. Partial means the listed remaining conditions were not verified. No new hosted requests were made during reconciliation.
+
+Node 26.14.0 and Vite transformed the source in memory. React static rendering used MemoryRouter, the application route tree, synthetic AuthContext snapshots and a stubbed Supabase module. A Navigate substitute recorded destination and replace intent. Separate in-memory form handler checks used mock hooks and Supabase responses for login and registration. No browser history, real logout, hosted Auth or database access was exercised.
+
+| Case | Status | Actual result | Evidence | Bug ID |
+| --- | --- | --- | --- | --- |
+| ROUTE-S01 | Pass | Root, legacy, public and protected destinations matched for the tested states. | Redirect assertions | — |
+| ROUTE-S02 | Pass | Employee metadata did not grant manager access. Both manager URLs denied. | Rendered links and headings | — |
+| ROUTE-S03 | Pass | Manager saw all three pages and one current link per page. | Heading and aria-current assertions | — |
+| ROUTE-S04 | Pass | Loading withheld pages and redirects. All four invalid profile variants showed recovery with sign-out. | State matrix | — |
+| ROUTE-S05 | Pass | Missing page recovery and authenticated identity, menu and footer markup matched. | Static HTML assertions | — |
+| ROUTE-S06 | Pass | Form links, hints, checklist and select matched. Login validation, unchanged password, duplicate guard, retry, registration confirmation, metadata and inline recovery link passed. | Static markup and mock handler assertions | — |
+| ROUTE-S07 | Pass | Both roles had sign-out. Signed-out snapshots redirected protected URLs to login. | Separate state renders | — |
+| ROUTE-L01 | Pass | Built rewrite matched. All eight local requests returned HTTP 200 and identical index HTML. | File comparison and loopback Vite preview | — |
+| ROUTE-M01 | Partial | Signed-out entries and redirects passed. Refresh of every target remains unverified. | A01–A07, C05 | — |
+| ROUTE-M02 | Partial | Employee identity, navigation, manager denials, public form redirects and persistence passed. Authenticated root and refresh on each direct path remain unverified. | B01–B08, employee retest | — |
+| ROUTE-M03 | Partial | Manager identity, links, active indicators, direct access and refresh passed. Manager root and both public-form redirects still need browser confirmation. | E01–E09 | — |
+| ROUTE-M04 | Partial | Both roles logged out and stayed signed out on refresh. Employee history passed. Manager history and logout from every allowed page remain unverified. | C01–C06, E10 and retests | — |
+| ROUTE-M05 | Not Executed | Browser invalid-profile and lookup failure recovery pending. | — | — |
+| ROUTE-M06 | Partial | Viewports, keyboard focus, Escape, skip link and mobile menus passed. Full both-role size matrix, expanded state and focus return remain unverified. | D01–D08, E09 | — |
+| ROUTE-M07 | Partial | Signed-out recovery and GitHub destination passed. Signed-in missing-page recovery and anonymous repository access remain unverified. | A08, D09 | — |
+| ROUTE-M08 | Partial | Forms opened and valid login reached the workspace. Current-route validation, toggles, department selection and stubbed signup recovery remain unverified. | A02–A03, B01, C06, E01 | — |
+| ROUTE-M09 | Not Executed | Netlify deep links and refresh await deployment. | — | — |
+
+### Original routing run before the lifecycle fix
+
+The owner passed **41/41** checks. References below use the ROUTE prefix. Checklist labels are local to this run. Coverage stops at navigation and placeholders. No CRUD, review operations or analytics calculations were exercised.
+
+| Group | Evidence mapped to formal cases | Passed |
+| --- | --- | ---: |
+| A · Signed out | A01 root redirect, A02 login, A03 registration, A04 legacy URL, A05 protected employee URL, A06 manager review and A07 analytics redirects (M01, M08 for forms). A08 unknown URL and recovery (M07). | 8/8 |
+| B · Employee | B01 login, B02 profile identity and role, B03 employee navigation, B04 review denial, B05 analytics denial, B06 login redirect, B07 registration redirect and B08 persistence (M02, M08 for login). | 8/8 |
+| C · Employee session | C01 AppLayout logout, C02 signed-out refresh, C03 Back, C04 Forward, C05 protected URL after logout and C06 login again (M04, M01, M08). | 6/6 |
+| D · Layout | D01 desktop 1440px, D02 tablet 768px, D03 mobile 375px, D04 small mobile 320px, D05 menu, D06 keyboard and visible focus, D07 Escape, D08 skip link (M06). D09 GitHub footer destination (M07). | 9/9 |
+| E · Manager | E01 login, E02 profile identity and role, E03 all three links, E04 My Use Cases, E05 Manager Review placeholder, E06 Analytics placeholder, E07 active indicators, E08 direct URL and refresh persistence (M03, M08 for login), E09 mobile navigation at 375px (M06), E10 logout and signed-out refresh (M04). | 10/10 |
+
+The initial malformed URL came from testing instructions. The corrected check passed without an application change. D and E used browser viewport sizes only. No physical-device results or public GitHub access are inferred. The mentor flagged the expanded menu’s large vertical footprint for Task 02.6.
+
+### Manager test account
+
+The owner registered a separate controlled account and verified its initial employee role. Six profiles existed before promotion. The first Table Editor attempt failed with PostgreSQL `23514` on `profiles_role_check`. Read-only SQL inspection confirmed that both `employee` and `manager` were allowed. A targeted administrative SQL UPDATE assigned the manager role. The initial failure's precise cause remains unknown. No schema, constraint, trigger or RLS changes were required. Preserve the designated employee and manager for future tests and reconcile records before controlled cleanup.
+
+### Task 02.4 coverage update
+
+Keep the original Task 02.4 results above as history. B01–B08 and E01–E08 complete **AUTH-M01 · Pass** for both roles, including profile persistence. **AUTH-M06 · Partial** now includes manager logout and signed-out refresh (E10), with throttled repeated clicks and manager Back still unverified. No other Task 02.4 statuses change. Its current 15 cases total nine Pass, four Partial and two Not Executed, outside the 36 Task 02.5 cases.
+
+## Authentication lifecycle
+
+13 December 2026 · Task 02.5 · [Cases](test-cases.md#authentication-lifecycle) · BUG-AUTH-002. Before the fix, an in-memory provider simulation counted four reads for initialization, two repeated sign-ins and a token refresh. The original owner observation applied to the pre-fix version. See the post-fix retests below.
+
+After the fix, Codex mounted React DOM in Strict Mode with MemoryRouter, a minimal in-memory DOM, controlled timers, synthetic auth events and mocked profile queries. The real provider and guards ran. No browser, real token validation, hosted authentication or database calls were used. All seven ROUTE-S simulations also passed on rerun. Prior results above remain historical.
+
+| Case | Status | Actual result and evidence | Bug ID |
+| --- | --- | --- | --- |
+| LIFE-S01 | Pass | Empty initial event resolved to login. | — |
+| LIFE-S02 | Pass | Deferred query and rendered workspace assertions passed. | BUG-AUTH-002 |
+| LIFE-S03 | Pass | Same-token replay left request count and workspace unchanged. | BUG-AUTH-002 |
+| LIFE-S04 | Pass | Rotated token triggered one background read. Replay reused the result. | BUG-AUTH-002 |
+| LIFE-S05 | Pass | Burst shared one non-aborted request. | BUG-AUTH-002 |
+| LIFE-S06 | Pass | No read at 299,999 ms. Read at 300,000 ms applied promotion. | BUG-AUTH-002 |
+| LIFE-S07 | Pass | Old identity cleared. Late event and superseded response ignored. | — |
+| LIFE-S08 | Pass | Manager links and review content disappeared before demotion resolved to denial. | — |
+| LIFE-S09 | Pass | All three invalid profiles produced recovery without elevated content. | — |
+| LIFE-S10 | Pass | Rejection cleared profile. Same-token retry recovered. | — |
+| LIFE-S11 | Pass | Abort observed. Late response left login visible. | — |
+| LIFE-S12 | Pass | Expiry and invalid session inputs cleared access. | — |
+| LIFE-S13 | Pass | One live subscriber, zero after cleanup. Late callbacks triggered no reads. | — |
+| LIFE-S14 | Pass | Stateful child under AppLayout kept its value through all three transitions. | BUG-AUTH-002 |
+| LIFE-S15 | Pass | No sign-out without session or at 1,499 ms. Present at 1,500 ms. | BUG-AUTH-002 |
+| LIFE-S16 | Pass | Analytics appeared only after valid manager response. | — |
+| LIFE-M01 | Pass | Minimal refresh status, uninterrupted tab return, duplicate prevention and scheduled profile check confirmed. | BUG-AUTH-002 |
+| LIFE-M02 | Not Executed | No observed hosted token renewal or active manager-page gating during renewal. | BUG-AUTH-002 |
+| LIFE-M03 | Not Executed | Prolonged browser loading and keyboard recovery remain open. | BUG-AUTH-002 |
+
+### Post-fix browser retests
+
+**BUG-AUTH-002 · Closed — Verified** for the reported flicker. The owner ran the first nine checks as manager, then five as employee. The shared workspace was My Use Cases. A genuine refresh briefly showed only “Checking your account…” as expected. No Sign out flash or tab-switch interruption remained.
+
+| Role | Checklist evidence and formal mapping | Passed |
+| --- | --- | ---: |
+| Manager | 1 refresh, 2 no Sign out flicker, 3 tab return, 4 repeated switching, 5 duplicate profile request prevention, 6 scheduled five-minute verification (LIFE-M01). 7 logout, 8 protected URL after logout, 9 login regression (ROUTE-M04, M01, M08). | 9/9 |
+| Employee | 1 refresh, 2 repeated switching and 4 background profile check (LIFE-M01). 3 manager access denied (ROUTE-M02), 5 logout (ROUTE-M04). | 5/5 |
+
+These **14/14** retests verified the reported behavior. A scheduled profile read does not establish token renewal or manager-only page gating. The five-minute freshness interval and 1.5-second recovery delay are implementation choices. LIFE-S14 checked shared state only. Manager review drafts may be lost when elevated verification unmounts the manager outlet. Revisit with review forms.
+
+**Follow-up** — Task 02.7 covers remaining browser and hosted conditions, extended accessibility and network recovery. Repeat direct Data API authorization regression and coordinate controlled cleanup in Phase 08. Verify Netlify deep links and public repository access after deployment. See the [roadmap](../../PROJECT_ROADMAP.md).
