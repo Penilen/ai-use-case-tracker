@@ -1,5 +1,5 @@
 import { supabase } from '../../lib/supabase'
-import type { Status, UseCase } from '../use-cases/useCases'
+import { statuses, type Status, type UseCase } from '../use-cases/useCases'
 
 export type ReviewCase = UseCase & {
   user_id: string
@@ -59,4 +59,33 @@ export async function listForReview({ status, departmentId }: Filters, signal: A
     }
   } while (rows.length < total)
   return rows
+}
+
+export type ReviewDraft = { record: ReviewCase; status: Status; comment: string }
+
+export async function isCurrentReview(record: ReviewCase, signal: AbortSignal) {
+  const { data, error } = await supabase.from('use_cases')
+    .select('id, user_id, updated_at')
+    .eq('id', record.id).eq('user_id', record.user_id)
+    .abortSignal(signal).maybeSingle()
+  if (error) throw error
+  return data?.id === record.id && data.user_id === record.user_id && data.updated_at === record.updated_at
+}
+
+export async function saveReview({ record, status, comment }: ReviewDraft) {
+  if (!statuses.includes(status)) throw new Error('Invalid review status')
+  const managerComment = comment.trim() || null
+  // Match the original author and exact database timestamp, including fractional seconds.
+  const { data, error } = await supabase.from('use_cases')
+    .update({ status, manager_comment: managerComment })
+    .eq('id', record.id).eq('user_id', record.user_id).eq('updated_at', record.updated_at)
+    .select('id, user_id, status, manager_comment, updated_at')
+  if (error) throw error
+  if (data.length === 0) return 'conflict'
+  const [saved] = data
+  if (data.length !== 1 || saved.id !== record.id || saved.user_id !== record.user_id ||
+      saved.status !== status || saved.manager_comment !== managerComment) {
+    throw new Error('Unconfirmed review')
+  }
+  return 'saved'
 }
