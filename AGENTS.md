@@ -192,7 +192,9 @@ Task 02.5 — Protected routing and AppLayout are implemented. Keep protected pa
 
 Follow the [profile freshness policy](README.md#authentication-lifecycle). During `revalidating`, shared routes may retain state, but manager controls and pages must wait for fresh authorization.
 
-Phases 02 and 03 are complete. Automatic Netlify redeployment from `main` is verified. Phase 04 implementation and local acceptance are complete. Keep Phase 04 open until PR merge and production checks, including fresh login.
+Phases 02–04 are complete. PR #6 merged Employee Use Cases at `727bb58`. Netlify automatically deployed the release. Production acceptance passed 9/9, including login and logout.
+
+Phase 05 — Manager Review is next. Use the existing manager guard and database permissions. Keep manager review separate from owner editing. The Academy deadline is 17 December 2026, with the exact submission time pending confirmation.
 
 For My Use Cases, scope reads, updates and deletes to the authenticated owner even for managers. Match updates and deletes by record ID as well. Send only the five editable fields plus the owner UUID on creation. Require one returned row. Keep review fields read-only and use `src/lib/departments.ts` for both forms. Preserve database enforcement and [deferred QA](docs/qa/test-execution.md#phase-04-employee-crud).
 

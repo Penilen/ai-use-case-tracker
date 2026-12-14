@@ -477,7 +477,7 @@ Three additional local simulations used the real provider and guards with mocked
 
 ## Phase 04 Employee CRUD
 
-**14 December 2026 · Implementation and local acceptance complete on `feature/use-case-form`.** Phase 04 remains open for PR merge and production verification.
+**14 December 2026 · Implementation and local acceptance complete on `feature/use-case-form`.** The [release](#phase-04-release) subsequently completed Phase 04.
 
 | Evidence | Result | Scope |
 | --- | --- | --- |
@@ -508,6 +508,18 @@ Initial credential failures blocked the first attempts before setup. The success
 
 **9/9 PASS.** Both employees’ run-scoped snapshots matched before and after each probe. One temporary record created, one deleted, zero remaining. Both isolated sessions signed out. Existing manual records were preserved. No schema, grant, trigger or RLS changes.
 
-### Release and extended checks
+### Phase 04 release
 
-Phase 03 automatic redeployment from `main` was confirmed. CRUD-PROD-01, including post-redeployment login and production AC03–AC05, is **Not Executed**. CRUD Safari compatibility and pending-read or draft account switches (CRUD-SESSION-01) remain **Not Executed**. Retain Phase 08 coverage including LIFE-M02 (Partial), ROUTE-M09 and extended accessibility. See [accepted limitations](bug-reports.md#phase-04-employee-crud).
+**Phase 04 complete.** PR #6 merged feature commit `083665c659e440eb9964e8f91bf5c59ae068c2d0` into `main` at `727bb58d0f36e12d0fbb5aeb01013456f73fce76`.
+
+| Product-owner evidence | Result |
+| --- | --- |
+| Netlify Deploy Preview | 5/5 PASS |
+| Automatic production deployment from main | Successful |
+| Production acceptance | 9/9 PASS, including login and logout. Phase 03 login smoke-test follow-up closed. |
+
+**CRUD-PROD-01 · Partial evidence.** The release passed. The aggregate results do not itemize protected refresh, individual AC03–AC05 checks, manager owner scoping or smoke-data cleanup. Retain those checks for final evaluation. The confirmed cleanup above applies to the isolated security run.
+
+### Extended checks
+
+CRUD Safari compatibility and pending-read or draft account switches (CRUD-SESSION-01) remain **Not Executed**. Retain Phase 08 coverage including LIFE-M02 (Partial), ROUTE-M09 and extended accessibility. See [accepted limitations](bug-reports.md#phase-04-employee-crud).
