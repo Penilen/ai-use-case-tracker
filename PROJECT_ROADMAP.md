@@ -1,8 +1,8 @@
 # AI Use-Case Tracker roadmap
 
-**Academy submission deadline — 15 December 2026 at 15:00 Europe/Skopje.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
+**Academy submission deadline — extended to 17 December 2026. Exact submission time to be confirmed.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
 
-**Phases 00–03 complete. Phase 04 — Employee use case management remains open.** Implementation and local acceptance are complete. PR merge and production verification are pending.
+**Phases 00–04 complete. Next: Phase 05 — Manager Review.** No active blockers.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -83,12 +83,12 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 **Follow-up verification**
 
-- [x] Product owner confirmed automatic Netlify redeployment after a subsequent merge to `main`. The next release still requires a login smoke test.
+- [x] Product owner confirmed automatic Netlify redeployment after a subsequent merge to `main`. The Phase 04 production login and logout checks closed the outstanding smoke test.
 - [ ] Retain the full ROUTE-M09 direct-entry and refresh check across all five named paths for Phase 08. The initial results confirm SPA refresh without a per-path breakdown.
 
 ## 5. Implement employee use case management
 
-### Phase 04 — Employee use cases
+### Phase 04 — Employee use cases complete
 
 - [x] Tasks 04.1–04.4 — Inspect the existing contracts and implement owner-scoped listing, creation, editing and confirmed deletion for employees and managers.
 - [x] List each employee's own use cases newest first, showing title, AI tool, hours saved per week and status.
@@ -98,8 +98,9 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] Verify employees cannot access others' records or set review fields.
 - [x] Task 04.5 — [Local acceptance and targeted security regression](docs/qa/test-execution.md#phase-04-employee-crud). Owner checks passed 19/19 functional and 5/5 visual. Hosted checks passed 9/9. Offline fixes passed 14/14 plus CRUD-R07.
 - [x] Task 04.6 — Prepare documentation and review the release on `feature/use-case-form`.
-- [ ] Review and merge the PR into `main`. Verify Netlify publishes the merged revision.
-- [ ] In a private production window, verify fresh login, refresh, logout and AC03–AC05 with controlled records. Check manager owner scoping and remove only new smoke-test records. Record evidence before closing Phase 04.
+- [x] PR #6 merged `083665c` into `main` at `727bb58`. Netlify Deploy Preview passed 5/5 checks.
+- [x] Netlify automatically deployed the merge. [Production acceptance](docs/qa/test-execution.md#phase-04-release) passed 9/9, including login and logout.
+- [ ] Phase 08 — Verify AC03–AC05 individually in a private production window, including cross-account isolation. Confirm protected refresh and manager owner scoping. Reconcile only controlled smoke-test data.
 - [ ] Retain CRUD Safari and account-switching checks for extended QA, alongside Phase 08 lifecycle and accessibility coverage.
 
 ## 6. Create the manager account
@@ -108,6 +109,8 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] Assign `manager` manually with a targeted administrative SQL update. See [setup history](docs/qa/test-execution.md#manager-test-account). Keep grading credentials separate from QA records.
 
 ## 7. Implement manager review
+
+**Phase 05 — Manager Review is next.** The controlled manager account and database permissions are in place. Implementation has not started.
 
 - [ ] When building review forms, protect unsaved drafts across manager route unmounts during revalidation without exposing data after access loss.
 - [ ] Show managers all use cases with each author's name.
@@ -136,15 +139,15 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 ### Requirements Traceability Matrix
 
-Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Status as of 14 December 2026. All 11 checks require a private browser window on the live Netlify site. Local builds and hosted Supabase tests do not establish production acceptance.
+Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Status as of 14 December 2026. All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. “Not executed” refers to the separate Academy checks.
 
 | ID | Mandatory evaluation criterion | Implementation and roadmap step | Production |
 | --- | --- | --- | --- |
 | AC01 | HTTPS URL opens and Login loads without errors | Public HTTPS login entry verified in Incognito (4). | Passed |
 | AC02 | New user can sign up, log in and log out | The product owner registered a new employee account in production, logged out and logged back in with the same account (4). | Passed |
-| AC03 | Employee creates a case and sees it under My Use Cases as Idea | Owner list and creation implemented and accepted locally. Database defaults to Idea (3, 5). | Not executed |
-| AC04 | Employee edits and deletes their own case | Edit and confirmed deletion accepted locally. Owner permissions enforced by the database (3, 5). | Not executed |
-| AC05 | Employee cannot see others’ cases | Owner filter implemented. Hosted peer read filtered. Production cross-account check pending (3, 5). | Not executed |
+| AC03 | Employee creates a case and sees it under My Use Cases as Idea | Creation and owner list deployed. Verify Idea on the live list during final evaluation (3, 5). | Not executed |
+| AC04 | Employee edits and deletes their own case | Edit and confirmed deletion deployed. Verify both in the live evaluation (3, 5). | Not executed |
+| AC05 | Employee cannot see others’ cases | Owner filter deployed. Hosted peer read filtered. Production cross-account check pending (3, 5). | Not executed |
 | AC06 | Demo manager logs in and sees all cases including the grader’s | Manager and general production checks passed 6/6. Demo credentials and all-case visibility including the grader’s case remain pending (6, 7, 9). | Partial |
 | AC07 | Manager filters by status and department, changes status and adds a comment | Review permissions implemented. Filters and review UI pending (3, 7). | Not executed |
 | AC08 | Employee sees the updated status and comment on return | Read-only display implemented. Full manager-to-employee workflow awaits manager review (5, 7). | Not executed |

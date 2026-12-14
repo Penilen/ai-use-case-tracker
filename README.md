@@ -6,7 +6,9 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
-**Phase 03 — Initial Netlify deployment** is complete. Open [AI Use-Case Tracker](https://ai-use-case-tracker-5wlj.netlify.app). Phase 04 implementation and local acceptance are complete on `feature/use-case-form`. Phase 04 stays open until PR merge and production verification.
+**Phase 04 — Employee Use Cases is complete.** PR #6 merged `083665c` into `main` at `727bb58`. My Use Cases is live on [AI Use-Case Tracker](https://ai-use-case-tracker-5wlj.netlify.app). Phase 05 — Manager Review is next.
+
+The Academy submission deadline has been extended to **17 December 2026**. The exact time is pending confirmation.
 
 **Phase 02 — Authentication** is complete. PR #4 merged into `main` at `5e2575c`. Signed-out users reach `/login` from `/` and can choose **Create account** for `/register`. The legacy `/?view=register` link still works. Signed-in users can sign out even if their profile fails to load. AuthProvider handles session and profile synchronization. Registration implementation and [current acceptance checks](docs/qa/test-execution.md#current-acceptance) are complete as of 13 December 2026. The owner verified hosted registration and duplicate rejection. The owner accepted the UI refinement. [Focused pre-deployment QA](docs/qa/test-execution.md#focused-authentication-qa) is complete.
 
@@ -118,7 +120,7 @@ Keep `.env.local` out of version control. Use only public client values in `VITE
 
 Netlify published commit `5e2575c` on 14 December 2026. The GitHub integration builds from `main` with `npm run build` and publishes `dist`. Both public Supabase variables above are configured in Netlify. The Supabase Site URL points to production and email confirmation is disabled.
 
-Public HTTPS access was verified in Incognito. All 13 production functional checks passed (7 employee and 6 manager/general), including protected routes, SPA refresh and the GitHub footer. The product owner confirmed automatic redeployment from `main`. The initial 13 checks predate Employee CRUD. After the CRUD merge, verify the deployed revision, sign in afresh and complete the [production checks](PROJECT_ROADMAP.md#phase-04--employee-use-cases).
+Public HTTPS access was verified in Incognito. All 13 production functional checks passed (7 employee and 6 manager/general), including protected routes, SPA refresh and the GitHub footer. The product owner confirmed automatic redeployment from `main`. The initial 13 checks predate Employee CRUD. For [Phase 04](docs/qa/test-execution.md#phase-04-release), Netlify Deploy Preview passed 5/5 checks. Automatic production deployment succeeded and all 9 production acceptance checks passed, including login and logout.
 
 ## Optional Design Tooling
 
