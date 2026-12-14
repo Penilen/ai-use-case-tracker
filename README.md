@@ -6,7 +6,9 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
-**Phase 02 — Authentication** is in progress. Signed-out users reach `/login` from `/` and can choose **Create account** for `/register`. The legacy `/?view=register` link still works. Signed-in users can sign out even if their profile fails to load. AuthProvider handles session and profile synchronization. Registration implementation and [current acceptance checks](docs/qa/test-execution.md#current-acceptance) are complete as of 13 December 2026. The owner verified hosted registration and duplicate rejection. The owner accepted the UI refinement. [Focused pre-deployment QA](docs/qa/test-execution.md#focused-authentication-qa) is complete. Pull request, deployment and production verification are pending.
+**Phase 03 — Initial Netlify deployment** is complete. Open [AI Use-Case Tracker](https://ai-use-case-tracker-5wlj.netlify.app). Phase 04 — Employee use case management is ready to start.
+
+**Phase 02 — Authentication** is complete. PR #4 merged into `main` at `5e2575c`. Signed-out users reach `/login` from `/` and can choose **Create account** for `/register`. The legacy `/?view=register` link still works. Signed-in users can sign out even if their profile fails to load. AuthProvider handles session and profile synchronization. Registration implementation and [current acceptance checks](docs/qa/test-execution.md#current-acceptance) are complete as of 13 December 2026. The owner verified hosted registration and duplicate rejection. The owner accepted the UI refinement. [Focused pre-deployment QA](docs/qa/test-execution.md#focused-authentication-qa) is complete.
 
 Task 02.4 login and logout implementation and [current acceptance](docs/qa/test-execution.md#task-024-login-and-logout) are complete. All seven simulations and 26 owner checks passed, including hosted employee login, profile synchronization and logout in Chrome Incognito. The owner subsequently verified manager login, profile persistence and logout during Task 02.5. Extended verification remains open.
 
@@ -18,7 +20,7 @@ All five [migrations](supabase/migrations/) were applied manually through the Su
 
 Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`. The authentication workspace replaces the original setup placeholder.
 
-The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Use case management, manager review, analytics and deployment remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
+The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Use case management, manager review and analytics remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
 
 ## Task 02.5 routes
 
@@ -29,9 +31,9 @@ AuthProvider resolves the session and matching database profile before protected
 | `/use-cases` | Employees and managers |
 | `/manager/review`, `/manager/analytics` | Managers only. Employees see Access denied. |
 
-These pages are placeholders. Profile errors offer refresh and sign-out. Unknown paths show a recovery link. Database policies and triggers continue to enforce authorization. The Netlify rewrite in `public/_redirects` supports direct entry. Task 02.5 implementation and [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) are complete. Phase 02 remains open.
+These pages are placeholders. Profile errors offer refresh and sign-out. Unknown paths show a recovery link. Database policies and triggers continue to enforce authorization. The Netlify rewrite in `public/_redirects` supports direct entry. Task 02.5 implementation and [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) are complete.
 
-On 13 December 2026 the owner passed 41 routing checks and 14 post-fix retests in Chrome Incognito against hosted Supabase. BUG-AUTH-002 is closed for the reported flicker. Phase 08 retains natural hosted token renewal and manager-page gating (LIFE-M02), failure recovery, extended accessibility and network checks, and direct API regression. Verify deep links during deployment.
+On 13 December 2026 the owner passed 41 routing checks and 14 post-fix retests in Chrome Incognito against hosted Supabase. BUG-AUTH-002 is closed for the reported flicker. Phase 08 retains natural hosted token renewal and manager-page gating (LIFE-M02), failure recovery, extended accessibility and network checks, and direct API regression. Phase 08 also retains full direct-entry and refresh coverage across all five routes (ROUTE-M09).
 
 ### Authentication lifecycle
 
@@ -105,7 +107,9 @@ Keep `.env.local` out of version control. Use only public client values in `VITE
 
 ## Initial Netlify deployment
 
-After merging to `main`, connect the repository for automatic builds. Set the two public variables above at build time, run `npm run build` and publish `dist`. Set the Supabase Site URL to the live HTTPS URL. Verify login, both roles, sign-out, direct entry and refresh (ROUTE-M09) and public access to the repository from the footer. Local preview does not verify Netlify routing.
+Netlify published commit `5e2575c` on 14 December 2026. The GitHub integration builds from `main` with `npm run build` and publishes `dist`. Both public Supabase variables above are configured in Netlify. The Supabase Site URL points to production and email confirmation is disabled.
+
+Public HTTPS access was verified in Incognito. All 13 production functional checks passed (7 employee and 6 manager/general), including protected routes, SPA refresh and the GitHub footer. Automatic redeployment is configured and awaits verification after the next merge to `main`.
 
 ## Optional Design Tooling
 
