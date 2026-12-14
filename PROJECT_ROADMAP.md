@@ -1,8 +1,10 @@
 # AI Use-Case Tracker roadmap
 
+**Academy submission deadline — 15 December 2026 at 15:00 Europe/Skopje.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
+
 **Phase 01 — Database & Security is complete.**
 
-Phase 00 — Project Planning & Setup is complete. Phase 02 — Authentication has not started.
+Phase 00 — Project Planning & Setup is complete. Phase 02 remains open. Task 02.3 implementation and current acceptance checks are complete. Task 02.4 implementation and current acceptance checks are complete. Task 02.5 implementation and current acceptance checks are complete.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -44,15 +46,40 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 ## 4. Implement authentication and deploy
 
-- [ ] Integrate Supabase Auth on `feature/auth`.
-- [ ] Implement email/password sign-up and login, plus logout.
-- [ ] Redirect unauthenticated users who visit protected routes to the login page.
-- [ ] Add `public/_redirects` containing the single line `/* /index.html 200` for SPA routing.
-- [ ] Verify authentication and merge the branch through a GitHub pull request.
+- [x] Task 02.0 — Impeccable Setup & Visual Design Foundation. The product owner approved [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md).
+- [x] Task 02.1 — Supabase Client Integration. Validate public configuration and verify anonymous department access with a read-only request.
+- [x] Task 02.2 — Authentication State & Profile Management. Mount the shared provider and synchronize sessions with database profiles.
+- [x] Task 02.3 — Implement employee registration with Supabase departments and trigger-based profile creation.
+- [x] Task 02.3 — Complete [current acceptance checks](docs/qa/test-execution.md#current-acceptance) on 13 December 2026, including hosted signup, profile loading, session persistence after refresh, duplicate rejection and password enforcement. Both reported defects are closed.
+- [x] Commit Task 02.3 after approval.
+- [x] Task 02.4 — Implement login, registration links and logout with the shared AuthProvider. Run local simulations.
+- [x] Task 02.4 — Complete [current acceptance checks](docs/qa/test-execution.md#task-024-login-and-logout) on 13 December 2026. The owner verified employee login, session persistence, logout, navigation and registration regression in Chrome Incognito.
+- [x] Commit Task 02.4 after approval.
+- [x] Task 02.5 — Add dedicated public routes, profile and role guards, unauthorized and missing page states, and the responsive authenticated layout with three placeholder pages.
+- [x] Add `public/_redirects` containing the single line `/* /index.html 200` for SPA routing. Verify the built file and local preview paths.
+- [x] Task 02.5 — Separate initial loading from same-session revalidation and verify the [lifecycle policy](README.md#authentication-lifecycle) locally.
+- [x] Task 02.5 — Complete [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) on 13 December 2026. All 41 routing checks passed. Close BUG-AUTH-002 for refresh and tab-return flicker after nine manager and five employee retests.
+- [x] Commit Task 02.5 after approval.
+- [x] Task 02.6.2 — Install [reference-only Unslop](README.md#unslop-reference-only) locally for explicit use. Verify archive integrity, attribution, metadata and unchanged Impeccable files.
+- [x] Task 02.6.2 complete — The product owner manually verified Codex autocomplete for both `$unslop` and `$impeccable`. Both checks passed.
+- [x] Task 02.6 — Implement and accept the UI/UX refinement. UX-AUTH-001 closed within scope. Phase 02 remains open.
+  - [x] Task 02.6.3 — Complete the read-only Unslop source audit. Record the [audit findings and visual observations](DESIGN.md#direction-c--hybrid-editorial-workspace) separately.
+  - [x] Task 02.6.4 — Specify Direction C, Hybrid Editorial Workspace. The product owner approved the direction after reviewing concepts and screenshots. Authentication layout implementation was approved for Task 02.6.5.
+  - [x] Task 02.6.5 — Refine the 39/61 authentication split, Manrope 650 headings and shared Login (416px) and Registration (512px) variants. Correct password pairing across the desktop breakpoint.
+  - [x] Task 02.6.6 — Add one completion bar above five unchanged vertical password rules. Enhance the native Department picker with a centered trigger and platform fallback. The owner passed [V01–V08](docs/qa/test-execution.md#hybrid-editorial-authentication-ui).
+  - [x] Department decision — Retain native selection with progressive enhancement. Any custom replacement requires separate approval.
+  - [x] Task 02.6.7 — Editorial Workspace accepted for employees and managers on desktop and mobile. Reduced the sidebar from 288px to 252px, refined active links and icons, aligned workspace content and compacted the account row with initials and labeled sign-out icons. Offline Chrome measured a 294px expanded manager header. [N01–N07](docs/qa/test-execution.md#editorial-workspace-navigation) passed, including real-session sign-out for both roles and employee denial on direct manager URLs.
+  - [x] Task 02.6.8 — Refined recovery presentation in CSS. [Recovery QA](docs/qa/test-execution.md#recovery-and-sign-out-navigation) passed 51/51 offline checks and 9/9 owner criteria, including two covered by the 6/6 sign-out retest. BUG-AUTH-003 Closed — Verified. Successful sign-out replaces the current route with `/login`.
+  - [x] Task 02.6.9 — Complete the audit and five [locally verified corrections](docs/qa/test-execution.md#targeted-accessibility-and-compatibility-corrections). Owner checks A01–A04 passed. Retain comprehensive accessibility checks, including zoom, reflow, contrast, forced colors and screen-reader behavior, plus extended hosted authentication verification.
+- [x] Task 02.7 — [Focused pre-deployment authentication QA](docs/qa/test-execution.md#focused-authentication-qa) complete. Existing owner evidence and three additional lifecycle simulations support PR review. Phase 02 remains open.
+- [ ] Phase 08 — LIFE-M02 **Partial — Hosted verification pending**. Observe natural renewal on shared and active manager pages, confirm gating and sign out. Verify real expiry, prolonged loading, profile failures and recovery.
+- [ ] Phase 08 — Complete remaining registration and [route cases](docs/qa/test-execution.md#task-025-routing-and-layout), department loading and retry, full department UUID comparison, rapid or duplicate submissions, network recovery, validation focus and request checks, password managers, responsive errors, accessibility and browser compatibility.
+- [ ] Phase 08 — Repeat direct Data API authorization checks and cover isolated automation, rate limits, logout failures and both signup session outcomes. Reconcile test accounts before controlled cleanup. Retain the designated employee and manager until testing is complete.
+- [ ] Task 02.8 — Push `feature/auth`, open a GitHub pull request against `main`, review and merge after approval.
 - [ ] Connect Netlify to the GitHub repository for automatic deployments from `main`.
 - [ ] Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Netlify.
 - [ ] Set the Supabase Site URL to the Netlify production URL.
-- [ ] Deploy to Netlify and verify the deployed app.
+- [ ] Deploy to Netlify and verify the deployed app, including direct URL entry and refresh (ROUTE-M09).
 
 ## 5. Implement employee use case management
 
@@ -65,11 +92,12 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 ## 6. Create the manager account
 
-- [ ] Create the account and verify its initial role is `employee`.
-- [ ] Manually assign the `manager` role in the Supabase Dashboard.
+- [x] Register the separate controlled manager test account and verify its initial `employee` role.
+- [x] Assign `manager` manually with a targeted administrative SQL update. See [setup history](docs/qa/test-execution.md#manager-test-account). Keep grading credentials separate from QA records.
 
 ## 7. Implement manager review
 
+- [ ] When building review forms, protect unsaved drafts across manager route unmounts during revalidation without exposing data after access loss.
 - [ ] Show managers all use cases with each author's name.
 - [ ] Provide filters by status and department.
 - [ ] Let managers add or edit comments and change the status to `Idea`, `Testing`, `In use` or `Rejected`.
@@ -77,7 +105,7 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 ## 8. Build the analytics dashboard with a custom Codex skill
 
-- [ ] Create a reusable Codex skill under `.agents/skills/`.
+- [ ] Create the mandatory original, reusable Phase 06 Codex skill under `.agents/skills/`. Neither Impeccable nor Unslop fulfills this requirement.
 - [ ] Use the skill at least once during development of the manager dashboard.
 - [ ] Commit the skill to the repository.
 - [ ] Show total weekly hours saved, counting only use cases with status `In use`.
@@ -89,9 +117,28 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 - [ ] Add at least 10 sample use cases across at least 3 departments.
 - [ ] Display the demo manager account's email and password on the login page.
-- [ ] Add a footer link to the project's public GitHub repository.
+- [x] Add the project GitHub link to the authenticated footer in Task 02.5.
+- [ ] Verify public repository access from the deployed footer.
 
 ## 10. Evaluate and submit
+
+### Requirements Traceability Matrix
+
+Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Status as of 14 December 2026. All 11 checks require a private browser window on the live Netlify site. Local builds and hosted Supabase tests do not establish production acceptance.
+
+| ID | Mandatory evaluation criterion | Implementation and roadmap step | Production |
+| --- | --- | --- | --- |
+| AC01 | HTTPS URL opens and Login loads without errors | Login implemented. Netlify deployment pending (4). | Not executed |
+| AC02 | New user can sign up, log in and log out | Implemented with hosted Auth and owner-tested locally (4). | Not executed |
+| AC03 | Employee creates a case and sees it under My Use Cases as Idea | Database enforces Idea. Create and list UI pending (3, 5). | Not executed |
+| AC04 | Employee edits and deletes their own case | Owner permissions tested via API. UI pending (3, 5). | Not executed |
+| AC05 | Employee cannot see others’ cases | RLS tested via API. Employee list and cross-account UI check pending (3, 5). | Not executed |
+| AC06 | Demo manager logs in and sees all cases including the grader’s | Manager login tested. All-case list and grading credentials on Login pending (6, 7, 9). | Not executed |
+| AC07 | Manager filters by status and department, changes status and adds a comment | Review permissions implemented. Filters and review UI pending (3, 7). | Not executed |
+| AC08 | Employee sees the updated status and comment on return | Read-only review display pending (5, 7). | Not executed |
+| AC09 | Dashboard figures match the data | Placeholder only. Dashboard, original Codex skill and demo data pending. Count only In use cases for savings (8, 9). | Not executed |
+| AC10 | Refreshing any page avoids a server 404 | SPA fallback in `public/_redirects`. Deployed refresh checks pending (4). | Not executed |
+| AC11 | Footer links to the GitHub repository | Authenticated footer implemented. Public access from deployed app pending (9). | Not executed |
 
 - [ ] Run all 11 official evaluation checks against the live app in a private browser window.
 - [ ] Keep the Supabase project active until grading.

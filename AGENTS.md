@@ -4,6 +4,8 @@
 
 The AI Use-Case Tracker is a secure web application for the Brainster AI Implementers Academy. Employees report AI use cases. Managers review submissions and analyze weekly productivity savings.
 
+Read [PRODUCT.md](PRODUCT.md) for product context, user workflows and scope. Follow [DESIGN.md](DESIGN.md) for Burgundy Forest Editorial UI implementation and accessibility rules. Design guidance does not change functional or security requirements.
+
 ## Technology Stack
 
 - Build the UI with React, TypeScript, Vite, Tailwind CSS and React Router.
@@ -131,6 +133,7 @@ Each row represents one implemented policy. Use the authenticated UUID for owner
 - Handle loading, empty, success and error states.
 - Validate input in both the application and the database.
 - Write code, comments and documentation in English.
+- Use concise English comments to explain the reasoning behind non-obvious logic, security decisions and complex implementation details.
 
 ## Development Commands
 
@@ -164,12 +167,29 @@ OpenAI Codex is an approved replacement for Claude Code.
 
 Keep `AGENTS.md` and `PROJECT_ROADMAP.md` updated as the project evolves. Store reusable Codex skills under `.agents/skills/`.
 
+### Design skills
+
+- Invoke `$impeccable` or `$unslop` only when the user explicitly requests that skill. Use one at a time. If both reviews are requested, separate them into distinct passes.
+- Treat recommendations as advisory. Preserve Academy requirements, `PRODUCT.md` and `DESIGN.md` unless the product owner explicitly approves a change. Keep the original Phase 06 custom Codex skill requirement. Neither third-party skill satisfies it.
+- Keep telemetry disabled. Use `DO_NOT_TRACK=1` for Impeccable. Obtain explicit approval before enabling hooks, using Live Mode or requesting elevated access.
+- Unslop is [project-local and reference-only](README.md#unslop-reference-only). Script-dependent workflows are unavailable and prohibited. Do not run bundled scripts, install browser tooling, connect external services or upload screenshots or authenticated content.
+
 ## Current Scope
 
 Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`.
 
 Phase 01 — Database & Security is complete. PR #2 merged `feature/database-security` into `main` at `c8a5cb7`, completing Task 01.11.
 
-Phase 02 — Authentication has not started.
+Task 02.0 — Impeccable Setup & Visual Design Foundation is complete. Task 02.1 — Supabase Client Integration is complete. Import the shared client from `src/lib/supabase.ts`.
+
+Task 02.2 — Authentication State & Profile Management is complete. Use `useAuth` from `src/features/auth/AuthContext.ts` for session and profile state. Only a loaded database profile can supply the application role. Phase 02 remains open.
+
+Task 02.3 — Employee Registration is available at `/register`. Send only `full_name` and `department_id` as sign-up metadata. The database trigger creates the employee profile. Current acceptance checks are complete. Committed in `321765a`. See [registration QA](docs/qa/test-execution.md#current-acceptance) for deferred checks.
+
+Task 02.4 — Login and logout are implemented. Signed-out visitors see login at `/login`. [Current acceptance](docs/qa/test-execution.md#task-024-login-and-logout) is complete. Extended QA remains open. Keep session and profile changes in AuthProvider.
+
+Task 02.5 — Protected routing and AppLayout are implemented. Keep protected pages under ResolveAuth and RequireAuth, with manager pages under RequireManager. RLS and triggers enforce data access. The three pages are placeholders. [Current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) is complete for both roles. Preserve the designated employee and manager accounts for extended QA.
+
+Follow the [profile freshness policy](README.md#authentication-lifecycle). During `revalidating`, shared routes may retain state, but manager controls and pages must wait for fresh authorization.
 
 Prioritize mandatory requirements over optional features and visual polish. Consult `PROJECT_ROADMAP.md` and follow the scope of the current approved task.

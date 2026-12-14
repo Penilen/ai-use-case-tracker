@@ -1,0 +1,170 @@
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  overflow-wrap: anywhere;
+  --gutter: clamp(16px, 4vw, 56px);
+}
+
+.app-layout .skip-link {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 12px;
+  background: var(--color-surface);
+}
+
+.app-layout .skip-link:not(:focus) { clip-path: inset(100%); }
+
+.app-sidebar {
+  --sidebar-rule: 1px solid rgb(255 255 255 / 22%);
+  background: var(--color-secondary);
+  color: var(--color-surface);
+  padding-inline: 16px;
+}
+
+.app-sidebar :focus-visible { outline-color: var(--color-canvas); }
+.app-sidebar svg { flex: none; }
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: 8px;
+  gap: 8px;
+}
+
+.app-sidebar button, .app-sidebar nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.app-sidebar button { cursor: pointer; }
+.app-sidebar button:disabled { cursor: wait; }
+.app-sidebar button:enabled:hover, .app-sidebar nav a:hover { background: rgb(255 255 255 / 8%); }
+.menu-trigger { border: 1px solid rgb(255 255 255 / 50%); }
+
+#app-menu {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 12px;
+  border-top: var(--sidebar-rule);
+}
+
+#app-menu.expanded { display: flex; }
+.workspace-label { display: none; }
+.app-sidebar nav { display: grid; gap: 4px; }
+
+.app-sidebar nav a {
+  border-inline-start: 4px solid transparent;
+  gap: 12px;
+}
+
+.app-sidebar nav [aria-current="page"] {
+  border-inline-start-color: var(--color-canvas);
+  background: rgb(255 255 255 / 13%);
+  font-weight: 600;
+}
+
+.app-account {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) fit-content(45%);
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: var(--sidebar-rule);
+  font-size: 0.875rem;
+}
+
+.app-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  min-height: 36px;
+  border-radius: 50%;
+  background: var(--color-canvas);
+  color: var(--color-secondary);
+  font-weight: 600;
+}
+
+.app-identity p:first-child { font-weight: 600; }
+.app-identity p + p { color: var(--color-canvas); }
+.app-account [role="alert"] {
+  grid-column: 1 / -1;
+  border-inline-start: 4px solid var(--color-canvas);
+  padding-inline-start: 12px;
+}
+.app-account button { grid-column: -2; font-size: 0.875rem; }
+.app-account [role="alert"] + button { grid-column: 1 / -1; justify-self: start; }
+
+.app-layout main { padding: var(--gutter); }
+.app-layout main:focus { outline-offset: -4px; }
+.app-layout h1 {
+  font: 650 clamp(1.75rem, 4vw, 2rem)/1.2 var(--font-heading);
+  letter-spacing: -0.025em;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-divider);
+}
+.app-layout main p { max-width: 56ch; margin-top: 16px; }
+.app-layout main > [role="status"] { margin-top: 0; color: var(--color-secondary); }
+.app-layout main > p + a { margin-top: 8px; min-height: 44px; }
+.app-layout footer {
+  margin-inline: var(--gutter);
+  padding-block: 16px;
+  border-top: 1px solid var(--color-divider);
+  font-size: 0.875rem;
+}
+
+.app-layout :is(main, footer) a {
+  display: inline-block;
+  padding-block: 8px;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 60rem) {
+  .app-layout {
+    grid-template-columns: 252px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .app-sidebar {
+    grid-row: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px 16px;
+  }
+
+  .app-brand { padding: 0 8px 24px; }
+  .app-sidebar .menu-trigger { display: none; }
+  #app-menu { display: flex; padding-block: 24px 0; }
+  .workspace-label {
+    display: block;
+    padding-inline: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-canvas);
+  }
+
+  .app-account {
+    grid-template-columns: auto minmax(0, 1fr);
+    margin-top: auto;
+    padding: 20px 4px 0;
+    gap: 12px;
+  }
+
+  .app-account button { grid-column: 1 / -1; }
+}

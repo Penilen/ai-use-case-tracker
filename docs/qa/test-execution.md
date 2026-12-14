@@ -1,0 +1,476 @@
+# Authentication execution record
+
+[Task 02.4 login and logout](#task-024-login-and-logout) · [Task 02.5 routing and layout](#task-025-routing-and-layout)
+
+## Task 02.3 · Registration
+
+[UC-AUTH-001](use-cases.md) · [Test cases](test-cases.md)
+
+Historical Task 02.3 implementation report on `feature/auth`. Initial results are preserved below. The final UI refinement has a separate local run. The [Phase 01 security suite](../database-security-testing.md#final-hosted-run) and Task 02.1 department count are separate evidence and do not establish registration page results.
+
+For a new run, append the date, tester, revision, environment and relevant rows. Record sanitized evidence and link a bug only if one exists. A dash means no entry.
+
+## Current acceptance
+
+**13 December 2026 · Task 02.3 implementation and current acceptance complete · Commit pending at that checkpoint, subsequently committed in `321765a`.** Phase 02 remains open. The product owner supplied the browser and Dashboard observations. No new hosted tests were run during consolidation.
+
+| Latest disposition | Formal IDs (REG- prefix) | Count |
+| --- | --- | ---: |
+| Pass | S01–S26, H01–H02, M06–M09, M12–M13 | 34 |
+| Partial | M01, M03–M05, M10–M11, M15, M17 | 8 |
+| Not Executed | M02, M16, M18, A01–A04 | 7 |
+| Deferred visual decision | M14 | 1 |
+
+Count each of the 50 IDs once. Prior attempts below retain their original outcomes. The owner's 8 UI, 10 validation and 10 frontend password checks all passed. They are evidence for existing cases, not 28 additional cases. Partial means that one or more formal expectations remain unverified.
+
+### Owner results and retests · 13 December 2026
+
+| ID | Current status | Actual result and evidence | Remaining verification or reference |
+| --- | --- | --- | --- |
+| REG-H01 | Pass | Later hosted evidence supersedes the original sandbox block. The anonymous Finance lookup returned HTTP 200 and a usable ID. The owner saw Finance, HR, IT, Marketing and Sales in order through the application’s hosted lookup and selected a department. | Combined API and browser evidence. The HTTP status was recorded for the lookup, not a capture of the entire list response. |
+| REG-H02 | Pass | Five policy-specific rejections below. Dashboard counts and visible records remained unchanged after the negative API tests and duplicate retest. | Stored-record comparison passed. |
+| REG-M01 | Partial | Correct placeholder, five departments in order and selection worked. | Slow-load announcement and disabled submission Not Executed. |
+| REG-M02 | Not Executed | No manual failure injected. | Block and retry department retrieval in Phase 08. |
+| REG-M03 | Partial | Required fields, blank-only name, missing department, missing password and mismatched passwords rejected. Invalid email passed on retest. The first address was syntactically valid, so no defect was confirmed. | First-error focus and request-level check for every invalid submission remain unverified. |
+| REG-M04 | Partial | Application signup succeeded at exactly eight compliant characters. Auth user and profile created, profile loaded successfully. | Actual rapid double submission and request counting Not Executed. Duplicate email is a separate check. |
+| REG-M05 | Partial | Dashboard showed automatic profile creation, matching Auth and profile IDs, correct full name and a visual match to IT. | Department UUID truncated in the screenshot. Compare the full stored value later. |
+| REG-M06 | Pass | Form has no role selector. Dashboard showed the default employee role. | Registration form review and owner inspection. |
+| REG-M07 | Pass | The employee session persisted after browser refresh with the profile available. | Owner browser observation. |
+| REG-M08 | Pass | Duplicate signup rejected. User stayed signed out. The exact generic alert below appeared. No extra user or profile and the existing profile appeared unchanged in the Dashboard. | UX-AUTH-002 retest passed. |
+| REG-M09 | Pass | Seven characters rejected. Omitting uppercase, lowercase, a digit or a supported symbol also failed individually. Eight compliant characters passed locally and through hosted registration. A longer compliant password satisfied the form. | Manual policy checks, distinct from direct API enforcement. |
+| REG-M10 | Partial | Visible keyboard focus and keyboard activation of visibility buttons confirmed. | Full keyboard traversal and screen-reader announcements pending. |
+| REG-M11 | Partial | Owner passed browser-emulated checks at 1440px, 1366 × 768px, 768px, 375px and 320px. Additional screenshot evidence at 400 × 898px. | No physical-device claim. The specified 1280px check and full error-state matrix remain unverified. |
+| REG-M12 | Pass | Owner verified consistent select height, placeholder and selection after the initial failure. | BUG-AUTH-001 closed. |
+| REG-M13 | Pass | Owner saw the favicon and no related HTTP 404 on retest. | BUG-UI-001 closed. |
+| REG-M14 | Deferred | Initial rejection followed by provisional acceptance for development. Later dissatisfaction with composition remains open. | UX-AUTH-001 final approval and custom dropdown review in Task 02.6. |
+| REG-M15 | Partial | Keyboard activation and independent visibility worked. Password values were preserved and toggling did not submit. | Screen-reader action announcements pending. |
+| REG-M16 | Not Executed | No password-manager run reported. | Phase 08. |
+| REG-M17 | Partial | Requirement indicators updated while typing and deleting. | Paste is intentionally allowed. Paste interaction and screen-reader feedback remain unverified. |
+| REG-M18 | Not Executed | Manual Show/Hide preserved values and validation state. | Autofill-specific scenario not run. |
+
+**REG-M08 · UX-AUTH-002** — Verified browser message, with the functional link deferred to Task 02.4.
+
+> Unable to create an account. If you already have an account, please sign in.
+
+**Stored records and cleanup** — The owner independently compared Dashboard counts and visible records after the negative API checks and duplicate retest. Final counts remained **4 auth.users** and **4 public.profiles**. No additional records were observed. Four test accounts await controlled cleanup. Preserve the designated employee account for Task 02.4. No accounts were deleted during documentation.
+
+**Follow-up** — Phase 08 retains incomplete manual cases after focused QA. Phase 08 tracks remaining authorization and API edge cases including REG-A01–A04. See the [roadmap](../../PROJECT_ROADMAP.md) and [findings](bug-reports.md).
+
+## Prior local simulations
+
+Source labels refer to the Task 02.3 report, section 6, local simulated registration checks. Results cover mocked handlers and markup only. No browser or hosted signup evidence was collected.
+
+| ID | Actual result | Status | Evidence | Related bug ID |
+| --- | --- | --- | --- | --- |
+| REG-S01 | Required field errors returned | Pass | Validation simulation | — |
+| REG-S02 | Whitespace-only name rejected | Pass | Validation simulation | — |
+| REG-S03 | Malformed addresses rejected | Pass | Validation simulation | — |
+| REG-S04 | Unknown department rejected | Pass | Validation simulation | — |
+| REG-S05 | Password mismatch detected | Pass | Validation simulation | — |
+| REG-S06 | Password spaces preserved | Pass | Signup simulation | — |
+| REG-S07 | Department failure message rendered | Pass | Department markup simulation | — |
+| REG-S08 | Empty list message rendered | Pass | Department markup simulation | — |
+| REG-S09 | Finance rendered | Pass | Department markup simulation | — |
+| REG-S10 | Invalid submission blocked | Pass | Signup simulation | — |
+| REG-S11 | Only one signup call while pending | Pass | Signup simulation | — |
+| REG-S12 | Trimmed values and exact metadata matched | Pass | Signup simulation | — |
+| REG-S13 | Weak password guidance rendered | Pass | Signup simulation | — |
+| REG-S14 | Retry accepted after error | Pass | Signup simulation | — |
+| REG-S15 | Session response showed account creation | Pass | Signup simulation | — |
+| REG-S16 | No-session response showed confirmation instructions | Pass | Signup simulation | — |
+
+## Final UI refinement · Local simulation
+
+The REG-S01–S16 regression checks passed again using mocked responses. The following checks used React with a minimal simulated DOM. Native keyboard events and password managers require manual verification.
+
+| ID | Actual result | Status | Evidence | Related bug ID |
+| --- | --- | --- | --- | --- |
+| REG-S17 | Both fields toggled independently. Nodes, synthetic values and autofill hints persisted. | Pass | React DOM simulation assertions | — |
+| REG-S18 | Native button types, action labels and control references matched. Click handlers made no signup calls. | Pass | Mocked signup counter and button properties | — |
+
+## Password policy · Local simulation
+
+React handler and markup simulations used a mocked Supabase client. Existing registration and visibility checks were repeated with compliant positive fixtures. Backend weak-password handling still displayed guidance. No hosted requests were made.
+
+| ID | Actual result | Status | Evidence | Related bug ID |
+| --- | --- | --- | --- | --- |
+| REG-S19 | Seven characters blocked | Pass | Length check and zero signup calls | — |
+| REG-S20 | Eight compliant characters accepted locally | Pass | Validator returned no errors | — |
+| REG-S21 | Missing lowercase blocked | Pass | Rule state and zero signup calls | — |
+| REG-S22 | Missing uppercase blocked | Pass | Rule state and zero signup calls | — |
+| REG-S23 | Missing digit blocked | Pass | Rule state and zero signup calls | — |
+| REG-S24 | Missing symbol blocked. All 32 ASCII symbols recognized. | Pass | Mock counter and ASCII enumeration | — |
+| REG-S25 | Longer compliant password accepted locally | Pass | Validator returned no errors | — |
+| REG-S26 | Indicators changed on input, replacement, deletion and reset | Pass | Rendered state assertions | — |
+
+## Hosted read-only request
+
+The original sandbox attempt received no HTTP response. See the later REG-H01 pass above.
+
+| ID | Actual result | Status | Evidence | Related bug ID |
+| --- | --- | --- | --- | --- |
+| REG-H01 | Sandbox transport failure, status 0. No rows verified. | Blocked | Task 02.3 report §6, hosted department retrieval | — |
+
+## Direct Auth API enforcement · REG-H02
+
+2026-12-13 17:08:48 UTC · Hosted Supabase · Run `554486ef7075c8f5` on `feature/auth`.
+
+The sandbox DNS lookup failed with `ENOTFOUND` before any signup. With network access, the Finance department lookup returned HTTP 200. Five sequential requests went directly to `POST /auth/v1/signup` using the publishable key, distinct synthetic aliases and valid profile metadata. Each case omitted one requirement. No React validation ran.
+
+| ID | Actual result | Status | Evidence | Related bug ID |
+| --- | --- | --- | --- | --- |
+| REG-H02 | All five passwords rejected. No user or session returned. | Pass (API enforcement) | Sanitized response summary below | — |
+
+| Attempt | Unmet requirement | HTTP | Auth error code | Supabase reason | User returned | Session returned |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Minimum length (7 characters) | 422 | `weak_password` | `length` | No | No |
+| 2 | Lowercase letter | 422 | `weak_password` | `characters` | No | No |
+| 3 | Uppercase letter | 422 | `weak_password` | `characters` | No | No |
+| 4 | Digit | 422 | `weak_password` | `characters` | No | No |
+| 5 | Supported symbol | 422 | `weak_password` | `characters` | No | No |
+
+**Independent stored-record check at the time of the API run — Not Executed.** The publishable key without a session cannot list Auth users or read profiles. No response indicated an unexpected account. The later independent Dashboard check passed as recorded above.
+
+## Manual browser and hosted registration · Historical baseline
+
+At the initial checkpoint REG-M01 through REG-M11 were pending. The separate Safari inspection below did not establish their results.
+
+| ID | Actual result | Status | Evidence | Related bug ID |
+| --- | --- | --- | --- | --- |
+| REG-M01 | — | Not Executed | — | — |
+| REG-M02 | — | Not Executed | — | — |
+| REG-M03 | — | Not Executed | — | — |
+| REG-M04 | — | Not Executed | — | — |
+| REG-M05 | — | Not Executed | — | — |
+| REG-M06 | — | Not Executed | — | — |
+| REG-M07 | — | Not Executed | — | — |
+| REG-M08 | — | Not Executed | — | — |
+| REG-M09 | — | Not Executed | — | — |
+| REG-M10 | — | Not Executed | — | — |
+| REG-M11 | — | Not Executed | — | — |
+
+### Initial Safari inspection · Product owner
+
+Safari on macOS, local Vite server. Findings transcribed from the owner’s report. These were the original observations before retesting.
+
+| ID | Actual result | Status | Evidence | Related bug ID |
+| --- | --- | --- | --- | --- |
+| REG-M12 | Department select visibly shorter than text and password inputs. Finance was selected manually. | Fail | Owner’s visual comparison | [BUG-AUTH-001](bug-reports.md#bug-auth-001--department-dropdown-height-is-inconsistent-in-safari) |
+| REG-M13 | HTTP 404 for `/favicon.ico` on `localhost:5173`. | Fail | Owner’s Safari console observation | [BUG-UI-001](bug-reports.md#bug-ui-001--missing-favicon-causes-http-404) |
+
+### Product owner visual review
+
+| ID | Actual result | Status | Evidence | Related request ID |
+| --- | --- | --- | --- | --- |
+| REG-M14 | Registration looks overly basic and insufficiently reflects Burgundy Forest Editorial. | Rejected | Owner’s visual assessment | [UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity) |
+
+### Password visibility · Initial checkpoint before owner testing
+
+| ID | Actual result | Status | Evidence | Related bug ID |
+| --- | --- | --- | --- | --- |
+| REG-M15 | — | Not Executed | — | — |
+| REG-M16 | — | Not Executed | — | — |
+| REG-M17 | — | Not Executed | — | — |
+| REG-M18 | — | Not Executed | — | — |
+
+## Future automated coverage
+
+Planned only. No automation added.
+
+| ID | Actual result | Status | Evidence | Related bug ID |
+| --- | --- | --- | --- | --- |
+| REG-A01 | — | Not Executed | — | — |
+| REG-A02 | — | Not Executed | — | — |
+| REG-A03 | — | Not Executed | — | — |
+| REG-A04 | — | Not Executed | — | — |
+
+## Task 02.4 Login and logout
+
+**13 December 2026 · Implementation and current acceptance complete.** Phase 02 remains open. At the Task 02.4 checkpoint the 15 [formal cases](test-cases.md#task-024--login-and-logout) comprise seven simulated passes and eight manual cases (one Pass, five Partial, two Not Executed). The 26 owner checks are evidence within these cases.
+
+### Local simulations
+
+13 December 2026 · Codex · feature/auth working tree based on `321765a` · Node 26.14.0. [Cases](test-cases.md#task-024--login-and-logout). Local simulations used in-memory Vite transforms, mock hooks, form objects, router targets and Supabase calls. A separate React static render with MemoryRouter verified both link URLs, autofill hints, registration-only password rules and sign-out on profile failure. No browser, real storage or hosted requests. Historical registration results above remain separate.
+
+| Case | Status | Actual result | Evidence | Bug ID |
+| --- | --- | --- | --- | --- |
+| AUTH-S01 | Pass | Invalid input blocked and focused. Short password and spaces preserved. | Handler assertions | — |
+| AUTH-S02 | Pass | One pending call, disabled submit and matching credential messages. | Deferred promise and alert comparison | — |
+| AUTH-S03 | Pass | Rate and network guidance appeared. Retry cleared errors. | Mock responses and exception | — |
+| AUTH-S04 | Pass | Masked, visible, masked with correct names, type and autofill hint. | Rendered props | — |
+| AUTH-S05 | Pass | Both database roles loaded, stale and unsupported roles withheld. Sign out available during lookup. | Provider event and profile mocks | — |
+| AUTH-S06 | Pass | Duplicate blocked. Both failure paths allowed retry. Sign-out cleared session and profile and returned login. | Mock action and provider event | — |
+| AUTH-S07 | Pass | Form selection, links, confirmation guard, metadata and autofill hints matched. | Render and signup assertions | — |
+
+### Manual and hosted results at the Task 02.4 checkpoint
+
+Product owner · 13 December 2026 · Chrome Incognito. All 26 checks passed after retest. Browser observations cover the interface and navigation. Hosted results come from the owner's Supabase-backed run. No additional hosted requests were made during consolidation.
+
+| Case | Status | Actual result | Evidence | Bug ID |
+| --- | --- | --- | --- | --- |
+| AUTH-M01 | Partial | Employee login, profile readiness and refresh passed. Hosted manager login and refresh Not Executed. | B03–B06, C04, owner screenshot | — |
+| AUTH-M02 | Partial | Field validation passed. Both hosted credential failures showed identical generic messaging. Detailed error associations, focus and absence of network requests Not Executed. | A02–A03, B01–B02 | — |
+| AUTH-M03 | Not Executed | Throttling, simultaneous submits, offline recovery and browser 429 handling remain open. Recovery from incorrect credentials does not cover network failures. | — | — |
+| AUTH-M04 | Partial | Login visibility toggle passed. Keyboard, assistive technology, value retention with autofill and password-manager checks Not Executed. | A04 | — |
+| AUTH-M05 | Pass | Both forms, history and inline recovery navigation worked. Hosted duplicate rejection exercised the generic failure path. Static link inspection confirmed credential-free destinations. | A01, A05–A08, D07 and rendered links | — |
+| AUTH-M06 | Partial | Employee sign-out, refresh, Back, re-login and repeated sign-out passed. Manager logout and rapid repeat clicks under throttling Not Executed. | C01–C05 | — |
+| AUTH-M07 | Not Executed | Profile failure, failed sign-out and recovery remain open. | — | — |
+| AUTH-M08 | Partial | Registration controls, validation, duplicate rejection and recovery link passed. New employee registration succeeded during preparation. Separate stubbed success paths with and without a session Not Executed. | D01–D07 and hosted preparation | — |
+
+### Owner checklist mapping
+
+Each row lists checks in execution order. The mapping uses the existing manual case numbers. No additional formal IDs were created.
+
+| Group | Checks and primary formal case | Final result |
+| --- | --- | --- |
+| A · Browser validation and navigation | A01 default login (M05), A02 required fields and A03 malformed email (M02), A04 password visibility (M04), A05 no signup rules on login, A06 login to registration, A07 registration to login and A08 Back and Forward (M05) | 8/8 Pass |
+| B · Hosted employee login | B01 incorrect password and B02 nonexistent account rejected with matching messages (M02), B03 successful recovery, B04 employee login, B05 profile synchronization and B06 session persisted after refresh (M01) | 6/6 Pass |
+| C · Hosted logout and browser history | C01 sign out, C02 still signed out after refresh, C03 Back did not restore account, C04 sign in again after correction and C05 sign out again (M06) | 5/5 Pass after retest |
+| D · Registration regression | D01 department available and selectable, D02 required fields, D03 dynamic requirements, D04 confirmation mismatch, D05 independent toggles retained values and D06 hosted duplicate rejection (M08), D07 recovery link opened login (M05) | 7/7 Pass |
+
+**B05 evidence** — The owner reported a screenshot showing “You're signed in. Your profile is ready.” Only the status text is recorded.
+
+**Test data and cleanup** — The original designated employee account could not be accessed because its password was uncertain. The owner successfully registered an additional controlled employee and used it for the remaining hosted checks. Retain this account for future QA and include it alongside the four earlier accounts in the cleanup inventory. The Task 02.3 Dashboard counts are historical. No fresh record count was taken during consolidation.
+
+**C04 attempt history** — The first attempt failed with HTTP 400 `invalid_credentials` after an incorrect email alias was entered. Correcting the alias resolved the issue. The C04 login retest and C05 logout passed. This was a test-data issue. No application defect was filed.
+
+**Follow-up** — [UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity) tracks D01 menu positioning for Task 02.6. Task 02.5 recorded manager sessions. Phase 08 retains rapid submissions, network retry, validation focus and request checks, password managers and detailed accessibility. Phase 08 covers isolated rate-limit, logout and profile failure recovery, both signup session outcomes and controlled cleanup. See the [roadmap](../../PROJECT_ROADMAP.md).
+
+## Task 02.5 routing and layout
+
+**13 December 2026 · Implementation and current acceptance complete.** Phase 02 remains open. The product owner used Chrome Incognito with the local app connected to hosted Supabase. All 55 manual checklist checks passed across the original run and post-fix retests. These checks supply evidence for existing cases.
+
+The totals include the Task 02.7 LIFE-M02 update. At Task 02.5 the totals were 25 Pass, 7 Partial and 4 Not Executed.
+
+| Formal cases | Pass | Partial | Not Executed | Total |
+| --- | ---: | ---: | ---: | ---: |
+| ROUTE | 8 | 7 | 2 | 17 |
+| LIFE | 17 | 1 | 1 | 19 |
+| Total | 25 | 8 | 3 | 36 |
+
+**Local checkpoint** — Codex · feature/auth based on `7e591ec` · [Cases](test-cases.md#task-025-routing-and-layout). Seven route simulations and one build check passed. All nine browser cases were Not Executed then. The table now incorporates the owner's later evidence. Partial means the listed remaining conditions were not verified. No new hosted requests were made during reconciliation.
+
+Node 26.14.0 and Vite transformed the source in memory. React static rendering used MemoryRouter, the application route tree, synthetic AuthContext snapshots and a stubbed Supabase module. A Navigate substitute recorded destination and replace intent. Separate in-memory form handler checks used mock hooks and Supabase responses for login and registration. No browser history, real logout, hosted Auth or database access was exercised.
+
+| Case | Status | Actual result | Evidence | Bug ID |
+| --- | --- | --- | --- | --- |
+| ROUTE-S01 | Pass | Root, legacy, public and protected destinations matched for the tested states. | Redirect assertions | — |
+| ROUTE-S02 | Pass | Employee metadata did not grant manager access. Both manager URLs denied. | Rendered links and headings | — |
+| ROUTE-S03 | Pass | Manager saw all three pages and one current link per page. | Heading and aria-current assertions | — |
+| ROUTE-S04 | Pass | Loading withheld pages and redirects. All four invalid profile variants showed recovery with sign-out. | State matrix | — |
+| ROUTE-S05 | Pass | Missing page recovery and authenticated identity, menu and footer markup matched. | Static HTML assertions | — |
+| ROUTE-S06 | Pass | Form links, hints, checklist and select matched. Login validation, unchanged password, duplicate guard, retry, registration confirmation, metadata and inline recovery link passed. | Static markup and mock handler assertions | — |
+| ROUTE-S07 | Pass | Both roles had sign-out. Signed-out snapshots redirected protected URLs to login. | Separate state renders | — |
+| ROUTE-L01 | Pass | Built rewrite matched. All eight local requests returned HTTP 200 and identical index HTML. | File comparison and loopback Vite preview | — |
+| ROUTE-M01 | Partial | Signed-out entries and redirects passed. Refresh of every target remains unverified. | A01–A07, C05 | — |
+| ROUTE-M02 | Partial | Employee identity, navigation, manager denials, public form redirects and persistence passed. Authenticated root and refresh on each direct path remain unverified. | B01–B08, employee retest | — |
+| ROUTE-M03 | Partial | Manager identity, links, active indicators, direct access and refresh passed. Manager root and both public-form redirects still need browser confirmation. | E01–E09 | — |
+| ROUTE-M04 | Partial | Both roles logged out and stayed signed out on refresh. Employee history passed. Manager history and logout from every allowed page remain unverified. | C01–C06, E10 and retests | — |
+| ROUTE-M05 | Not Executed | Browser invalid-profile and lookup failure recovery pending. | — | — |
+| ROUTE-M06 | Partial | Viewports, keyboard focus, Escape, skip link and mobile menus passed. Full both-role size matrix, expanded state and focus return remain unverified. | D01–D08, E09 | — |
+| ROUTE-M07 | Partial | Signed-out recovery and GitHub destination passed. Signed-in missing-page recovery and anonymous repository access remain unverified. | A08, D09 | — |
+| ROUTE-M08 | Partial | Forms opened and valid login reached the workspace. Current-route validation, toggles, department selection and stubbed signup recovery remain unverified. | A02–A03, B01, C06, E01 | — |
+| ROUTE-M09 | Not Executed | Netlify deep links and refresh await deployment. | — | — |
+
+### Original routing run before the lifecycle fix
+
+The owner passed **41/41** checks. References below use the ROUTE prefix. Checklist labels are local to this run. Coverage stops at navigation and placeholders. No CRUD, review operations or analytics calculations were exercised.
+
+| Group | Evidence mapped to formal cases | Passed |
+| --- | --- | ---: |
+| A · Signed out | A01 root redirect, A02 login, A03 registration, A04 legacy URL, A05 protected employee URL, A06 manager review and A07 analytics redirects (M01, M08 for forms). A08 unknown URL and recovery (M07). | 8/8 |
+| B · Employee | B01 login, B02 profile identity and role, B03 employee navigation, B04 review denial, B05 analytics denial, B06 login redirect, B07 registration redirect and B08 persistence (M02, M08 for login). | 8/8 |
+| C · Employee session | C01 AppLayout logout, C02 signed-out refresh, C03 Back, C04 Forward, C05 protected URL after logout and C06 login again (M04, M01, M08). | 6/6 |
+| D · Layout | D01 desktop 1440px, D02 tablet 768px, D03 mobile 375px, D04 small mobile 320px, D05 menu, D06 keyboard and visible focus, D07 Escape, D08 skip link (M06). D09 GitHub footer destination (M07). | 9/9 |
+| E · Manager | E01 login, E02 profile identity and role, E03 all three links, E04 My Use Cases, E05 Manager Review placeholder, E06 Analytics placeholder, E07 active indicators, E08 direct URL and refresh persistence (M03, M08 for login), E09 mobile navigation at 375px (M06), E10 logout and signed-out refresh (M04). | 10/10 |
+
+The initial malformed URL came from testing instructions. The corrected check passed without an application change. D and E used browser viewport sizes only. No physical-device results or public GitHub access are inferred. The mentor flagged the expanded menu’s large vertical footprint for Task 02.6.
+
+### Manager test account
+
+The owner registered a separate controlled account and verified its initial employee role. Six profiles existed before promotion. The first Table Editor attempt failed with PostgreSQL `23514` on `profiles_role_check`. Read-only SQL inspection confirmed that both `employee` and `manager` were allowed. A targeted administrative SQL UPDATE assigned the manager role. The initial failure's precise cause remains unknown. No schema, constraint, trigger or RLS changes were required. Preserve the designated employee and manager for future tests and reconcile records before controlled cleanup.
+
+### Task 02.4 coverage update
+
+Keep the original Task 02.4 results above as history. B01–B08 and E01–E08 complete **AUTH-M01 · Pass** for both roles, including profile persistence. **AUTH-M06 · Partial** now includes manager logout and signed-out refresh (E10), with throttled repeated clicks and manager Back still unverified. No other Task 02.4 statuses change. Its current 15 cases total nine Pass, four Partial and two Not Executed, outside the 36 Task 02.5 cases.
+
+## Authentication lifecycle
+
+13 December 2026 · Task 02.5 · [Cases](test-cases.md#authentication-lifecycle) · BUG-AUTH-002. Before the fix, an in-memory provider simulation counted four reads for initialization, two repeated sign-ins and a token refresh. The original owner observation applied to the pre-fix version. See the post-fix retests below.
+
+After the fix, Codex mounted React DOM in Strict Mode with MemoryRouter, a minimal in-memory DOM, controlled timers, synthetic auth events and mocked profile queries. The real provider and guards ran. No browser, real token validation, hosted authentication or database calls were used. All seven ROUTE-S simulations also passed on rerun. Prior results above remain historical.
+
+| Case | Status | Actual result and evidence | Bug ID |
+| --- | --- | --- | --- |
+| LIFE-S01 | Pass | Empty initial event resolved to login. | — |
+| LIFE-S02 | Pass | Deferred query and rendered workspace assertions passed. | BUG-AUTH-002 |
+| LIFE-S03 | Pass | Same-token replay left request count and workspace unchanged. | BUG-AUTH-002 |
+| LIFE-S04 | Pass | Rotated token triggered one background read. Replay reused the result. | BUG-AUTH-002 |
+| LIFE-S05 | Pass | Burst shared one non-aborted request. | BUG-AUTH-002 |
+| LIFE-S06 | Pass | No read at 299,999 ms. Read at 300,000 ms applied promotion. | BUG-AUTH-002 |
+| LIFE-S07 | Pass | Old identity cleared. Late event and superseded response ignored. | — |
+| LIFE-S08 | Pass | Manager links and review content disappeared before demotion resolved to denial. | — |
+| LIFE-S09 | Pass | All three invalid profiles produced recovery without elevated content. | — |
+| LIFE-S10 | Pass | Rejection cleared profile. Same-token retry recovered. | — |
+| LIFE-S11 | Pass | Abort observed. Late response left login visible. | — |
+| LIFE-S12 | Pass | Expiry and invalid session inputs cleared access. | — |
+| LIFE-S13 | Pass | One live subscriber, zero after cleanup. Late callbacks triggered no reads. | — |
+| LIFE-S14 | Pass | Stateful child under AppLayout kept its value through all three transitions. | BUG-AUTH-002 |
+| LIFE-S15 | Pass | No sign-out without session or at 1,499 ms. Present at 1,500 ms. | BUG-AUTH-002 |
+| LIFE-S16 | Pass | Analytics appeared only after valid manager response. | — |
+| LIFE-M01 | Pass | Minimal refresh status, uninterrupted tab return, duplicate prevention and scheduled profile check confirmed. | BUG-AUTH-002 |
+| LIFE-M02 | Partial — Hosted verification pending | Not executed on hosted Auth at Task 02.5. Task 02.7 simulated rotation and gating. Natural renewal remains unobserved. See [Phase 08 follow-up](#focused-authentication-qa). | BUG-AUTH-002 |
+| LIFE-M03 | Not Executed | Prolonged browser loading and keyboard recovery remain open. | BUG-AUTH-002 |
+
+### Post-fix browser retests
+
+**BUG-AUTH-002 · Closed — Verified** for the reported flicker. The owner ran the first nine checks as manager, then five as employee. The shared workspace was My Use Cases. A genuine refresh briefly showed only “Checking your account…” as expected. No Sign out flash or tab-switch interruption remained.
+
+| Role | Checklist evidence and formal mapping | Passed |
+| --- | --- | ---: |
+| Manager | 1 refresh, 2 no Sign out flicker, 3 tab return, 4 repeated switching, 5 duplicate profile request prevention, 6 scheduled five-minute verification (LIFE-M01). 7 logout, 8 protected URL after logout, 9 login regression (ROUTE-M04, M01, M08). | 9/9 |
+| Employee | 1 refresh, 2 repeated switching and 4 background profile check (LIFE-M01). 3 manager access denied (ROUTE-M02), 5 logout (ROUTE-M04). | 5/5 |
+
+These **14/14** retests verified the reported behavior. A scheduled profile read does not establish token renewal or manager-only page gating. The five-minute freshness interval and 1.5-second recovery delay are implementation choices. LIFE-S14 checked shared state only. Manager review drafts may be lost when elevated verification unmounts the manager outlet. Revisit with review forms.
+
+**Follow-up** — Phase 08 retains remaining browser and hosted conditions, extended accessibility and network recovery. Repeat direct Data API authorization regression and coordinate controlled cleanup in Phase 08. Verify Netlify deep links and public repository access after deployment. See the [roadmap](../../PROJECT_ROADMAP.md).
+
+## Hybrid Editorial authentication UI
+
+Tasks 02.6.4–02.6.6 · 13 December 2026 · Local changes based on `859728a`. The product owner approved Direction C and accepted the authentication portion of [UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity). This supersedes the earlier REG-M14 deferral for authentication only.
+
+### Manual browser acceptance
+
+The product owner reported **8/8 passed**. These are scoped acceptance checks, separate from earlier formal case totals.
+
+| ID | Owner check | Result |
+| --- | --- | --- |
+| V01 | Department alignment | PASS |
+| V02 | Department selection | PASS |
+| V03 | Keyboard navigation | PASS |
+| V04 | Password progress | PASS |
+| V05 | Password visibility | PASS |
+| V06 | Mobile registration | PASS |
+| V07 | Safari rendering | PASS |
+| V08 | Validation regression | PASS |
+
+No Safari version, physical-device coverage or screen-reader results were supplied. Safari acceptance does not establish which picker rendered.
+
+### Local evidence
+
+- **Simulations.** All five isolated password rule failures blocked signup. Adding and removing characters exercised 0–100% in 20% steps in both directions. Both visibility controls, confirmation and simulated signup metadata checks passed.
+- **Headless Chrome.** Offline registration and login fixtures with production CSS confirmed the 416px and 512px caps and paired passwords at 959, 960 and 978px. After adding the bar, the ready registration form fit 1366×768. The loading message added 36px of natural scrolling. No horizontal overflow appeared across 11 widths from 320 to 1440px.
+- **Native picker.** Chrome opened an opaque white menu aligned below the trigger at 320, 375, 768, 960 and 1366px. Arrow and Enter selection preserved a synthetic UUID in FormData. Escape dismissed the menu. After correcting flex alignment, screenshots confirmed centered placeholder and selected text in a 48px trigger. Forced colors restored native appearance. Removing enhancement rules simulated fallback and preserved programmatic selection. Fallback keyboard behavior remains unconfirmed.
+
+At this checkpoint workspace review, zoom, assistive technology, password managers and extended lifecycle verification remained open. No new hosted authentication tests were performed during consolidation.
+
+## Editorial workspace navigation
+
+Task 02.6.7 · 13 December 2026 · Changes based on `e33c1ce`. The product owner reviewed employee and manager screenshots on desktop and mobile and accepted Direction B. The forest sidebar decreased from 288px to 252px. Outline navigation icons and a cream leading edge distinguish the active destination. The compact account section includes initials, full name, role and a labeled Sign out icon on desktop and mobile.
+
+### Manual hosted regression
+
+The product owner reported **7/7 passed**. These checks supplement the earlier routing and lifecycle records without changing their totals.
+
+| ID | Check | Owner result | Status |
+| --- | --- | --- | --- |
+| N01 | Manager navigation | Manager navigation worked. | PASS |
+| N02 | Mobile navigation | Compact disclosure worked. | PASS |
+| N03 | Small viewport | Small viewport review passed. | PASS |
+| N04 | Keyboard navigation | Keyboard navigation worked. | PASS |
+| N05 | Manager sign out | Real manager session signed out successfully. | PASS |
+| N06 | Employee authorization | Direct access to manager-only routes was denied. | PASS |
+| N07 | Employee sign out | Real employee session signed out successfully. | PASS |
+
+An earlier HTTP 400 console entry was absent from subsequent screenshots. Its cause remains unconfirmed. No connection to the historical C04 attempt or a specific fix was established.
+
+### Offline evidence and remaining coverage
+
+- **Headless Chrome with synthetic profiles.** At 960, 1024, 1280 and 1440px the sidebar measured 252px. At 320, 375, 440 and 768px the header measured 60px collapsed and 294px expanded including the sample manager menu. Targets measured 44px. Long Cyrillic names wrapped without horizontal overflow. Space opened the menu, Tab exposed the focus outline and Escape restored trigger focus. Activating a navigation icon moved focus to content.
+- **Mocked checks.** Routing and lifecycle simulations covered role restrictions, refresh gating, demotion and stale responses. The offline fixture hid manager links during revalidation and showed a disabled pending action followed by an error and enabled retry after simulated sign-out failure.
+- **Deferred at this checkpoint.** The owner subsequently closed [UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity) in Task 02.6.9. Preserve zoom, reflow, contrast, screen-reader, physical-device and cross-browser checks, including initials support. Existing lifecycle follow-ups still apply, including real token renewal, manager-page gating and hosted failure recovery.
+
+## Recovery and sign-out navigation
+
+Task 02.6.8 · 13 December 2026 · Changes based on `c5b3beb`. CSS aligned recovery actions, separated field errors from form-wide alerts, highlighted registration success and kept initial loading minimal. The only behavioral change was success-only navigation for [BUG-AUTH-003](bug-reports.md#bug-auth-003--successful-sign-out-leaves-the-user-on-page-not-found).
+
+### Product-owner manual acceptance
+
+All **9/9 criteria passed**. S03 and S05 reuse the defect retest evidence. Count seven other checks plus six retest checks for **13 distinct manual checks**. IDs below are local to this task.
+
+| ID | Criterion | Result | Evidence |
+| --- | --- | --- | --- |
+| S01 | Invalid login | PASS | Owner review |
+| S02 | Registration validation | PASS | Owner review |
+| S03 | Signed-out page not found | PASS | R04 |
+| S04 | Access denied | PASS | Owner review |
+| S05 | Signed-in page not found | PASS | R01 |
+| S06 | Loading regression | PASS | Owner review |
+| S07 | Mobile error presentation | PASS | Owner review |
+| S08 | Keyboard recovery | PASS | Owner review |
+| S09 | Safari compatibility | PASS | Owner review |
+
+### BUG-AUTH-003 manual retest
+
+The product owner verified browser history and real employee and manager sessions. **6/6 passed.**
+
+| ID | Check | Result | Observed outcome |
+| --- | --- | --- | --- |
+| R01 | Original defect | PASS | Employee signed out from `/missing` and reached `/login`. |
+| R02 | Browser Back | PASS | Protected content stayed inaccessible. |
+| R03 | Session persistence | PASS | Refresh preserved signed-out state. |
+| R04 | Signed-out recovery | PASS | Direct access to `/missing` offered the sign-in link. |
+| R05 | Employee logout regression | PASS | Employee workspace sign-out returned to Login. |
+| R06 | Manager logout regression | PASS | Manager workspace sign-out returned to Login. |
+
+### Local verification and limits
+
+- **Offline rendered checks.** Headless Chrome passed 51/51 checks with mocked responses, 17 per width at 320, 375 and 1024px. Checked missing pages, unavailable profiles, denial, manager revalidation, sign-out errors, form validation, department retry, both registration success messages and initial loading. No horizontal overflow was observed.
+- **Separate sign-out simulation.** Offline Chrome used mocked Auth and memory history in five contexts. Duplicate prevention, returned and thrown failures, retry, history replacement and guarded Back passed. See the defect record for contexts.
+- **Local simulations.** Seven routing groups and the form regressions passed. Lifecycle checks covered Strict Mode cleanup, session replay, refresh gating, shared state, demotion, identity change and stale responses after sign-out. Session-backed recovery remained hidden at 1,499ms and appeared at 1,500ms. Profile failure retained Sign out.
+- **Deferred.** Preserve hosted failure recovery, actual token renewal, manager-page revalidation, extended authentication checks and final visual and accessibility review. No exact Safari version, physical-device testing or comprehensive screen-reader coverage is established.
+
+## Targeted accessibility and compatibility corrections
+
+Task 02.6.9 · 14 December 2026 · Based on `02eb83b`. Offline Chrome 158 used synthetic profiles, mocked Auth and memory history. All five corrections passed local verification. Manual acceptance is recorded separately below.
+
+| Finding | Correction and local evidence | Local result |
+| --- | --- | --- |
+| A11Y-001 | All five invalid registration controls kept burgundy borders with 2px offset ink keyboard outlines (14.70:1 against cream). Pointer focus on email retained the 14% green ring. | PASS |
+| A11Y-002 | At 320 × 256 the initial login view left focus alone. Registration navigation, Back, Forward and the recovery sign-in link focused the destination heading at scroll offset zero. | PASS |
+| A11Y-003 | Failed sign-out restored retry focus for returned and thrown errors. Escape closed the mobile menu and focused Menu. Deliberately moved focus stayed on the link. Retry reached Login. | PASS |
+| A11Y-004 | Rendered titles identified both forms, workspace, manager pages, missing page and profile recovery. Loading, revalidation and denial titles withheld protected destinations. | PASS |
+| COMPAT-001 | With Intl.Segmenter unavailable, the workspace rendered and the Unicode fallback produced Cyrillic and Chinese initials. | PASS |
+
+Seven routing groups and form simulations passed. Lifecycle simulations preserved BUG-AUTH-002 safeguards including replay handling, revalidation gating, stale-response protection and session-backed recovery at 1,500ms. BUG-AUTH-003 passed in all five offline contexts, including duplicate prevention, failures, retry, replacement and guarded Back.
+
+### Task 02.6.9 manual acceptance
+
+The product owner reported **4/4 passed** on 14 December 2026.
+
+| ID | Manual check | Result |
+| --- | --- | --- |
+| A01 | Keyboard focus | PASS |
+| A02 | Public navigation | PASS |
+| A03 | Page titles and logout | PASS |
+| A04 | Safari compatibility | PASS |
+
+[UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity) is closed for the accepted refinement scope. A03 and A04 do not establish hosted sign-out failure recovery or behavior without Intl.Segmenter. Those conditions were simulated locally.
+
+Comprehensive accessibility verification remains open, including screen readers, zoom, reflow, forced colors, physical devices and broader browser compatibility. Preserve extended hosted authentication checks including token renewal, revalidation gating, prolonged loading and failure recovery. CSS-001 remains deferred.
+
+## Focused authentication QA
+
+**14 December 2026 · Task 02.7 complete for pre-deployment review · `feature/auth` at `f4030f5`.** No blocking defect identified. No new hosted requests or deployment. Previous owner checks covered registration, both roles’ sign-in, refresh persistence and logout, employee denial on manager URLs, and protected history after logout. Offline fixtures covered sign-out failure and retry. BUG-AUTH-002 and BUG-AUTH-003 remain closed.
+
+Three additional local simulations used the real provider and guards with mocked profile reads, synthetic sessions and controlled time. They supplement existing cases without increasing formal case counts.
+
+| Scenario | Observed result | Local status |
+| --- | --- | --- |
+| Rotation near expiry | Manager content and links were withheld during verification. The renewed session survived its original expiry and manager access returned after confirmation. | Pass |
+| Profile lookup failure on renewal | Access closed and Sign out remained available. A same-token retry returned an employee profile and denied manager access. | Pass |
+| Expiry during a pending lookup | Session and profile cleared. A late manager response could not restore protected access. | Pass |
+
+**LIFE-M02 · Partial — Hosted verification pending.** Phase 08 must observe natural renewal on shared and manager pages with real sessions, verify elevated content stays gated until fresh authorization and confirm sign-out. Retain all other incomplete manual and hosted cases in the [roadmap](../../PROJECT_ROADMAP.md), including LIFE-M03 and failure recovery.
+
+**Release checks.** TypeScript, lint, production build and whitespace checks passed. The local build used public Supabase configuration, included the SPA rewrite and linked to the configured GitHub repository. Production HTTPS, deep links (ROUTE-M09), role flows and anonymous repository access await deployment.
