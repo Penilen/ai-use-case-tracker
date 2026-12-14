@@ -6,7 +6,7 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
-**Phase 02 — Authentication** is in progress. Signed-out users reach `/login` from `/` and can choose **Create account** for `/register`. The legacy `/?view=register` link still works. Signed-in users can sign out even if their profile fails to load. AuthProvider handles session and profile synchronization. Registration implementation and [current acceptance checks](docs/qa/test-execution.md#current-acceptance) are complete as of 13 December 2026. The owner verified hosted registration and duplicate rejection. Final design review and extended QA remain scheduled.
+**Phase 02 — Authentication** is in progress. Signed-out users reach `/login` from `/` and can choose **Create account** for `/register`. The legacy `/?view=register` link still works. Signed-in users can sign out even if their profile fails to load. AuthProvider handles session and profile synchronization. Registration implementation and [current acceptance checks](docs/qa/test-execution.md#current-acceptance) are complete as of 13 December 2026. The owner verified hosted registration and duplicate rejection. The owner accepted the UI refinement. [Focused pre-deployment QA](docs/qa/test-execution.md#focused-authentication-qa) is complete. Pull request, deployment and production verification are pending.
 
 Task 02.4 login and logout implementation and [current acceptance](docs/qa/test-execution.md#task-024-login-and-logout) are complete. All seven simulations and 26 owner checks passed, including hosted employee login, profile synchronization and logout in Chrome Incognito. The owner subsequently verified manager login, profile persistence and logout during Task 02.5. Extended verification remains open.
 
@@ -31,7 +31,7 @@ AuthProvider resolves the session and matching database profile before protected
 
 These pages are placeholders. Profile errors offer refresh and sign-out. Unknown paths show a recovery link. Database policies and triggers continue to enforce authorization. The Netlify rewrite in `public/_redirects` supports direct entry. Task 02.5 implementation and [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) are complete. Phase 02 remains open.
 
-On 13 December 2026 the owner passed 41 routing checks and 14 post-fix retests in Chrome Incognito against hosted Supabase. BUG-AUTH-002 is closed for the reported flicker. Actual token renewal, active manager-page revalidation, failure recovery, extended accessibility and network checks, direct API regression and deployed deep links remain open.
+On 13 December 2026 the owner passed 41 routing checks and 14 post-fix retests in Chrome Incognito against hosted Supabase. BUG-AUTH-002 is closed for the reported flicker. Phase 08 retains natural hosted token renewal and manager-page gating (LIFE-M02), failure recovery, extended accessibility and network checks, and direct API regression. Verify deep links during deployment.
 
 ### Authentication lifecycle
 
@@ -57,25 +57,26 @@ The five-minute freshness window and 1.5-second recovery-button delay are implem
 | Development and build | Vite 8.4.2, `@vitejs/plugin-react` 6.3.1 |
 | Styling | Tailwind CSS and `@tailwindcss/vite` 4.3.5 |
 | Linting | Oxlint 1.97.0 |
-| Hosted security tests | `@supabase/supabase-js` 2.120.0 |
-| Installed for future routing | `react-router` 8.5.4 |
+| Authentication, database access and security tests | `@supabase/supabase-js` 2.120.0 |
+| Routing | `react-router` 8.5.4 |
 
 ## Local development
 
-Setup was verified with Node.js 26.14.0 and npm 11.21.3. From the repository root, install dependencies and start Vite.
+Setup was verified with Node.js 26.14.0 and npm 11.21.3. From the repository root, install the locked dependencies. Configure [the two public variables](#environment-variables) in an ignored `.env.local` before starting Vite.
 
 ```sh
-npm install
+npm ci
+# Configure .env.local before starting Vite.
 npm run dev
 ```
 
-Open the local URL printed by Vite. The root provider imports the Supabase client, so configure both environment variables below before starting the app.
+Open the local URL printed by Vite. Restart Vite after changing environment variables.
 
 | Command | Purpose |
 | --- | --- |
 | `npm run lint` | Check the source with Oxlint. |
 | `npm run build` | Run TypeScript checks and build the app into `dist/`. |
-| `npm run preview` | Serve an existing production build locally. This command is unverified. |
+| `npm run preview` | Serve an existing build locally. Local preview passed ROUTE-L01. |
 
 ### Registration password policy
 
@@ -101,6 +102,10 @@ The shared client validates the hosted project URL and public key on import. To 
 | `VITE_SUPABASE_ANON_KEY` | Supabase anon or publishable key |
 
 Keep `.env.local` out of version control. Use only public client values in `VITE_` variables. Never put a `service_role` key in the frontend, repository or Netlify environment variables.
+
+## Initial Netlify deployment
+
+After merging to `main`, connect the repository for automatic builds. Set the two public variables above at build time, run `npm run build` and publish `dist`. Set the Supabase Site URL to the live HTTPS URL. Verify login, both roles, sign-out, direct entry and refresh (ROUTE-M09) and public access to the repository from the footer. Local preview does not verify Netlify routing.
 
 ## Optional Design Tooling
 
