@@ -1,4 +1,4 @@
-# Authentication use cases
+# Authentication and Employee CRUD use cases
 
 ## UC-AUTH-001 — Employee Registration
 
@@ -69,4 +69,17 @@
 
 **Session continuity** — On tab return, reuse a fresh, verified session. During same-session profile checks retain shared work and withhold elevated content. Account or session changes require fresh verification. Manager-only content unmounts during verification. Test draft preservation when review forms are implemented. See the [lifecycle policy](../../README.md#authentication-lifecycle).
 
-**Postcondition** — Only authorized placeholders render. Navigation makes no business data requests and grants no database permissions.
+**Postcondition** — Only authorized pages render. My Use Cases loads the signed-in user’s submissions. Navigation grants no database permissions.
+
+## UC-CRUD-001 — Manage my use cases
+
+**Actor and trigger** — An employee or manager with a verified session and profile opens My Use Cases.
+
+1. Load only the caller’s records, newest first. Show title, tool, weekly hours, status and any manager comment.
+2. Choose Create use case. Enter a title, problem, supported tool, database department and non-negative weekly hours. Save once. The database supplies Idea and no comment.
+3. Choose Edit to change the five business fields. Status and manager comment remain read-only for both roles.
+4. Choose Delete and confirm the named record. Cancelling an edit or deletion leaves stored data unchanged.
+
+**Recovery** — Show an empty state for no submissions. Retry failed reads independently. Preserve form input after a failed save. If the save outcome is uncertain, check the list before resubmitting.
+
+**Postcondition** — Only the selected owner’s submission changes. Review permissions remain separate from this workspace.

@@ -1,4 +1,4 @@
-# Authentication execution record
+# Authentication and Employee CRUD execution record
 
 [Task 02.4 login and logout](#task-024-login-and-logout) · [Task 02.5 routing and layout](#task-025-routing-and-layout)
 
@@ -270,7 +270,7 @@ Node 26.14.0 and Vite transformed the source in memory. React static rendering u
 | ROUTE-M06 | Partial | Viewports, keyboard focus, Escape, skip link and mobile menus passed. Full both-role size matrix, expanded state and focus return remain unverified. | D01–D08, E09 | — |
 | ROUTE-M07 | Partial | Signed-out recovery and GitHub destination passed. Signed-in missing-page recovery and anonymous repository access remain unverified. | A08, D09 | — |
 | ROUTE-M08 | Partial | Forms opened and valid login reached the workspace. Current-route validation, toggles, department selection and stubbed signup recovery remain unverified. | A02–A03, B01, C06, E01 | — |
-| ROUTE-M09 | Not Executed | Netlify deep links and refresh await deployment. | — | — |
+| ROUTE-M09 | Not Executed | Full five-path run pending in Phase 08. Initial production SPA refresh passed without per-path evidence. | — | — |
 
 ### Original routing run before the lifecycle fix
 
@@ -473,4 +473,41 @@ Three additional local simulations used the real provider and guards with mocked
 
 **LIFE-M02 · Partial — Hosted verification pending.** Phase 08 must observe natural renewal on shared and manager pages with real sessions, verify elevated content stays gated until fresh authorization and confirm sign-out. Retain all other incomplete manual and hosted cases in the [roadmap](../../PROJECT_ROADMAP.md), including LIFE-M03 and failure recovery.
 
-**Release checks.** TypeScript, lint, production build and whitespace checks passed. The local build used public Supabase configuration, included the SPA rewrite and linked to the configured GitHub repository. Production HTTPS, deep links (ROUTE-M09), role flows and anonymous repository access await deployment.
+**Release checks.** TypeScript, lint, production build and whitespace checks passed. The local build used public Supabase configuration, included the SPA rewrite and linked to the configured GitHub repository. At this pre-deployment checkpoint production checks were pending. See the [subsequent deployment record](../../PROJECT_ROADMAP.md#phase-03--initial-netlify-deployment-complete).
+
+## Phase 04 Employee CRUD
+
+**14 December 2026 · Implementation and local acceptance complete on `feature/use-case-form`.** Phase 04 remains open for PR merge and production verification.
+
+| Evidence | Result | Scope |
+| --- | --- | --- |
+| Owner manual functional acceptance | 19/19 PASS | Employee CRUD, including TC-CRUD-015. Aggregate owner report. |
+| Owner visual regression | 5/5 PASS | Aggregate owner report. No browser-specific coverage inferred. |
+| Offline Chrome with mocked data | 14/14 PASS | Ordinary and post-save read failures, read-only retry, per-field errors and revalidation, cancelled, failed and successful deletion and focus restoration. |
+| Offline Chrome picker checks | PASS | Matching trigger and picker widths, placement, keyboard selection and forced-colors fallback. |
+| CRUD-R07 offline Chrome | PASS | Programmatic heading focus retained without outline. Tab showed 2px outlines on the button and input. |
+| Release checks | PASS | TypeScript, lint, production build and Git whitespace. Existing Vite chunk-size warning remains. |
+
+For TC-CRUD-015 the Table Editor lacked an authenticated caller and the guard returned P0001. The owner confirmed the unique synthetic target despite a different profile name. A verified manager set only status and comment via the Data API. Independent readback confirmed In use, the approved comment, unchanged business fields and a newer timestamp. The manual record was retained. This does not establish end-to-end manager UI acceptance.
+
+### Targeted hosted security
+
+Initial credential failures blocked the first attempts before setup. The successful retry verified two distinct database-backed employees and an owner read control. These nine checks are separate from the [Phase 01 security suite](../database-security-testing.md#final-hosted-run).
+
+| ID | Employee operation | Observed result | Persisted state |
+| --- | --- | --- | --- |
+| SEC-01 | Read peer row | PASS · 200, zero rows | Unchanged |
+| SEC-02 | Update peer row | PASS · 200, zero rows | Unchanged |
+| SEC-03 | Delete peer row | PASS · 200, zero rows | Unchanged |
+| SEC-04 | Insert for another owner | PASS · 400 P0001 | Unchanged |
+| SEC-05 | Insert status | PASS · 403 42501 | Unchanged |
+| SEC-06 | Insert manager comment | PASS · 403 42501 | Unchanged |
+| SEC-07 | Update own status | PASS · 400 P0001 | Unchanged |
+| SEC-08 | Update own manager comment | PASS · 400 P0001 | Unchanged |
+| SEC-09 | Transfer ownership | PASS · 403 42501 | Unchanged |
+
+**9/9 PASS.** Both employees’ run-scoped snapshots matched before and after each probe. One temporary record created, one deleted, zero remaining. Both isolated sessions signed out. Existing manual records were preserved. No schema, grant, trigger or RLS changes.
+
+### Release and extended checks
+
+Phase 03 automatic redeployment from `main` was confirmed. CRUD-PROD-01, including post-redeployment login and production AC03–AC05, is **Not Executed**. CRUD Safari compatibility and pending-read or draft account switches (CRUD-SESSION-01) remain **Not Executed**. Retain Phase 08 coverage including LIFE-M02 (Partial), ROUTE-M09 and extended accessibility. See [accepted limitations](bug-reports.md#phase-04-employee-crud).

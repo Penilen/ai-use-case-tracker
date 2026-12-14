@@ -1,3 +1,4 @@
+import MyUseCasesPage from './features/use-cases/MyUseCasesPage'
 import { Link, Navigate, Route, Routes, useSearchParams } from 'react-router'
 import PageTitle from './components/PageTitle'
 import AppLayout from './components/AppLayout'
@@ -52,9 +53,7 @@ export default function App() {
         </Route>
         <Route element={<RequireAuth />}>
           <Route element={<AppLayout />}>
-            <Route path="use-cases" element={
-              <Placeholder title="My Use Cases" description="You’ll be able to add and manage your AI use cases in a later phase." />
-            } />
+            <Route path="use-cases" element={<MyUseCasesPage />} />
             <Route element={<RequireManager />}>
               <Route path="manager/review" element={
                 <Placeholder title="Manager Review" description="Reviewing team submissions and adding feedback will be available in a later phase." />

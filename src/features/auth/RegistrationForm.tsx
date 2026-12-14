@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
 import { Link } from 'react-router'
 import PasswordInput from './PasswordInput'
-import { getDepartments, passwordChecks, register, validate, type Department, type Errors, type Fields } from './registration'
+import { getDepartments, type Department } from '../../lib/departments'
+import { passwordChecks, register, validate, type Errors, type Fields } from './registration'
 
 const labels = {
   fullName: 'Full name', email: 'Email address', department: 'Department',

@@ -1,4 +1,4 @@
-# Authentication test cases
+# Authentication and Employee CRUD test cases
 
 ## Task 02.3 · Registration
 
@@ -142,7 +142,7 @@ These cases define full coverage. [Current acceptance](test-execution.md#task-02
 | ROUTE-L01 | P1 | Compare rewrite file and request root, legacy URL, both public forms, three protected URLs and an unknown URL in Vite preview | Rewrite copied unchanged. All eight requests return app HTML. |
 | ROUTE-M01 | P0 | Private signed-out window, open and refresh every protected URL, root and legacy registration | Login or expected registration page without protected flash or loops. |
 | ROUTE-M02 | P0 | Employee opens both public routes, root and all protected URLs directly, then refreshes | My Use Cases or access denial as appropriate. Correct name, employee role and one navigation link. |
-| ROUTE-M03 | P0 | Manager repeats M02 and uses each sidebar link | All three placeholders available, manager identity and correct active page. |
+| ROUTE-M03 | P0 | Manager repeats M02 and uses each sidebar link | My Use Cases and both manager pages available, manager identity and correct active page. |
 | ROUTE-M04 | P0 | Both roles use Back and Forward, sign out from each allowed page, refresh and revisit history | History respects current access. No protected page after logout. |
 | ROUTE-M05 | P0 | In isolated browser fixtures delay auth and profile, simulate invalid role or lookup error, retry and sign out | No early content, usable recovery, login after protected sign-out. |
 | ROUTE-M06 | P1 | Both roles at 320px and desktop widths, keyboard through skip link, menu, Escape, links and sign-out | No overflow, visible focus, correct expanded state, Escape restores trigger focus and selection closes menu. |
@@ -175,3 +175,19 @@ Task 02.5 · UC-AUTH-004 · BUG-AUTH-002. The five-minute and 1.5-second thresho
 | LIFE-M01 | P1 | Refresh a signed-in shared page, switch tabs repeatedly within five minutes and return after the deadline | No branded interruption. Brief checks hide Sign out. Duplicate notifications do not trigger extra reads. |
 | LIFE-M02 | P0 | Observe natural token renewal on shared and manager pages with approved roles, then sign out | Shared layout stays mounted, manager content waits for verification, logout clears access. |
 | LIFE-M03 | P1 | In an isolated browser fixture delay profile response beyond 1.5 seconds, activate Sign out by keyboard, release old response | Recovery is usable. No protected flash or restored session. |
+
+## Phase 04 — UC-CRUD-001
+
+Use controlled accounts and synthetic records. The checks below describe repeatable coverage. The original manual totals are recorded separately in [execution](test-execution.md#phase-04-employee-crud).
+
+| Reference | Priority | Procedure and expected result |
+| --- | --- | --- |
+| AC03 | P0 | Create submissions with zero and fractional hours and a selected department. Refresh and verify newest-first owner rows, Idea and no comment. Reject blank text, missing choices and invalid hours. |
+| AC04 | P0 | Edit and reload a saved case. Cancel deletion, then confirm it. Only the selected row disappears. |
+| AC05 | P0 | Use two employees and a manager. Each My Use Cases list contains only the current owner’s rows. |
+| TC-CRUD-015 | P0 | With a reviewed synthetic submission, edit a business field as the employee. Reload and verify In use and the existing manager comment remain read-only and unchanged. |
+| CRUD-UI-01 | P1 | Check keyboard focus, narrow layouts, AI tool and department selection, failed retrieval retry, field errors and focus after deletion. Compare Safari native fallback with supported Chrome behavior. |
+| CRUD-SESSION-01 | P0 | Switch controlled identities during a pending read and with an open draft. Release the old response. No previous rows, draft or feedback may appear for the next owner. |
+| CRUD-PROD-01 | P0 | After merge confirm the deployed revision, fresh login, protected refresh, AC03–AC05 and logout. Clean up only new smoke-test data. |
+
+**SEC-01–SEC-09 · P0 hosted regression.** Use two distinct authenticated employee sessions and the public client key. Create one uniquely marked owner record and confirm the owner can read it. Attempt the nine operations in the [security results](test-execution.md#targeted-hosted-security). Compare both owners’ run-scoped snapshots before and after every probe. Require the specified denial or filtered result and unchanged persisted state. Remove only verified run records and check none remain.

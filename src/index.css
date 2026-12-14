@@ -147,7 +147,7 @@ body {
 }
 
 /* Normalize the closed Safari control while keeping the native menu and keyboard behavior. */
-.auth select {
+:is(.auth, .cases) select {
   -webkit-appearance: none;
   appearance: none;
   padding-right: 48px;
@@ -156,18 +156,18 @@ body {
   background-position: right 16px center;
 }
 
-.auth select:enabled { cursor: pointer; }
-.auth select:required:invalid { color: var(--color-control); }
+:is(.auth, .cases) select:enabled { cursor: pointer; }
+:is(.auth, .cases) select:required:invalid { color: var(--color-control); }
 .field > select:enabled:where(:hover) { border-color: var(--color-secondary); }
 
 /* Keep the platform picker in forced colors and browsers without customizable selects. */
 @supports (appearance: base-select) and selector(select::picker(select)) {
   @media (forced-colors: none) {
-    .auth select, .auth select::picker(select) { appearance: base-select; }
-    .auth select { align-items: center; }
-    .auth select::picker-icon { display: none; }
+    :is(.auth, .cases) select, :is(.auth, .cases) select::picker(select) { appearance: base-select; }
+    :is(.auth, .cases) select { align-items: center; }
+    :is(.auth, .cases) select::picker-icon { display: none; }
 
-    .auth select::picker(select) {
+    :is(.auth, .cases) select::picker(select) {
       box-sizing: border-box;
       inline-size: anchor-size(width);
       position-area: block-end span-inline-end;
@@ -182,17 +182,17 @@ body {
       font: inherit;
     }
 
-    .auth select option {
+    :is(.auth, .cases) select option {
       min-height: 44px;
       padding: 8px 12px;
       border-radius: 4px;
       font: inherit;
     }
 
-    .auth select option::checkmark { order: 1; margin-inline-start: auto; }
-    .auth select option:enabled:checked { color: var(--color-secondary); font-weight: 600; }
-    .auth select option:enabled:hover { background: var(--color-canvas); }
-    .auth select option:focus-visible {
+    :is(.auth, .cases) select option::checkmark { order: 1; margin-inline-start: auto; }
+    :is(.auth, .cases) select option:enabled:checked { color: var(--color-secondary); font-weight: 600; }
+    :is(.auth, .cases) select option:enabled:hover { background: var(--color-canvas); }
+    :is(.auth, .cases) select option:focus-visible {
       outline: 2px solid var(--color-secondary);
       outline-offset: -2px;
     }
@@ -201,7 +201,7 @@ body {
 
 @media (forced-colors: active) {
   .field { --field-focus: Highlight; }
-  .auth select { appearance: auto; background-image: none; }
+  :is(.auth, .cases) select { appearance: auto; background-image: none; }
 }
 
 .field > :is(input, select)[aria-invalid="true"],

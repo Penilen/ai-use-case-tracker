@@ -182,14 +182,18 @@ Phase 01 — Database & Security is complete. PR #2 merged `feature/database-sec
 
 Task 02.0 — Impeccable Setup & Visual Design Foundation is complete. Task 02.1 — Supabase Client Integration is complete. Import the shared client from `src/lib/supabase.ts`.
 
-Task 02.2 — Authentication State & Profile Management is complete. Use `useAuth` from `src/features/auth/AuthContext.ts` for session and profile state. Only a loaded database profile can supply the application role. Phase 02 remains open.
+Task 02.2 — Authentication State & Profile Management is complete. Use `useAuth` from `src/features/auth/AuthContext.ts` for session and profile state. Only a loaded database profile can supply the application role.
 
 Task 02.3 — Employee Registration is available at `/register`. Send only `full_name` and `department_id` as sign-up metadata. The database trigger creates the employee profile. Current acceptance checks are complete. Committed in `321765a`. See [registration QA](docs/qa/test-execution.md#current-acceptance) for deferred checks.
 
 Task 02.4 — Login and logout are implemented. Signed-out visitors see login at `/login`. [Current acceptance](docs/qa/test-execution.md#task-024-login-and-logout) is complete. Extended QA remains open. Keep session and profile changes in AuthProvider.
 
-Task 02.5 — Protected routing and AppLayout are implemented. Keep protected pages under ResolveAuth and RequireAuth, with manager pages under RequireManager. RLS and triggers enforce data access. The three pages are placeholders. [Current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) is complete for both roles. Preserve the designated employee and manager accounts for extended QA.
+Task 02.5 — Protected routing and AppLayout are implemented. Keep protected pages under ResolveAuth and RequireAuth, with manager pages under RequireManager. RLS and triggers enforce data access. Only Manager Review and Analytics remain placeholders. [Current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) is complete for both roles. Preserve the designated employee and manager accounts for extended QA.
 
 Follow the [profile freshness policy](README.md#authentication-lifecycle). During `revalidating`, shared routes may retain state, but manager controls and pages must wait for fresh authorization.
+
+Phases 02 and 03 are complete. Automatic Netlify redeployment from `main` is verified. Phase 04 implementation and local acceptance are complete. Keep Phase 04 open until PR merge and production checks, including fresh login.
+
+For My Use Cases, scope reads, updates and deletes to the authenticated owner even for managers. Match updates and deletes by record ID as well. Send only the five editable fields plus the owner UUID on creation. Require one returned row. Keep review fields read-only and use `src/lib/departments.ts` for both forms. Preserve database enforcement and [deferred QA](docs/qa/test-execution.md#phase-04-employee-crud).
 
 Prioritize mandatory requirements over optional features and visual polish. Consult `PROJECT_ROADMAP.md` and follow the scope of the current approved task.

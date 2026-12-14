@@ -6,7 +6,7 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
-**Phase 03 — Initial Netlify deployment** is complete. Open [AI Use-Case Tracker](https://ai-use-case-tracker-5wlj.netlify.app). Phase 04 — Employee use case management is ready to start.
+**Phase 03 — Initial Netlify deployment** is complete. Open [AI Use-Case Tracker](https://ai-use-case-tracker-5wlj.netlify.app). Phase 04 implementation and local acceptance are complete on `feature/use-case-form`. Phase 04 stays open until PR merge and production verification.
 
 **Phase 02 — Authentication** is complete. PR #4 merged into `main` at `5e2575c`. Signed-out users reach `/login` from `/` and can choose **Create account** for `/register`. The legacy `/?view=register` link still works. Signed-in users can sign out even if their profile fails to load. AuthProvider handles session and profile synchronization. Registration implementation and [current acceptance checks](docs/qa/test-execution.md#current-acceptance) are complete as of 13 December 2026. The owner verified hosted registration and duplicate rejection. The owner accepted the UI refinement. [Focused pre-deployment QA](docs/qa/test-execution.md#focused-authentication-qa) is complete.
 
@@ -20,7 +20,7 @@ All five [migrations](supabase/migrations/) were applied manually through the Su
 
 Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`. The authentication workspace replaces the original setup placeholder.
 
-The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Use case management, manager review and analytics remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
+The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Manager review and analytics remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
 
 ## Task 02.5 routes
 
@@ -31,7 +31,7 @@ AuthProvider resolves the session and matching database profile before protected
 | `/use-cases` | Employees and managers |
 | `/manager/review`, `/manager/analytics` | Managers only. Employees see Access denied. |
 
-These pages are placeholders. Profile errors offer refresh and sign-out. Unknown paths show a recovery link. Database policies and triggers continue to enforce authorization. The Netlify rewrite in `public/_redirects` supports direct entry. Task 02.5 implementation and [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) are complete.
+Only the manager review and analytics pages remain placeholders. Profile errors offer refresh and sign-out. Unknown paths show a recovery link. Database policies and triggers continue to enforce authorization. The Netlify rewrite in `public/_redirects` supports direct entry. Task 02.5 implementation and [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) are complete.
 
 On 13 December 2026 the owner passed 41 routing checks and 14 post-fix retests in Chrome Incognito against hosted Supabase. BUG-AUTH-002 is closed for the reported flicker. Phase 08 retains natural hosted token renewal and manager-page gating (LIFE-M02), failure recovery, extended accessibility and network checks, and direct API regression. Phase 08 also retains full direct-entry and refresh coverage across all five routes (ROUTE-M09).
 
@@ -46,10 +46,19 @@ The five-minute freshness window and 1.5-second recovery-button delay are implem
 - Expiry without renewal, sign-out, missing sessions and malformed or inconsistent session data clear local application access. Supabase still manages refresh and token storage. Failed profile checks block access and permit sign-out. Refresh or a later valid session notification retries the lookup.
 - Initial checks show a neutral status. Only the recovery button waits 1.5 seconds during a pending session-backed check. Profile errors offer sign-out immediately.
 
-## Planned functionality
+## My Use Cases
 
-- **Employees** will create, view, edit and delete their own AI use cases and see each submission's review status and manager comment.
-- **Managers** will review and filter all submissions, change statuses, leave comments and analyze weekly time savings. They will also manage their own submissions. On other employees' submissions, they will only be able to edit the status and manager comment.
+Employees and managers use `/use-cases` to manage their own submissions, newest first. Enter a title, problem, AI tool, department and finite non-negative weekly hours. Zero and fractions are valid. The submission department can differ from the author’s department. New cases start as `Idea` without a comment. Review fields are read-only here. Deletion requires confirmation.
+
+| Source | Responsibility |
+| --- | --- |
+| `src/features/use-cases/MyUseCasesPage.tsx` | Owner-specific workspace, list, editor transitions, retrieval retry and deletion |
+| `src/features/use-cases/UseCaseForm.tsx` | Shared create/edit form, validation feedback and pending states |
+| `src/features/use-cases/useCases.ts` | Types, field validation, owner filters and explicit write payloads |
+| `src/features/use-cases/use-cases.css` | Responsive list, form, review labels and heading focus styling |
+| `src/lib/departments.ts` | Shared department type and cancellable query for registration and use cases |
+
+[Phase 04 QA](docs/qa/test-execution.md#phase-04-employee-crud) separates manual acceptance, offline browser checks and targeted hosted security results. Existing grants, RLS and triggers remain unchanged. Manager-wide review, filtering and analytics are planned separately.
 
 ## Technology stack
 
@@ -109,7 +118,7 @@ Keep `.env.local` out of version control. Use only public client values in `VITE
 
 Netlify published commit `5e2575c` on 14 December 2026. The GitHub integration builds from `main` with `npm run build` and publishes `dist`. Both public Supabase variables above are configured in Netlify. The Supabase Site URL points to production and email confirmation is disabled.
 
-Public HTTPS access was verified in Incognito. All 13 production functional checks passed (7 employee and 6 manager/general), including protected routes, SPA refresh and the GitHub footer. Automatic redeployment is configured and awaits verification after the next merge to `main`.
+Public HTTPS access was verified in Incognito. All 13 production functional checks passed (7 employee and 6 manager/general), including protected routes, SPA refresh and the GitHub footer. The product owner confirmed automatic redeployment from `main`. The initial 13 checks predate Employee CRUD. After the CRUD merge, verify the deployed revision, sign in afresh and complete the [production checks](PROJECT_ROADMAP.md#phase-04--employee-use-cases).
 
 ## Optional Design Tooling
 

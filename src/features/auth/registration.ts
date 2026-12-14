@@ -1,6 +1,6 @@
 import { supabase } from '../../lib/supabase'
+import type { Department } from '../../lib/departments'
 
-export type Department = { id: string; name: string }
 export type Fields = {
   fullName: string
   email: string
@@ -37,13 +37,6 @@ export function validate(fields: Fields, departments: Department[]) {
   if (!fields.confirm) errors.confirm = 'Confirm your password.'
   else if (fields.password !== fields.confirm) errors.confirm = 'The passwords do not match.'
   return errors
-}
-
-export async function getDepartments(signal: AbortSignal) {
-  const { data, error } = await supabase.from('departments')
-    .select('id, name').order('name').abortSignal(signal)
-  if (error) throw error
-  return data
 }
 
 export async function register(fields: Fields) {
