@@ -191,3 +191,21 @@ Use controlled accounts and synthetic records. The checks below describe repeata
 | CRUD-PROD-01 | P0 | After merge confirm the deployed revision, fresh login, protected refresh, AC03–AC05 and logout. Clean up only new smoke-test data. |
 
 **SEC-01–SEC-09 · P0 hosted regression.** Use two distinct authenticated employee sessions and the public client key. Create one uniquely marked owner record and confirm the owner can read it. Attempt the nine operations in the [security results](test-execution.md#targeted-hosted-security). Compare both owners’ run-scoped snapshots before and after every probe. Require the specified denial or filtered result and unchanged persisted state. Remove only verified run records and check none remain.
+
+## Phase 05 Manager Review
+
+UC-MR-001 · Use controlled accounts and dedicated synthetic records. Compare persisted owner snapshots, including protected fields. Treat uncertain responses as inconclusive. See [execution evidence](test-execution.md#phase-05-manager-review).
+
+| ID | Action and expected result |
+| --- | --- |
+| MR-SEC-01 | Manager reads an employee submission and matching embedded author name. |
+| MR-SEC-02 | Save status and comment. Exactly one row changes, preserving business fields. |
+| MR-SEC-03 | Change each peer business field alone and with a status change. Reject the entire update. |
+| MR-SEC-04 | Reject ownership transfer to the manager. |
+| MR-SEC-05 | Manager deletion of a known peer record returns zero rows. Owner still reads it. |
+| MR-SEC-06 | Reject separate employee changes to status and comment. |
+| MR-SEC-07 | Reject an unsupported status. |
+| MR-SEC-08 | Manager reviews their own submission without changing business fields. |
+| MR-CONC-01 | Read as manager, change hours as employee, then review using the old timestamp. Expect zero rows and unchanged latest data. |
+
+Run the [targeted script](../../README.md#manager-review) only with authorization. Verify owner-scoped cleanup. For lifecycle checks, verify draft retention through authorized revalidation and clearing after logout, replacement, profile failure or loss of manager access.

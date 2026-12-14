@@ -126,3 +126,18 @@ Local mocks verified the same alert for existing-email errors, other generic fai
 | CRUD-R06 | Accepted limitation. One request can omit records beyond the Data API row limit. |
 
 The Vite chunk-size warning is nonblocking. The authenticated-caller guard rejection during test setup was expected security behavior.
+
+## Phase 05 Manager Review
+
+| ID | Finding and disposition |
+| --- | --- |
+| MR-R01 | Accepted. Separate batches can reflect different snapshots despite count and duplicate checks. |
+| MR-R02 | Fixed and verified. Reject invalid or changing counts and rows exceeding the reported total. Defensive checks passed 16/16. |
+| MR-R03 | Accepted. Retrieval failures show generic feedback and retry without exposing backend diagnostics. |
+| MR-R04 | Fixed and verified. Invalidate the previous version check on submit. Block premature retries until the original version is confirmed current. |
+| MR-R05 | Fixed and verified. Keep the selected department label with its ID while options reload or fail. MR-R04 and MR-R05 passed 21/21 combined checks. |
+| MR-R06 | Same-user replacement cleared the draft and isolated late save responses offline. Hosted replacement remains unverified. |
+| MR-R07 | Accepted usability limitation. Authorized revalidation restores the draft but moves keyboard focus to the heading. |
+| MR-R08 | Fixed and verified. After a persisted save, the manager returned to the list without readable confirmation. Filter changes cleared the notice and loading messages competed with it. The exact original disappearance was not conclusively reproduced. Focus the persistent confirmation and retain it across filter changes and list errors. Hosted retest passed 6/6. |
+
+The existing Vite bundle-size warning remains accepted.

@@ -83,3 +83,13 @@
 **Recovery** — Show an empty state for no submissions. Retry failed reads independently. Preserve form input after a failed save. If the save outcome is uncertain, check the list before resubmitting.
 
 **Postcondition** — Only the selected owner’s submission changes. Review permissions remain separate from this workspace.
+
+## UC-MR-001 — Review a submission
+
+**Actor and trigger** — A verified manager opens Manager Review and selects Review on their own or another employee’s submission. They can narrow the list by status and department.
+
+**Flow** — Read the author, department and business details. Select a status and optionally edit or clear the comment. Save and return to the filtered list. A confirmed save remains visible even when the submission no longer matches the filter.
+
+**Recovery** — Preserve the draft during same-session authorization checks. If the version changed, copy any notes and reopen the latest submission. After an uncertain save, verify the original version before retrying. A failed list refresh can be retried independently.
+
+**Postcondition** — The owner sees updated feedback in My Use Cases. Review never edits business fields or transfers ownership.

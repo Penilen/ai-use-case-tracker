@@ -2,7 +2,7 @@
 
 **Academy submission deadline — extended to 17 December 2026. Exact submission time to be confirmed.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
 
-**Phases 00–04 complete. Next: Phase 05 — Manager Review.** No active blockers.
+**Phases 00–04 complete. Phase 05 is live, with documentation closure pending.** Next implementation phase — Phase 06, Custom Codex Skill. No active release blockers.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -110,13 +110,12 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 ## 7. Implement manager review
 
-**Phase 05 — Manager Review is next.** The controlled manager account and database permissions are in place. Implementation has not started.
-
-- [ ] When building review forms, protect unsaved drafts across manager route unmounts during revalidation without exposing data after access loss.
-- [ ] Show managers all use cases with each author's name.
-- [ ] Provide filters by status and department.
-- [ ] Let managers add or edit comments and change the status to `Idea`, `Testing`, `In use` or `Rejected`.
-- [ ] Verify managers can manage their own records but can only change review fields on others' records.
+- [x] 05.1–05.2 — Inspect permissions and implement manager-wide listings with author and department names, validated batches and server-side status and department filters.
+- [x] 05.3 — Enable review comments and status changes (Idea, Testing, In use, Rejected). Preserve drafts during authorized revalidation and verify saves against the original version.
+- [x] 05.4 — Verify manager review of own and employee records, protected fields, stale writes and cleanup. See [separate QA results](docs/qa/test-execution.md#phase-05-manager-review) and [limitations](docs/qa/bug-reports.md#phase-05-manager-review).
+- [x] 05.5 — [PR #8](https://github.com/Penilen/ai-use-case-tracker/pull/8) merged at `4641d38`. Netlify preview passed 6/6 and live production acceptance passed 6/6.
+- [ ] 05.6 — Close Phase 05 after merging the documentation PR and synchronizing local main with origin/main.
+- [ ] Phase 08 — Verify hosted same-user session replacement and private-window AC06–AC08 individually.
 
 ## 8. Build the analytics dashboard with a custom Codex skill
 
@@ -139,7 +138,7 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 ### Requirements Traceability Matrix
 
-Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Status as of 14 December 2026. All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. “Not executed” refers to the separate Academy checks.
+Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Status after the Phase 05 release. All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. Phase 05 production acceptance passed 6/6 without separate private-window AC06–AC08 evidence. “Not executed” refers to the separate Academy checks.
 
 | ID | Mandatory evaluation criterion | Implementation and roadmap step | Production |
 | --- | --- | --- | --- |
@@ -148,9 +147,9 @@ Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluat
 | AC03 | Employee creates a case and sees it under My Use Cases as Idea | Creation and owner list deployed. Verify Idea on the live list during final evaluation (3, 5). | Not executed |
 | AC04 | Employee edits and deletes their own case | Edit and confirmed deletion deployed. Verify both in the live evaluation (3, 5). | Not executed |
 | AC05 | Employee cannot see others’ cases | Owner filter deployed. Hosted peer read filtered. Production cross-account check pending (3, 5). | Not executed |
-| AC06 | Demo manager logs in and sees all cases including the grader’s | Manager and general production checks passed 6/6. Demo credentials and all-case visibility including the grader’s case remain pending (6, 7, 9). | Partial |
-| AC07 | Manager filters by status and department, changes status and adds a comment | Review permissions implemented. Filters and review UI pending (3, 7). | Not executed |
-| AC08 | Employee sees the updated status and comment on return | Read-only display implemented. Full manager-to-employee workflow awaits manager review (5, 7). | Not executed |
+| AC06 | Demo manager logs in and sees all cases including the grader’s | Manager-wide listing deployed. Demo credentials and all-case visibility including the grader’s case remain pending (6, 7, 9). | Partial |
+| AC07 | Manager filters by status and department, changes status and adds a comment | Filters and review editing deployed and manually accepted (3, 7). | Not executed |
+| AC08 | Employee sees the updated status and comment on return | Manager-to-employee feedback deployed and manually verified (5, 7). | Not executed |
 | AC09 | Dashboard figures match the data | Placeholder only. Dashboard, original Codex skill and demo data pending. Count only In use cases for savings (8, 9). | Not executed |
 | AC10 | Refreshing any page avoids a server 404 | SPA fallback in `public/_redirects`. Production SPA refresh verified (4). | Passed |
 | AC11 | Footer links to the GitHub repository | Deployed footer link verified (9). | Passed |
