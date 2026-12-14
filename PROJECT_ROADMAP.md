@@ -2,7 +2,7 @@
 
 **Academy submission deadline — 15 December 2026 at 15:00 Europe/Skopje.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
 
-**Phases 00–03 complete. Phase 04 — Employee use case management is ready to start.** No active blockers.
+**Phases 00–03 complete. Phase 04 — Employee use case management remains open.** Implementation and local acceptance are complete. PR merge and production verification are pending.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -83,17 +83,24 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 **Follow-up verification**
 
-- [ ] After the next merge to `main`, confirm Netlify automatically publishes the new commit.
+- [x] Product owner confirmed automatic Netlify redeployment after a subsequent merge to `main`. The next release still requires a login smoke test.
 - [ ] Retain the full ROUTE-M09 direct-entry and refresh check across all five named paths for Phase 08. The initial results confirm SPA refresh without a per-path breakdown.
 
 ## 5. Implement employee use case management
 
-- [ ] Let employees create, read, update and delete their own use cases.
-- [ ] List each employee's own use cases newest first, showing title, AI tool, hours saved per week and status.
-- [ ] Require a title, problem description, AI tool, department and non-negative hours saved per week on the form. Load department options from the database.
-- [ ] Ensure every new use case starts with status `Idea` and no manager comment.
-- [ ] Show employees the status and manager comment as read-only fields.
-- [ ] Verify employees cannot access others' records or set review fields.
+### Phase 04 — Employee use cases
+
+- [x] Tasks 04.1–04.4 — Inspect the existing contracts and implement owner-scoped listing, creation, editing and confirmed deletion for employees and managers.
+- [x] List each employee's own use cases newest first, showing title, AI tool, hours saved per week and status.
+- [x] Require a title, problem description, AI tool, department and non-negative hours saved per week on the form. Load department options from the database.
+- [x] Ensure every new use case starts with status `Idea` and no manager comment.
+- [x] Show employees the status and manager comment as read-only fields.
+- [x] Verify employees cannot access others' records or set review fields.
+- [x] Task 04.5 — [Local acceptance and targeted security regression](docs/qa/test-execution.md#phase-04-employee-crud). Owner checks passed 19/19 functional and 5/5 visual. Hosted checks passed 9/9. Offline fixes passed 14/14 plus CRUD-R07.
+- [x] Task 04.6 — Prepare documentation and review the release on `feature/use-case-form`.
+- [ ] Review and merge the PR into `main`. Verify Netlify publishes the merged revision.
+- [ ] In a private production window, verify fresh login, refresh, logout and AC03–AC05 with controlled records. Check manager owner scoping and remove only new smoke-test records. Record evidence before closing Phase 04.
+- [ ] Retain CRUD Safari and account-switching checks for extended QA, alongside Phase 08 lifecycle and accessibility coverage.
 
 ## 6. Create the manager account
 
@@ -135,12 +142,12 @@ Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluat
 | --- | --- | --- | --- |
 | AC01 | HTTPS URL opens and Login loads without errors | Public HTTPS login entry verified in Incognito (4). | Passed |
 | AC02 | New user can sign up, log in and log out | The product owner registered a new employee account in production, logged out and logged back in with the same account (4). | Passed |
-| AC03 | Employee creates a case and sees it under My Use Cases as Idea | Database enforces Idea. Create and list UI pending (3, 5). | Not executed |
-| AC04 | Employee edits and deletes their own case | Owner permissions tested via API. UI pending (3, 5). | Not executed |
-| AC05 | Employee cannot see others’ cases | RLS tested via API. Employee list and cross-account UI check pending (3, 5). | Not executed |
+| AC03 | Employee creates a case and sees it under My Use Cases as Idea | Owner list and creation implemented and accepted locally. Database defaults to Idea (3, 5). | Not executed |
+| AC04 | Employee edits and deletes their own case | Edit and confirmed deletion accepted locally. Owner permissions enforced by the database (3, 5). | Not executed |
+| AC05 | Employee cannot see others’ cases | Owner filter implemented. Hosted peer read filtered. Production cross-account check pending (3, 5). | Not executed |
 | AC06 | Demo manager logs in and sees all cases including the grader’s | Manager and general production checks passed 6/6. Demo credentials and all-case visibility including the grader’s case remain pending (6, 7, 9). | Partial |
 | AC07 | Manager filters by status and department, changes status and adds a comment | Review permissions implemented. Filters and review UI pending (3, 7). | Not executed |
-| AC08 | Employee sees the updated status and comment on return | Read-only review display pending (5, 7). | Not executed |
+| AC08 | Employee sees the updated status and comment on return | Read-only display implemented. Full manager-to-employee workflow awaits manager review (5, 7). | Not executed |
 | AC09 | Dashboard figures match the data | Placeholder only. Dashboard, original Codex skill and demo data pending. Count only In use cases for savings (8, 9). | Not executed |
 | AC10 | Refreshing any page avoids a server 404 | SPA fallback in `public/_redirects`. Production SPA refresh verified (4). | Passed |
 | AC11 | Footer links to the GitHub repository | Deployed footer link verified (9). | Passed |

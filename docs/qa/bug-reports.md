@@ -1,4 +1,4 @@
-# Authentication findings
+# Authentication and Employee CRUD findings
 
 [Manual cases](test-cases.md) · [Execution record](test-execution.md)
 
@@ -109,3 +109,20 @@ Generic signup failures now share one alert, including when Auth reports an exis
 The owner verified the exact message above on duplicate registration. The user remained signed out and Dashboard inspection showed no new or changed profile. Sign-in was plain text during that retest. During Task 02.4 the owner verified duplicate rejection and followed the inline sign-in link to login in Chrome Incognito (D06–D07). This wording avoids confirming registration in the UI. It does not change Auth API responses or prevent account enumeration through the API.
 
 Local mocks verified the same alert for existing-email errors, other generic failures and a missing user. Password, invalid-email, rate-limit and connection guidance remained distinct.
+
+## Phase 04 Employee CRUD
+
+[Verification evidence](test-execution.md#phase-04-employee-crud) distinguishes offline checks from owner acceptance.
+
+| Finding | Resolution or accepted limitation |
+| --- | --- |
+| CRUD-R01 | Resolved. A confirmed save followed by a failed list read now explains that the save succeeded. Retry only reloads the list. |
+| CRUD-R02 | Resolved. Editing a field clears its stale error and ARIA association while preserving other errors and full submit validation. |
+| CRUD-R04 | Resolved. Successful deletion restores focus to Create use case. Cancellation and failure do not force that move. |
+| CRUD-R07 | Resolved in offline Chrome. The global outline appeared on the programmatically focused heading. A scoped rule suppresses only that heading outline. |
+| Form and picker consistency | Shared field and enhanced native picker styles align CRUD with registration. Browser-controlled fallback can differ. Safari CRUD verification pending. |
+| CRUD-R03 | Accepted risk. A lost response can leave an insert outcome uncertain. Verify the list before retrying. |
+| CRUD-R05 | Accepted limitation. Extreme numeric values can round or underflow during JavaScript conversion. |
+| CRUD-R06 | Accepted limitation. One request can omit records beyond the Data API row limit. |
+
+The Vite chunk-size warning is nonblocking. The authenticated-caller guard rejection during test setup was expected security behavior.
