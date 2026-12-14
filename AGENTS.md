@@ -188,13 +188,15 @@ Task 02.3 — Employee Registration is available at `/register`. Send only `full
 
 Task 02.4 — Login and logout are implemented. Signed-out visitors see login at `/login`. [Current acceptance](docs/qa/test-execution.md#task-024-login-and-logout) is complete. Extended QA remains open. Keep session and profile changes in AuthProvider.
 
-Task 02.5 — Protected routing and AppLayout are implemented. Keep protected pages under ResolveAuth and RequireAuth, with manager pages under RequireManager. RLS and triggers enforce data access. Only Manager Review and Analytics remain placeholders. [Current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) is complete for both roles. Preserve the designated employee and manager accounts for extended QA.
+Task 02.5 — Protected routing and AppLayout are implemented. Keep protected pages under ResolveAuth and RequireAuth, with manager pages under RequireManager. RLS and triggers enforce data access. Only Analytics remains a placeholder. [Current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) is complete for both roles. Preserve the designated employee and manager accounts for extended QA.
 
 Follow the [profile freshness policy](README.md#authentication-lifecycle). During `revalidating`, shared routes may retain state, but manager controls and pages must wait for fresh authorization.
 
 Phases 02–04 are complete. PR #6 merged Employee Use Cases at `727bb58`. Netlify automatically deployed the release. Production acceptance passed 9/9, including login and logout.
 
-Phase 05 — Manager Review is next. Use the existing manager guard and database permissions. Keep manager review separate from owner editing. The Academy deadline is 17 December 2026, with the exact submission time pending confirmation.
+Phase 05 — Manager Review is live at `4641d38`. Keep ReviewDraftBoundary inside RequireAuth and above RequireManager so an authorized same-session check can hide the editor without losing its draft. Keep manager-wide reads separate from My Use Cases. Review updates may send only `status` and `manager_comment`. Match ID, owner and original `updated_at`, then verify exactly one matching result.
+
+After the documentation PR merges and local main is synchronized, Phase 06 — Custom Codex Skill is next. The Academy deadline is 17 December 2026, with the exact submission time pending confirmation.
 
 For My Use Cases, scope reads, updates and deletes to the authenticated owner even for managers. Match updates and deletes by record ID as well. Send only the five editable fields plus the owner UUID on creation. Require one returned row. Keep review fields read-only and use `src/lib/departments.ts` for both forms. Preserve database enforcement and [deferred QA](docs/qa/test-execution.md#phase-04-employee-crud).
 

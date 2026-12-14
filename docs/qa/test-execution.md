@@ -523,3 +523,33 @@ Initial credential failures blocked the first attempts before setup. The success
 ### Extended checks
 
 CRUD Safari compatibility and pending-read or draft account switches (CRUD-SESSION-01) remain **Not Executed**. Retain Phase 08 coverage including LIFE-M02 (Partial), ROUTE-M09 and extended accessibility. See [accepted limitations](bug-reports.md#phase-04-employee-crud).
+
+## Phase 05 Manager Review
+
+[PR #8](https://github.com/Penilen/ai-use-case-tracker/pull/8) merged into main at `4641d38`. Netlify confirmed the earlier documentation-only PR #7 production deployment. The owner confirmed the PR #8 release live on [production](https://ai-use-case-tracker-5wlj.netlify.app/).
+
+- `2d67f6e` — feat: implement manager review listing and filters
+- `5159b06` — feat: implement manager review status and comments
+- `7791e33` — test: add manager review security regression suite
+
+Suites overlap. Keep these results separate. Historical suites were not rerun for this release.
+
+| Evidence | Suite | Result |
+| --- | --- | --- |
+| Historical Phase 01 | Database security | 73/73 PASS |
+| Historical Phase 04 | Targeted hosted employee security | 9/9 PASS |
+| Offline | Manager listing | 20/20 PASS |
+| Manual hosted | Listing and filters. MR-L05 passed on retest after distinguishing filtering from editing. | 12/12 PASS |
+| Offline | Defensive batch count validation | 16/16 PASS |
+| Offline | Review form | 36/36 PASS |
+| Offline | MR-R04 retry gating and MR-R05 department display | 21/21 PASS |
+| Manual hosted | Review form after retesting. Persistence and employee feedback confirmed. | 11/11 PASS |
+| Manual hosted | MR-R08 success confirmation retest | 6/6 PASS |
+| Offline mocked | Lifecycle, draft retention, replacement and access loss | 10/10 PASS |
+| Owner-run hosted Data API | MR-SEC-01–08 | 8/8 PASS |
+| Owner-run hosted Data API | MR-CONC-01 stale review | 1/1 PASS |
+| Owner-run hosted Data API | Synthetic record cleanup | 3/3 PASS |
+| Netlify Deploy Preview | PR #8 acceptance | 6/6 PASS |
+| Live production | PR #8 acceptance | 6/6 PASS |
+
+The [security cases](test-cases.md#phase-05-manager-review) compared persisted data. Protected edits returned `P0001`, ownership changes `42501` and unsupported status `23514`. Peer deletion and the stale review returned zero rows. The newer employee edit remained intact. See [findings and limitations](bug-reports.md#phase-05-manager-review). Hosted same-user session replacement remains unverified. Retain earlier deferred Phase 08 checks.

@@ -6,7 +6,9 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
-**Phase 04 — Employee Use Cases is complete.** PR #6 merged `083665c` into `main` at `727bb58`. My Use Cases is live on [AI Use-Case Tracker](https://ai-use-case-tracker-5wlj.netlify.app). Phase 05 — Manager Review is next.
+**Phase 04 — Employee Use Cases is complete.** PR #6 merged `083665c` into `main` at `727bb58`. My Use Cases is live on [AI Use-Case Tracker](https://ai-use-case-tracker-5wlj.netlify.app).
+
+**Phase 05 — Manager Review** is live following PR #8 at `4641d38`. Netlify also confirmed the earlier PR #7 production deployment. Preview and production each passed 6/6 checks for PR #8. Documentation closure awaits PR merge and main synchronization. Phase 06 — Custom Codex Skill is next.
 
 The Academy submission deadline has been extended to **17 December 2026**. The exact time is pending confirmation.
 
@@ -22,7 +24,7 @@ All five [migrations](supabase/migrations/) were applied manually through the Su
 
 Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`. The authentication workspace replaces the original setup placeholder.
 
-The security suite used Supabase Auth and the Data API directly with email confirmation disabled. Manager review and analytics remain pending. See the [project roadmap](PROJECT_ROADMAP.md).
+The security suite used Supabase Auth and the Data API directly with email confirmation disabled. See the [project roadmap](PROJECT_ROADMAP.md).
 
 ## Task 02.5 routes
 
@@ -33,7 +35,7 @@ AuthProvider resolves the session and matching database profile before protected
 | `/use-cases` | Employees and managers |
 | `/manager/review`, `/manager/analytics` | Managers only. Employees see Access denied. |
 
-Only the manager review and analytics pages remain placeholders. Profile errors offer refresh and sign-out. Unknown paths show a recovery link. Database policies and triggers continue to enforce authorization. The Netlify rewrite in `public/_redirects` supports direct entry. Task 02.5 implementation and [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) are complete.
+Only Analytics remains a placeholder. Profile errors offer refresh and sign-out. Unknown paths show a recovery link. Database policies and triggers continue to enforce authorization. The Netlify rewrite in `public/_redirects` supports direct entry. Task 02.5 implementation and [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) are complete.
 
 On 13 December 2026 the owner passed 41 routing checks and 14 post-fix retests in Chrome Incognito against hosted Supabase. BUG-AUTH-002 is closed for the reported flicker. Phase 08 retains natural hosted token renewal and manager-page gating (LIFE-M02), failure recovery, extended accessibility and network checks, and direct API regression. Phase 08 also retains full direct-entry and refresh coverage across all five routes (ROUTE-M09).
 
@@ -60,7 +62,18 @@ Employees and managers use `/use-cases` to manage their own submissions, newest 
 | `src/features/use-cases/use-cases.css` | Responsive list, form, review labels and heading focus styling |
 | `src/lib/departments.ts` | Shared department type and cancellable query for registration and use cases |
 
-[Phase 04 QA](docs/qa/test-execution.md#phase-04-employee-crud) separates manual acceptance, offline browser checks and targeted hosted security results. Existing grants, RLS and triggers remain unchanged. Manager-wide review, filtering and analytics are planned separately.
+[Phase 04 QA](docs/qa/test-execution.md#phase-04-employee-crud) separates manual acceptance, offline browser checks and targeted hosted security results. Existing grants, RLS and triggers remain unchanged.
+
+## Manager Review
+
+Managers use `/manager/review` for all submissions. My Use Cases stays owner-scoped for both roles. Under `src/features/manager-review/`:
+
+- `ManagerReviewPage.tsx` renders the list, filters and persistent save confirmation. `manager-review.css` styles the table, filters, form and confirmation.
+- `managerReview.ts` embeds the author profile and submission department, filters on the server and orders by newest first with ID as a tie-breaker. It advances by actual rows received, checks counts, duplicate IDs and related names, and rejects incomplete batches.
+- `ReviewForm.tsx` shows read-only business details and edits status and an optional comment. The update sends only `status` and `manager_comment` (blank becomes null). It matches ID, owner and original `updated_at`. Success requires one returned row matching identity and review values. Zero rows signal a conflict.
+- `ReviewDraftBoundary.tsx` and `reviewState.ts` retain drafts and filters while the guard rechecks manager access. Session replacement or lost authorization clears protected state. A confirmed save survives a failed list refresh. Retry reloads submissions only.
+
+For an authorized hosted regression, run `node --env-file=.env.local scripts/test-manager-review-security.mjs` in an interactive terminal. This writes synthetic records. Use distinct controlled employee and manager accounts with the configured publishable key. Both email and password prompts are hidden. Check all three cleanup confirmations and investigate uncertain records by exact ID before rerunning. See [Phase 05 evidence](docs/qa/test-execution.md#phase-05-manager-review).
 
 ## Technology stack
 
