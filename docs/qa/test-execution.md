@@ -553,3 +553,15 @@ Suites overlap. Keep these results separate. Historical suites were not rerun fo
 | Live production | PR #8 acceptance | 6/6 PASS |
 
 The [security cases](test-cases.md#phase-05-manager-review) compared persisted data. Protected edits returned `P0001`, ownership changes `42501` and unsupported status `23514`. Peer deletion and the stale review returned zero rows. The newer employee edit remained intact. See [findings and limitations](bug-reports.md#phase-05-manager-review). Hosted same-user session replacement remains unverified. Retain earlier deferred Phase 08 checks.
+
+## Phase 06 Custom Codex Skill
+
+| Check | Evidence | Result |
+| --- | --- | --- |
+| 06.2 Static validation | YAML parsed, name matched the directory, all eight workflow sections and four metric definitions were present, and Git allowed tracking. | PASS |
+| 06.3 Explicit invocation | Codex listed the repository skill and supplied its named instructions for `$add-dashboard-metric`. The read-only run produced a weekly savings plan with an independently calculated fixture expectation of 7.75 hours. No metric code ran or hosted data was queried. | PASS |
+| 06.4.1 Local commit | `425bbf5` tracked only `.agents/skills/add-dashboard-metric/SKILL.md`. The staged whitespace check passed. | PASS |
+| Repository integration | Verify the skill on synchronized `main` after PR merge. | Pending |
+| Phase 07 development use | Record the explicit invocation, implemented metric, change reference and actual verification results. AC09 requires separate live dashboard evaluation. | Not Executed |
+
+The dry run established explicit planning use only. Autocomplete interaction and implicit triggering were not tested.

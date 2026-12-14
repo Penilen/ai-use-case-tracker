@@ -2,7 +2,7 @@
 
 **Academy submission deadline — extended to 17 December 2026. Exact submission time to be confirmed.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
 
-**Phases 00–04 complete. Phase 05 is live, with documentation closure pending.** Next implementation phase — Phase 06, Custom Codex Skill. No active release blockers.
+**Phases 00–05 complete. Phase 06 — Custom Codex Skill is in progress.** The skill is committed locally. Its pull request and merge are pending.
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -114,18 +114,28 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] 05.3 — Enable review comments and status changes (Idea, Testing, In use, Rejected). Preserve drafts during authorized revalidation and verify saves against the original version.
 - [x] 05.4 — Verify manager review of own and employee records, protected fields, stale writes and cleanup. See [separate QA results](docs/qa/test-execution.md#phase-05-manager-review) and [limitations](docs/qa/bug-reports.md#phase-05-manager-review).
 - [x] 05.5 — [PR #8](https://github.com/Penilen/ai-use-case-tracker/pull/8) merged at `4641d38`. Netlify preview passed 6/6 and live production acceptance passed 6/6.
-- [ ] 05.6 — Close Phase 05 after merging the documentation PR and synchronizing local main with origin/main.
+- [x] 05.6 — [PR #9](https://github.com/Penilen/ai-use-case-tracker/pull/9) merged the documentation. Local and remote `main` matched at `6f681d9`.
 - [ ] Phase 08 — Verify hosted same-user session replacement and private-window AC06–AC08 individually.
 
 ## 8. Build the analytics dashboard with a custom Codex skill
 
-- [ ] Create the mandatory original, reusable Phase 06 Codex skill under `.agents/skills/`. Neither Impeccable nor Unslop fulfills this requirement.
-- [ ] Use the skill at least once during development of the manager dashboard.
-- [ ] Commit the skill to the repository.
+### Phase 06 — Custom Codex Skill
+
+- [x] 06.1 — Inspect the repository and approve client-side TypeScript aggregation over one complete, validated analytics dataset shared by all four metrics. Retrieve it independently of Manager Review filters.
+- [x] 06.2 — Create `.agents/skills/add-dashboard-metric/SKILL.md` and validate its YAML, structure and Git eligibility.
+- [x] 06.3 — Explicitly invoke `$add-dashboard-metric` for a read-only weekly savings plan. See [verification evidence](docs/qa/test-execution.md#phase-06-custom-codex-skill).
+- [x] 06.4.1 — Commit the skill locally as `425bbf5`.
+- [ ] Open and merge the skill PR, then verify the skill on synchronized `main`.
+
+The Academy requirement remains open until repository integration and actual Phase 07 development use are verified. Neither Impeccable nor Unslop fulfills it.
+
+### Phase 07 — Analytics Dashboard
+
+- [ ] Invoke `$add-dashboard-metric` during at least one metric implementation and record the metric, resulting changes and verification evidence.
 - [ ] Show total weekly hours saved, counting only use cases with status `In use`.
 - [ ] Show the number of use cases per status.
-- [ ] Show weekly hours saved by department.
-- [ ] Show the most used AI tools.
+- [ ] Sum weekly hours by submission department for `In use` cases only.
+- [ ] Rank AI tools by submitted use cases across all statuses. Count submissions, not employees or usage events.
 
 ## 9. Prepare the demo
 
@@ -150,7 +160,7 @@ Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluat
 | AC06 | Demo manager logs in and sees all cases including the grader’s | Manager-wide listing deployed. Demo credentials and all-case visibility including the grader’s case remain pending (6, 7, 9). | Partial |
 | AC07 | Manager filters by status and department, changes status and adds a comment | Filters and review editing deployed and manually accepted (3, 7). | Not executed |
 | AC08 | Employee sees the updated status and comment on return | Manager-to-employee feedback deployed and manually verified (5, 7). | Not executed |
-| AC09 | Dashboard figures match the data | Placeholder only. Dashboard, original Codex skill and demo data pending. Count only In use cases for savings (8, 9). | Not executed |
+| AC09 | Dashboard figures match the data | Skill committed locally. Integration, development use, dashboard figures and demo data verification remain pending (8, 9). | Not executed |
 | AC10 | Refreshing any page avoids a server 404 | SPA fallback in `public/_redirects`. Production SPA refresh verified (4). | Passed |
 | AC11 | Footer links to the GitHub repository | Deployed footer link verified (9). | Passed |
 

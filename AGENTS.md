@@ -196,7 +196,11 @@ Phases 02–04 are complete. PR #6 merged Employee Use Cases at `727bb58`. Netli
 
 Phase 05 — Manager Review is live at `4641d38`. Keep ReviewDraftBoundary inside RequireAuth and above RequireManager so an authorized same-session check can hide the editor without losing its draft. Keep manager-wide reads separate from My Use Cases. Review updates may send only `status` and `manager_comment`. Match ID, owner and original `updated_at`, then verify exactly one matching result.
 
-After the documentation PR merges and local main is synchronized, Phase 06 — Custom Codex Skill is next. The Academy deadline is 17 December 2026, with the exact submission time pending confirmation.
+Phase 05 documentation closed with PR #9 and verified synchronization at `6f681d9`.
+
+Use `$add-dashboard-metric` (`.agents/skills/add-dashboard-metric/SKILL.md`) when implementing or revising manager Analytics metrics. Record actual Phase 07 development use separately from the Phase 06 planning dry run.
+
+The Academy deadline is 17 December 2026, with the exact submission time pending confirmation.
 
 For My Use Cases, scope reads, updates and deletes to the authenticated owner even for managers. Match updates and deletes by record ID as well. Send only the five editable fields plus the owner UUID on creation. Require one returned row. Keep review fields read-only and use `src/lib/departments.ts` for both forms. Preserve database enforcement and [deferred QA](docs/qa/test-execution.md#phase-04-employee-crud).
 

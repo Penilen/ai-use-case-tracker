@@ -8,7 +8,7 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 **Phase 04 — Employee Use Cases is complete.** PR #6 merged `083665c` into `main` at `727bb58`. My Use Cases is live on [AI Use-Case Tracker](https://ai-use-case-tracker-5wlj.netlify.app).
 
-**Phase 05 — Manager Review** is live following PR #8 at `4641d38`. Netlify also confirmed the earlier PR #7 production deployment. Preview and production each passed 6/6 checks for PR #8. Documentation closure awaits PR merge and main synchronization. Phase 06 — Custom Codex Skill is next.
+**Phase 05 — Manager Review** is live following PR #8 at `4641d38`. Netlify also confirmed the earlier PR #7 production deployment. Preview and production each passed 6/6 checks for PR #8. PR #9 closed Phase 05 documentation when local and remote `main` were verified at `6f681d9`.
 
 The Academy submission deadline has been extended to **17 December 2026**. The exact time is pending confirmation.
 
@@ -134,6 +134,16 @@ Keep `.env.local` out of version control. Use only public client values in `VITE
 Netlify published commit `5e2575c` on 14 December 2026. The GitHub integration builds from `main` with `npm run build` and publishes `dist`. Both public Supabase variables above are configured in Netlify. The Supabase Site URL points to production and email confirmation is disabled.
 
 Public HTTPS access was verified in Incognito. All 13 production functional checks passed (7 employee and 6 manager/general), including protected routes, SPA refresh and the GitHub footer. The product owner confirmed automatic redeployment from `main`. The initial 13 checks predate Employee CRUD. For [Phase 04](docs/qa/test-execution.md#phase-04-release), Netlify Deploy Preview passed 5/5 checks. Automatic production deployment succeeded and all 9 production acceptance checks passed, including login and logout.
+
+## Custom Codex skill
+
+The repository skill [`add-dashboard-metric`](.agents/skills/add-dashboard-metric/SKILL.md) guides the definition, retrieval, calculation and verification of manager-only Analytics metrics. Start a Codex request with `$add-dashboard-metric`, as in this Phase 07 example.
+
+```text
+$add-dashboard-metric Implement total weekly hours saved for In use submissions only.
+```
+
+Static validation and an explicit [read-only planning dry run](docs/qa/test-execution.md#phase-06-custom-codex-skill) passed. The skill awaits integration into `main` and actual use during Phase 07 dashboard development.
 
 ## Optional Design Tooling
 
