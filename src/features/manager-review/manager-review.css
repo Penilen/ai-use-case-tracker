@@ -1,0 +1,36 @@
+.manager-review { grid-template-columns: minmax(0, 1fr); }
+
+.review-filters {
+  display: grid;
+  gap: 16px;
+  align-items: end;
+}
+
+.review-filters button { min-height: 48px; }
+.review-table { overflow-x: auto; }
+.review-table table {
+  width: 100%;
+  min-width: 48rem;
+  background: var(--color-surface);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.review-table :is(th, td) {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.review-table th { font-weight: 600; }
+.review-table thead { color: var(--color-secondary); }
+.review-table th:first-child { width: 28%; }
+.review-table .case-status { display: inline-block; white-space: nowrap; }
+.review-hours {
+  width: 8rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 40rem) {
+  .review-filters { grid-template-columns: repeat(2, minmax(0, 16rem)) auto; }
+}

@@ -1,3 +1,4 @@
+import ManagerReviewPage from './features/manager-review/ManagerReviewPage'
 import MyUseCasesPage from './features/use-cases/MyUseCasesPage'
 import { Link, Navigate, Route, Routes, useSearchParams } from 'react-router'
 import PageTitle from './components/PageTitle'
@@ -55,9 +56,7 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route path="use-cases" element={<MyUseCasesPage />} />
             <Route element={<RequireManager />}>
-              <Route path="manager/review" element={
-                <Placeholder title="Manager Review" description="Reviewing team submissions and adding feedback will be available in a later phase." />
-              } />
+              <Route path="manager/review" element={<ManagerReviewPage />} />
               <Route path="manager/analytics" element={
                 <Placeholder title="Analytics" description="Reports on AI adoption and weekly time savings will be available in a later phase." />
               } />

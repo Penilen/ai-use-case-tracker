@@ -3,6 +3,9 @@ import type { Department } from '../../lib/departments'
 
 export const tools = ['ChatGPT', 'Claude', 'Copilot', 'Gemini', 'Other'] as const
 
+export const statuses = ['Idea', 'Testing', 'In use', 'Rejected'] as const
+export type Status = typeof statuses[number]
+
 export type UseCase = {
   id: string
   title: string
@@ -10,7 +13,7 @@ export type UseCase = {
   ai_tool: typeof tools[number]
   department_id: string
   hours_saved_per_week: number
-  status: 'Idea' | 'Testing' | 'In use' | 'Rejected'
+  status: Status
   manager_comment: string | null
 }
 
