@@ -386,7 +386,7 @@ An earlier HTTP 400 console entry was absent from subsequent screenshots. Its ca
 
 - **Headless Chrome with synthetic profiles.** At 960, 1024, 1280 and 1440px the sidebar measured 252px. At 320, 375, 440 and 768px the header measured 60px collapsed and 294px expanded including the sample manager menu. Targets measured 44px. Long Cyrillic names wrapped without horizontal overflow. Space opened the menu, Tab exposed the focus outline and Escape restored trigger focus. Activating a navigation icon moved focus to content.
 - **Mocked checks.** Routing and lifecycle simulations covered role restrictions, refresh gating, demotion and stale responses. The offline fixture hid manager links during revalidation and showed a disabled pending action followed by an error and enabled retry after simulated sign-out failure.
-- **Deferred.** Keep [UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity) open for combined visual and accessibility review. Preserve zoom, reflow, contrast, screen-reader, physical-device and cross-browser checks, including initials support. Existing lifecycle follow-ups still apply, including real token renewal, manager-page gating and hosted failure recovery.
+- **Deferred at this checkpoint.** The owner subsequently closed [UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity) in Task 02.6.9. Preserve zoom, reflow, contrast, screen-reader, physical-device and cross-browser checks, including initials support. Existing lifecycle follow-ups still apply, including real token renewal, manager-page gating and hosted failure recovery.
 
 ## Recovery and sign-out navigation
 
@@ -427,3 +427,32 @@ The product owner verified browser history and real employee and manager session
 - **Separate sign-out simulation.** Offline Chrome used mocked Auth and memory history in five contexts. Duplicate prevention, returned and thrown failures, retry, history replacement and guarded Back passed. See the defect record for contexts.
 - **Local simulations.** Seven routing groups and the form regressions passed. Lifecycle checks covered Strict Mode cleanup, session replay, refresh gating, shared state, demotion, identity change and stale responses after sign-out. Session-backed recovery remained hidden at 1,499ms and appeared at 1,500ms. Profile failure retained Sign out.
 - **Deferred.** Preserve hosted failure recovery, actual token renewal, manager-page revalidation, extended authentication checks and final visual and accessibility review. No exact Safari version, physical-device testing or comprehensive screen-reader coverage is established.
+
+## Targeted accessibility and compatibility corrections
+
+Task 02.6.9 · 14 December 2026 · Based on `02eb83b`. Offline Chrome 158 used synthetic profiles, mocked Auth and memory history. All five corrections passed local verification. Manual acceptance is recorded separately below.
+
+| Finding | Correction and local evidence | Local result |
+| --- | --- | --- |
+| A11Y-001 | All five invalid registration controls kept burgundy borders with 2px offset ink keyboard outlines (14.70:1 against cream). Pointer focus on email retained the 14% green ring. | PASS |
+| A11Y-002 | At 320 × 256 the initial login view left focus alone. Registration navigation, Back, Forward and the recovery sign-in link focused the destination heading at scroll offset zero. | PASS |
+| A11Y-003 | Failed sign-out restored retry focus for returned and thrown errors. Escape closed the mobile menu and focused Menu. Deliberately moved focus stayed on the link. Retry reached Login. | PASS |
+| A11Y-004 | Rendered titles identified both forms, workspace, manager pages, missing page and profile recovery. Loading, revalidation and denial titles withheld protected destinations. | PASS |
+| COMPAT-001 | With Intl.Segmenter unavailable, the workspace rendered and the Unicode fallback produced Cyrillic and Chinese initials. | PASS |
+
+Seven routing groups and form simulations passed. Lifecycle simulations preserved BUG-AUTH-002 safeguards including replay handling, revalidation gating, stale-response protection and session-backed recovery at 1,500ms. BUG-AUTH-003 passed in all five offline contexts, including duplicate prevention, failures, retry, replacement and guarded Back.
+
+### Task 02.6.9 manual acceptance
+
+The product owner reported **4/4 passed** on 14 December 2026.
+
+| ID | Manual check | Result |
+| --- | --- | --- |
+| A01 | Keyboard focus | PASS |
+| A02 | Public navigation | PASS |
+| A03 | Page titles and logout | PASS |
+| A04 | Safari compatibility | PASS |
+
+[UX-AUTH-001](bug-reports.md#ux-auth-001--strengthen-the-burgundy-forest-editorial-identity) is closed for the accepted refinement scope. A03 and A04 do not establish hosted sign-out failure recovery or behavior without Intl.Segmenter. Those conditions were simulated locally.
+
+Comprehensive accessibility verification remains open, including screen readers, zoom, reflow, forced colors, physical devices and broader browser compatibility. Preserve extended hosted authentication checks including token renewal, revalidation gating, prolonged loading and failure recovery. CSS-001 remains deferred.

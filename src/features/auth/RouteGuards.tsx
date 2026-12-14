@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, Outlet } from 'react-router'
 import { useAuth } from './AuthContext'
+import PageTitle from '../../components/PageTitle'
 import AuthLayout from './AuthLayout'
 import SignOutButton from './SignOutButton'
 
@@ -16,6 +17,7 @@ function LoadingAccount({ hasSession }: { hasSession: boolean }) {
 
   return (
     <main className="account-loading">
+      <PageTitle title="Checking your account" />
       <p role="status">Checking your account…</p>
       {hasSession && showRecovery && <SignOutButton />}
     </main>
@@ -52,13 +54,19 @@ export function RequireAuth() {
 
 export function RequireManager() {
   const { profile, revalidating } = useAuth()
-  if (revalidating) return <p role="status">Checking manager access…</p>
+  if (revalidating) return (
+    <>
+      <PageTitle title="Checking access" />
+      <p role="status">Checking manager access…</p>
+    </>
+  )
 
   // RLS and database triggers independently enforce permissions on every data request.
   if (profile?.role === 'manager') return <Outlet />
 
   return (
     <>
+      <PageTitle title="Access denied" />
       <h1>Access denied</h1>
       <p>This page is available to managers only.</p>
       <Link to="/use-cases">Go to My Use Cases</Link>

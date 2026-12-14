@@ -25,6 +25,9 @@ function initials(name: string) {
   const words = name.trim().split(/\s+/)
   const ends = words.length > 1 ? [words[0], words[words.length - 1]] : words
   // Keep combining marks and multi-code-point initials together.
+  if (typeof Intl.Segmenter !== 'function') {
+    return ends.map(word => Array.from(word)[0]).join('').toUpperCase()
+  }
   const segmenter = new Intl.Segmenter()
   return ends.map(word => segmenter.segment(word).containing(0)?.segment).join('').toUpperCase()
 }

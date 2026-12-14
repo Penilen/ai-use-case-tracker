@@ -135,6 +135,6 @@ Avoid gradients, glass effects, decorative icons, excessive cards, heavy shadows
 
 ## Decisions pending approval
 
-The workspace and navigation review is complete. Obtain final UX-AUTH-001 approval after the remaining recovery-state, accessibility and cross-browser regression checks.
+The product owner accepted the Task 02.6 refinement and closed UX-AUTH-001. Comprehensive accessibility and broader compatibility verification remain open.
 
 The approved Department implementation retains native semantics. Any future custom replacement needs separate approval and accessibility testing.

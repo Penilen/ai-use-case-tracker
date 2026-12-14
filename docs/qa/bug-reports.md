@@ -84,7 +84,7 @@ The expanded mobile menu occupies substantial vertical space. Navigation worked 
 
 ### UX-AUTH-001 — Strengthen the Burgundy Forest Editorial identity
 
-**REG-M14** · Initially rejected, then provisionally accepted. Authentication UI accepted in Tasks 02.6.4–02.6.6. Workspace and navigation accepted in Task 02.6.7. **Open for final visual and accessibility sign-off.**
+**REG-M14** · Initially rejected, then provisionally accepted. Authentication UI accepted in Tasks 02.6.4–02.6.6. Workspace and navigation accepted in Task 02.6.7. **Closed — Accepted within Task 02.6 scope.**
 
 The product owner rejected the registration page’s appearance during the initial Safari inspection. The page looks overly basic and does not sufficiently express the approved [Burgundy Forest Editorial identity](../../DESIGN.md). The owner requests a stronger visual expression of that identity. Track this as design feedback outside functional defect counts.
 
@@ -93,6 +93,10 @@ The product owner rejected the registration page’s appearance during the initi
 **Task 02.4 · 13 December 2026 · Chrome Incognito** — The owner could open the department menu and select a department (D01) but found the menu positioning unsatisfactory. Review positioning in Task 02.6 under UX-AUTH-001. The earlier Safari control-height defect remains closed.
 
 **Tasks 02.6.4–02.6.6** — The owner accepted the Hybrid Editorial authentication layout, password feedback and native Department refinement in [V01–V08](test-execution.md#hybrid-editorial-authentication-ui). The D01 positioning concern is addressed for this scope. Platform pickers may differ. Workspace and navigation were deferred at that checkpoint.
+
+**Task 02.6.7** — The owner accepted the narrower sidebar, workspace hierarchy, active navigation and compact mobile disclosure after reviewing desktop and mobile screenshots for both roles. [N01–N07](test-execution.md#editorial-workspace-navigation) passed.
+
+**Tasks 02.6.8–02.6.9** — Recovery presentation and the [four final owner checks](test-execution.md#task-0269-manual-acceptance) passed. Closed on 14 December 2026 for the accepted UI refinement. Comprehensive accessibility and extended hosted authentication verification remain separate.
 
 ### UX-AUTH-002 — Clarify registration recovery
 
@@ -105,5 +109,3 @@ Generic signup failures now share one alert, including when Auth reports an exis
 The owner verified the exact message above on duplicate registration. The user remained signed out and Dashboard inspection showed no new or changed profile. Sign-in was plain text during that retest. During Task 02.4 the owner verified duplicate rejection and followed the inline sign-in link to login in Chrome Incognito (D06–D07). This wording avoids confirming registration in the UI. It does not change Auth API responses or prevent account enumeration through the API.
 
 Local mocks verified the same alert for existing-email errors, other generic failures and a missing user. Password, invalid-email, rate-limit and connection guidance remained distinct.
-
-**Task 02.6.7** — The owner accepted the narrower sidebar, workspace hierarchy, active navigation and compact mobile disclosure after reviewing desktop and mobile screenshots for both roles. [N01–N07](test-execution.md#editorial-workspace-navigation) passed. Retain the final combined visual review, including recovery states, accessibility and browser compatibility.

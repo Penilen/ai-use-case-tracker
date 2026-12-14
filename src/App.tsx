@@ -1,4 +1,5 @@
 import { Link, Navigate, Route, Routes, useSearchParams } from 'react-router'
+import PageTitle from './components/PageTitle'
 import AppLayout from './components/AppLayout'
 import { useAuth } from './features/auth/AuthContext'
 import AuthLayout from './features/auth/AuthLayout'
@@ -29,6 +30,7 @@ function NotFound() {
 function Placeholder({ title, description }: { title: string; description: string }) {
   return (
     <>
+      <PageTitle title={title} />
       <h1>{title}</h1>
       <p>{description}</p>
     </>

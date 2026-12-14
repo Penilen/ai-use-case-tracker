@@ -140,6 +140,12 @@ body {
   outline-offset: 0;
 }
 
+.auth:not([data-pointer]) .field > :is(input, select):focus-visible,
+.auth:not([data-pointer]) .field > .password-control:has(input:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
 /* Normalize the closed Safari control while keeping the native menu and keyboard behavior. */
 .auth select {
   -webkit-appearance: none;
