@@ -681,4 +681,22 @@ Applied Unslop spacing and Impeccable layout guidance in separate passes. Remove
 
 **Product-owner desktop visual review — PASS.** The owner approved Concept C and the alignment refinement. The lower panels have equal widths and heights, use the full available workspace and align headings, subtitles, chart rows and footers. The weekly savings figure leads the visual hierarchy, followed by the status distribution and the two comparisons.
 
-Manual mobile and Safari review, accessibility checks including browser zoom and assistive technology, real-session behavior, hosted accuracy and production verification remain pending. AC09 remains **Not Executed**.
+At the 07.7.2 checkpoint, manual mobile and Safari review, accessibility checks including browser zoom and assistive technology, real-session behavior, hosted accuracy and production verification remain pending. AC09 remains **Not Executed**.
+
+## Analytics local acceptance
+
+Phase 07.7.4 covers the four metrics implemented using `$add-dashboard-metric` and the responsive Concept C presentation reviewed with `$unslop` and `$impeccable`.
+
+Offline rerun **48/48 PASS**. `node scripts/test-analytics-retrieval.mjs` passed 13/13 and `node scripts/test-analytics-metrics.mjs` passed 35/35. Lint, TypeScript, production build and Git whitespace checks passed. Vite retained the 521.74 kB chunk warning.
+
+The product owner confirmed **14/14 PASS** on the local application using the [manual checklist](test-cases.md#analytics-release-checks).
+
+| Checks | Verified locally | Result |
+| --- | --- | --- |
+| FV01–FV04 | Total weekly savings, status counts, department savings and tool counts and ranking | PASS |
+| FV05 | Status changes reflected after reopening Analytics | PASS |
+| FV06–FV09 | Manager access, direct employee denial, logout protection and refresh with an active manager session | PASS |
+| FV10–FV12 | Desktop, mobile without horizontal overflow and Safari rendering | PASS |
+| FV13–FV14 | 200% browser zoom and keyboard navigation with visible focus | PASS |
+
+PR integration and production verification remain pending. AC09 remains **Not Executed** until live accuracy verification. Retrieval spans non-transactional batches, department lookup lacks pagination and JavaScript numeric precision applies. Retain shared department helper regression checks for registration, Employee CRUD and Manager Review, hosted same-user session replacement and comprehensive assistive technology testing.

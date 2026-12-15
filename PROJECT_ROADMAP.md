@@ -131,11 +131,12 @@ The original skill was committed, integrated and used during Phase 07.3. The pro
 
 ### Phase 07 — Analytics Dashboard
 
-- [x] Invoked `$add-dashboard-metric` to implement [total weekly hours saved](docs/qa/test-execution.md#phase-073--total-weekly-hours-saved).
-- [x] Implement total weekly hours saved for `In use` submissions. Offline checks passed. Hosted verification is pending.
-- [ ] Show the number of use cases per status.
-- [ ] Sum weekly hours by submission department for `In use` cases only.
-- [ ] Rank AI tools by submitted use cases across all statuses. Count submissions, not employees or usage events.
+- [x] 07.1–07.2 — Plan the dashboard and validate one shared, paginated submission dataset.
+- [x] 07.3–07.6 — Implement all four metrics using `$add-dashboard-metric`. Sum weekly hours overall and by submission department for `In use` only. Count submissions by status and rank AI tools across all statuses.
+- [x] 07.7 — Complete responsive Concept C design and panel alignment using `$unslop` and `$impeccable`.
+- [x] 07.7.4 — [Local acceptance](docs/qa/test-execution.md#analytics-local-acceptance) passed with 48/48 automated and 14/14 manual checks.
+- [ ] Integrate `feature/dashboard` through PR review and merge, then confirm production deployment.
+- [ ] Verify all four live metrics against independently calculated demo totals before closing Phase 07.
 
 ## 9. Prepare the demo
 
@@ -160,7 +161,7 @@ Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluat
 | AC06 | Demo manager logs in and sees all cases including the grader’s | Manager-wide listing deployed. Demo credentials and all-case visibility including the grader’s case remain pending (6, 7, 9). | Partial |
 | AC07 | Manager filters by status and department, changes status and adds a comment | Filters and review editing deployed and manually accepted (3, 7). | Not executed |
 | AC08 | Employee sees the updated status and comment on return | Manager-to-employee feedback deployed and manually verified (5, 7). | Not executed |
-| AC09 | Dashboard figures match the data | Skill integration and first-metric use verified. Full live dashboard accuracy against demo data remains pending (8, 9). | Not Executed |
+| AC09 | Dashboard figures match the data | All four metrics passed local checks FV01–FV04. Full live dashboard accuracy against demo data remains pending (8, 9). | Not Executed |
 | AC10 | Refreshing any page avoids a server 404 | SPA fallback in `public/_redirects`. Production SPA refresh verified (4). | Passed |
 | AC11 | Footer links to the GitHub repository | Deployed footer link verified (9). | Passed |
 
