@@ -2,6 +2,8 @@
 
 AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is to help employees document how they use AI at work and help managers assess how much time those uses save each week.
 
+[Production](https://ai-use-case-tracker-5wlj.netlify.app/) · [GitHub](https://github.com/Penilen/ai-use-case-tracker) · [Demo and grading procedure](#academy-demo-release)
+
 ## Current status
 
 **Phase 07 — Analytics Dashboard is complete.** PR #11 merged at `8e8fedf` and Netlify published the dashboard. [Phase 08 QA](docs/qa/test-execution.md#phase-086--scoped-qa-closure) closed within its verified scope. Phase 09 demo preparation and final Academy acceptance remain pending.
@@ -90,7 +92,7 @@ For an authorized hosted regression, run `node --env-file=.env.local scripts/tes
 
 ## Local development
 
-Setup was verified with Node.js 26.14.0 and npm 11.21.3. From the repository root, install the locked dependencies. Configure [the two public variables](#environment-variables) in an ignored `.env.local` before starting Vite.
+Setup was verified with Node.js 26.14.0 and npm 11.21.3. From the repository root, install the locked dependencies. Configure [the two required Supabase variables](#environment-variables) in an ignored `.env.local` before starting Vite.
 
 ```sh
 npm ci
@@ -128,6 +130,10 @@ The shared client validates the hosted project URL and public key on import. To 
 | --- | --- |
 | `VITE_SUPABASE_URL` | Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | Supabase anon or publishable key |
+| `VITE_DEMO_MANAGER_EMAIL` | Public grading identity, optional locally |
+| `VITE_DEMO_MANAGER_PASSWORD` | Public grading password, optional locally |
+
+Login shows the demo section only with both values present and nonblank. Both are required for submission. Even one configured value can appear in built JavaScript. Never use private, administrative, personal or QA credentials.
 
 Keep `.env.local` out of version control. Use only public client values in `VITE_` variables. Never put a `service_role` key in the frontend, repository or Netlify environment variables.
 
@@ -138,6 +144,8 @@ Netlify published commit `5e2575c` on 14 December 2026. The GitHub integration b
 Public HTTPS access was verified in Incognito. All 13 production functional checks passed (7 employee and 6 manager/general), including protected routes, SPA refresh and the GitHub footer. The product owner confirmed automatic redeployment from `main`. The initial 13 checks predate Employee CRUD. For [Phase 04](docs/qa/test-execution.md#phase-04-release), Netlify Deploy Preview passed 5/5 checks. Automatic production deployment succeeded and all 9 production acceptance checks passed, including login and logout.
 
 ## Custom Codex skill
+
+The Academy approved Codex in place of Claude Code. [AGENTS.md](AGENTS.md) supplies the project instructions equivalent to CLAUDE.md and the original repository Codex skill fulfills the custom skill workflow.
 
 The repository skill [`add-dashboard-metric`](.agents/skills/add-dashboard-metric/SKILL.md) guides the definition, retrieval, calculation and verification of manager-only Analytics metrics. Start a Codex request with `$add-dashboard-metric`, as in this Phase 07 example.
 
@@ -268,3 +276,75 @@ rmdir "$tmp"
 ```
 
 Verify both skill paths with `git check-ignore -v`. Check that a future original skill path is not ignored. In Codex, type `$unslop` to check autocomplete without submitting a prompt. Restart the session if the skill is missing. Unslop disables implicit invocation through metadata. Impeccable follows the explicit-only project instruction with its original metadata unchanged.
+
+## Academy demo release
+
+**Pending owner approval.** Managers can read all profiles and submissions and edit reviews. Anyone with the displayed account can also act as its owner. Before publishing, review every profile name, submission, problem and comment privately in Supabase Table Editor. Classify each as approved synthetic, QA, sensitive or unknown. Include profiles without submissions. Block publication on sensitive or unresolved material. Do not delete existing data. Use only fictional names and content during grading.
+
+### Inventory and independent dashboard check
+
+Run this read-only statement in the intended project's Supabase SQL Editor. It includes all submissions, even QA records. Author numbers are anonymous within this snapshot. Compare the unfiltered manager list and freshly opened Analytics during a quiet interval. Include zeros, check both count sums against the total and add department savings before display rounding. Compare hours at up to two decimals with positive values below 0.01 displayed as less than 0.01.
+
+```sql
+with cases as (
+  select *, dense_rank() over (order by user_id) as author_no
+  from public.use_cases
+), breakdown as (
+  select 'department' as category, d.name as label, count(c.id) as submissions,
+         coalesce(sum(c.hours_saved_per_week) filter (where c.status = 'In use'), 0) as hours
+  from public.departments d left join cases c on c.department_id = d.id
+  group by d.id, d.name
+  union all
+  select 'status', s.label, count(c.id), null
+  from (values ('Idea'), ('Testing'), ('In use'), ('Rejected')) s(label)
+  left join cases c on c.status = s.label group by s.label
+  union all
+  select 'tool', t.label, count(c.id), null
+  from (values ('ChatGPT'), ('Claude'), ('Copilot'), ('Gemini'), ('Other')) t(label)
+  left join cases c on c.ai_tool = t.label group by t.label
+  union all
+  select 'author', author_no::text, count(*), null from cases group by author_no
+)
+select count(*) as total, count(distinct department_id) as departments_used,
+       count(*) filter (where btrim(manager_comment) <> '') as commented,
+       coalesce(sum(hours_saved_per_week) filter (where status = 'In use'), 0) as weekly_hours,
+       (select jsonb_agg(b order by category, submissions desc, label collate "C")
+        from breakdown b) as groups
+from cases;
+```
+
+### Approved dataset plan — hosted execution pending
+
+The owner verified three cases across Marketing, Sales and Finance, all commented, with 9.25 weekly hours in use. Keep these unchanged. The owner found no sensitive business content in the cases, but three profile labels need anonymization. No dedicated grading manager existed in the eight-profile inventory.
+
+**Before creating any account**, open the intended project’s Supabase SQL Editor in a private query as postgres. Run the whole [transaction](scripts/prepare-academy-demo.sql) once using the private filled copy. For a fresh private copy replace both A markers with the approved shared Sales/HR name and B with the approved IT name. Never commit or share the filled query. The unfilled template aborts. It locks the three tables briefly, resolves exact employee UUIDs, changes only three display names and creates nine cases alternating QA Test Employee and Test 4. It uses transaction-local authenticated identities for insert and manager review under RLS, with normal triggers. It requires the exact known inventory or a matching completed state. A completed rerun before registration adds nothing. Stop on errors or uncertain outcomes and inspect the inventory before proceeding.
+
+| Title | Fictional problem | Department | Tool | Hours/week | Review target | Comment |
+| --- | --- | --- | --- | ---: | --- | --- |
+| Invoice grouping | Manual sorting delays month-end review | Finance | Claude | 2.5 | In use | Check exceptions weekly. |
+| Quote summaries | Reps retype lengthy quote notes | Sales | ChatGPT | 1.25 | In use | Keep human sign-off. |
+| Ticket labels | Support requests reach the wrong queue | IT | Copilot | 3 | Testing | Compare with manual labels. |
+| Welcome guide | Starters receive inconsistent instructions | HR | Gemini | 1 | Idea | |
+| Campaign variants | Teams rewrite the same brief | Marketing | Other | 0.75 | In use | Retain brand review. |
+| Expense flags | Duplicate receipts escape review | Finance | Gemini | 0 | Rejected | Too many false flags. |
+| Follow-up drafts | Meeting actions are missed | Sales | Copilot | 2 | Testing | Check dates before sending. |
+| Incident digest | Shift handovers omit key events | IT | Claude | 1.5 | In use | Verify against incident logs. |
+| Policy summaries | Long updates delay staff briefings | HR | ChatGPT | 1.75 | Testing | Compare with source policy. |
+
+Expect 3 anonymized labels, 12 cases, 11 comments and 5 departments. Rerun the inventory above after commit. Expected status counts are Idea 1, Testing 4, In use 6 and Rejected 1. Weekly savings should be 15.25 hours (Finance 9.75, HR 0, IT 1.5, Marketing 0.75, Sales 3.25). Expected ranking is ChatGPT 3, Copilot 3, Gemini 3, Claude 2, Other 1. These are projections until independently reconciled.
+
+### Public access gate
+
+1. Review the returned relation and function names and verify exposed schemas in Data API settings. Inspect extra views, RPCs and GraphQL access before publishing. Original signup names can remain in private Auth metadata. The application manager role must have no access to other users’ Auth data. Stop on any sensitive content or uncertain exposure.
+2. With owner-confirmed credentials register **Academy Demo Manager**, IT via Create account and sign out. Use a dedicated non-personal mailbox and unique public-only password. In Authentication → Users match its UUID with exactly one IT employee in Table Editor → public.profiles. Change only that row’s role to manager. Verify the role by UUID. Do not grant project access.
+3. Sign in afresh in a private context. Check Manager Review and Analytics. In the authenticated Data API response for the manager list inspect embedded author names. For full coverage use the Dashboard API docs or an isolated local Supabase client signed in as this manager to run `client.from('profiles').select('*', {count:'exact'})`. Expect nine rows before any additional registration, only id, full_name, department_id, role and created_at, three aliases and no private names. Check all use-case text. Confirm Auth user data returned to this session belongs only to the demo user. Never export session headers. Withhold public configuration on any discrepancy. Public users may edit reviews and change the shared account password. Monitor access through grading.
+4. Verify local Login with the approved pair in ignored local configuration. In Netlify → Project configuration → Environment variables add both demo variables for **Production** with build access, leaving the two Supabase variables unchanged. Verify the GitHub main branch, npm run build and dist settings. Coordinate with the approved PR and manual merge for one automatic build. Check the published SHA, HTTPS Login, displayed credentials, actual sign-in and `public/_redirects` rule `/* /index.html 200`. Verify the Supabase Site URL matches production and email confirmation stays disabled.
+
+### Final private browser run
+
+Use the [eleven official checks](PROJECT_ROADMAP.md#requirements-traceability-matrix) on the final deployment. Record each result separately.
+
+- In isolated private context A, check HTTPS and Login, register a synthetic employee, log out and log back in (AC01–02). Create one uniquely titled case, verify Idea, edit it and check isolation against known peer data (AC03, edit portion of AC04, AC05). Keep it for review.
+- In a separate private browser profile B, use the displayed pair. Check all cases including A's, filter by status and department, then review that case with a new status and comment (AC06–07). Reopen My Use Cases in A to see both changes (AC08).
+- Reconcile all four metrics with the inventory (AC09). Refresh all five routes in the appropriate sessions and check the footer and public repository (AC10–11).
+- With explicit cleanup approval, verify the temporary ID and owner, then delete only that record in A to finish AC04. Sign out. Only with separate approval remove the exact temporary Auth user after confirming zero owned cases and verify profile cascade. Reconcile AC09 again after changes. Preserve demo data and keep Supabase active through grading. Submit the live HTTPS URL. Retire public access after grading with owner approval.

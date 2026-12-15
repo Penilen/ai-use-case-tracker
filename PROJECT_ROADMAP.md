@@ -2,7 +2,7 @@
 
 **Academy submission deadline — extended to 17 December 2026. Exact submission time to be confirmed.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
 
-**Phases 00–08 complete within the accepted QA scope. Phase 09 — Final Deployment & Submission is next.**
+**Phases 00–08 complete within the accepted QA scope. Phase 09 — Final Deployment & Submission is in progress.**
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -148,14 +148,18 @@ The original skill was committed, integrated and used during Phase 07.3. The pro
 
 ## 9. Prepare the demo
 
-### Phase 09 — Final Deployment & Submission (planned)
+### Phase 09 — Final Deployment & Submission (in progress)
 
+- [x] Task 1 local preparation — [Login configuration and release procedure](README.md#academy-demo-release), [baseline and offline evidence](docs/qa/test-execution.md#phase-09--submission-preparation). No final evaluation results yet.
+
+- [x] Task 2 preparation — Owner inventory reviewed (3 cases, 8 profiles). [Provisioning plan](README.md#approved-dataset-plan--hosted-execution-pending) prepared.
+- [ ] Verify the three profile aliases, nine new cases, preservation of original records and manager-readable data before credential publication.
 - [ ] Confirm a dedicated grading manager, distinct from QA accounts. Before public access, ensure all accessible profiles and submissions are safe synthetic data. Public manager access permits review changes.
 - [ ] Confirm the final README covers local setup, deployment, demo access, verification and custom skill evidence. Keep private credentials out of version control.
 
-- [ ] Add at least 10 sample use cases across at least 3 departments.
+- [ ] Verify at least 10 suitable sample use cases across at least 3 submission departments. Reuse approved records and fill only gaps.
 - [ ] Phase 09 — Recheck AC09 against independently calculated totals for the final sample data.
-- [ ] Display the demo manager account's email and password on the login page.
+- [ ] Configure the approved public pair and verify both values on deployed Login and successful demo manager sign-in (AC06).
 - [x] Add the project GitHub link to the authenticated footer in Task 02.5.
 - [ ] Confirm anonymous repository access during final evaluation. The deployed footer link passed the initial check.
 
@@ -163,7 +167,7 @@ The original skill was committed, integrated and used during Phase 07.3. The pro
 
 ### Requirements Traceability Matrix
 
-Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Evidence through Phase 08, before the final Phase 09 evaluation. All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. Phase 05 production acceptance passed 6/6 without separate private-window AC06–AC08 evidence. “Not executed” refers to the separate Academy checks.
+Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Historical evidence through Phase 08. All eleven final Phase 09 results are pending. Use the [two-context sequence](README.md#final-private-browser-run). All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. Phase 05 production acceptance passed 6/6 without separate private-window AC06–AC08 evidence. “Not executed” refers to the separate Academy checks.
 
 | ID | Mandatory evaluation criterion | Implementation and roadmap step | Production |
 | --- | --- | --- | --- |

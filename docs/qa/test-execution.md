@@ -919,3 +919,19 @@ The 173/173 automated assertions comprise local Chrome and offline Node only. Ov
 **Reusable hosted regression.** `scripts/test-employee-security.mjs` requires an authorized hosted target, public publishable key and two controlled employees. It makes real writes after explicit confirmation. Use an interactive terminal with hidden input, verify cleanup and reconcile uncertain results before retrying. Never run against grading accounts.
 
 **Phase 09 pending.** Verify the final synthetic dataset, dedicated demo access, published revision and all eleven Academy criteria in a private production window. Repeat AC09 against the final data. This closure does not establish final submission acceptance.
+
+## Phase 09 — Submission preparation
+
+15 December 2026 · Task 1 · Local changes pending review.
+
+- Live origin/main and local main matched PR #12 merge `e8c4dad4111c1ddf6c776928f59f9bc929dd3aab`, including `6c8f821` and `a3a5b6f`. Netlify site metadata reported this exact published production commit on main, state ready. GitHub API reported a public repository. Public metadata did not confirm current build settings or credits.
+- Local PASS — `npm run lint`, `node_modules/.bin/tsc -b`, `npm run build` and `git diff --check`. Existing chunk warning retained. Built SPA redirect matches source.
+- Offline headless Chrome PASS — 19 assertions using the temporary Phase 08 harness with mocked Supabase and synthetic Vite settings. Absent pair (5), email with whitespace-only password (5), both values configured (9). Checked labeled blank inputs, pair visibility, required errors and initial focus, Tab to password and keyboard activation of signup. Complete configuration also fit long values at 1280, 768, 375 and 320 CSS pixels. No live credential test or comprehensive accessibility claim.
+- NOT RUN — hosted inventory, demo provisioning, dedicated manager authentication, final deployment, AC01–AC11 and cleanup. No approved inventory session available. Use the [read-only inventory and release instructions](../../README.md#academy-demo-release). Record final results against the published SHA and repeat AC09 after dataset changes.
+- [Phase 08 evidence and accepted limitations](#phase-086--scoped-qa-closure) remain historical. No security suite rerun.
+
+## Phase 09 — Task 2 provisioning readiness
+
+- **Owner-confirmed hosted inventory** supersedes the Task 1 inventory gap. Eight profiles, no dedicated demo manager. Three commented cases across three departments. Meeting summaries (Testing, Marketing, ChatGPT, 2), Customer support automation (In use, Sales, Copilot, 2) and Automated monthly reports (In use, Finance, Gemini, 7.25). Weekly savings 9.25 hours. Owner reviewed problems and comments. Three personal profile labels still block public access.
+- **Local only** — lint, TypeScript, production build and whitespace passed. Existing bundle warning retained. Task 1 Login code unchanged since the 19 offline checks. In-memory SQLite exercised the SQL fixture values and matching predicate with seven dataset assertions and four match assertions including incorrect author, changed status and missing comment. This does not validate PostgreSQL execution, Auth claims or hosted RLS.
+- **Pending** — [transaction and expected dashboard values](../../README.md#approved-dataset-plan--hosted-execution-pending), independent post-commit inventory, access review, demo manager creation and promotion, real credentials, final deployment and all eleven checks. Keep prior limitations. No hosted writes or new production acceptance results.
