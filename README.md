@@ -4,6 +4,8 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 ## Current status
 
+**Phase 07 — Analytics Dashboard is complete.** PR #11 merged at `8e8fedf` and Netlify published the dashboard. Phase 08 — QA & Security Testing is next.
+
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
 **Phase 04 — Employee Use Cases is complete.** PR #6 merged `083665c` into `main` at `727bb58`. My Use Cases is live on [AI Use-Case Tracker](https://ai-use-case-tracker-5wlj.netlify.app).
@@ -147,9 +149,9 @@ Static validation and an explicit [read-only planning dry run](docs/qa/test-exec
 
 ## Manager analytics
 
-On `feature/dashboard`, managers can open `/manager/analytics`. Weekly hours saved overall and by submission department include only `In use` submissions. Status counts and AI tool rankings include every submission. Tools are ranked by submission count with alphabetical ties. These figures do not measure unique users or usage frequency.
+Managers can open `/manager/analytics`. Weekly hours saved overall and by submission department include only `In use` submissions. Status counts and AI tool rankings include every submission. Tools are ranked by submission count with alphabetical ties. These figures do not measure unique users or usage frequency.
 
-Run `node scripts/test-analytics-retrieval.mjs` and `node scripts/test-analytics-metrics.mjs` for offline verification. [Local acceptance](docs/qa/test-execution.md#analytics-local-acceptance) passed. Branch integration, production deployment and live accuracy verification remain pending.
+Run `node scripts/test-analytics-retrieval.mjs` and `node scripts/test-analytics-metrics.mjs` for offline verification. [Local acceptance](docs/qa/test-execution.md#analytics-local-acceptance) passed. [Production acceptance](docs/qa/test-execution.md#analytics-production-acceptance) passed 8/8. AC09 passed on the current hosted dataset and will be repeated after Phase 09 sample data preparation.
 
 ## Optional Design Tooling
 

@@ -2,7 +2,7 @@
 
 **Academy submission deadline — extended to 17 December 2026. Exact submission time to be confirmed.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
 
-**Phases 00–06 complete. Phase 07 — Analytics Dashboard is in progress.**
+**Phases 00–07 complete. Phase 08 — QA & Security Testing is next.**
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -129,18 +129,19 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 The original skill was committed, integrated and used during Phase 07.3. The project owner reviewed the usage evidence. Neither Impeccable nor Unslop fulfills it.
 
-### Phase 07 — Analytics Dashboard
+### Phase 07 — Analytics Dashboard (complete)
 
 - [x] 07.1–07.2 — Plan the dashboard and validate one shared, paginated submission dataset.
 - [x] 07.3–07.6 — Implement all four metrics using `$add-dashboard-metric`. Sum weekly hours overall and by submission department for `In use` only. Count submissions by status and rank AI tools across all statuses.
 - [x] 07.7 — Complete responsive Concept C design and panel alignment using `$unslop` and `$impeccable`.
 - [x] 07.7.4 — [Local acceptance](docs/qa/test-execution.md#analytics-local-acceptance) passed with 48/48 automated and 14/14 manual checks.
-- [ ] Integrate `feature/dashboard` through PR review and merge, then confirm production deployment.
-- [ ] Verify all four live metrics against independently calculated demo totals before closing Phase 07.
+- [x] PR #11 merged all seven dashboard commits into `main` at `8e8fedf`. Netlify published the release.
+- [x] [Production acceptance](docs/qa/test-execution.md#analytics-production-acceptance) passed 8/8, including comparison of all four metrics with Manager Review.
 
 ## 9. Prepare the demo
 
 - [ ] Add at least 10 sample use cases across at least 3 departments.
+- [ ] Phase 09 — Recheck AC09 against independently calculated totals for the final sample data.
 - [ ] Display the demo manager account's email and password on the login page.
 - [x] Add the project GitHub link to the authenticated footer in Task 02.5.
 - [ ] Confirm anonymous repository access during final evaluation. The deployed footer link passed the initial check.
@@ -149,7 +150,7 @@ The original skill was committed, integrated and used during Phase 07.3. The pro
 
 ### Requirements Traceability Matrix
 
-Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Status after the Phase 05 release. All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. Phase 05 production acceptance passed 6/6 without separate private-window AC06–AC08 evidence. “Not executed” refers to the separate Academy checks.
+Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Status after the Phase 07 release. All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. Phase 05 production acceptance passed 6/6 without separate private-window AC06–AC08 evidence. “Not executed” refers to the separate Academy checks.
 
 | ID | Mandatory evaluation criterion | Implementation and roadmap step | Production |
 | --- | --- | --- | --- |
@@ -161,7 +162,7 @@ Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluat
 | AC06 | Demo manager logs in and sees all cases including the grader’s | Manager-wide listing deployed. Demo credentials and all-case visibility including the grader’s case remain pending (6, 7, 9). | Partial |
 | AC07 | Manager filters by status and department, changes status and adds a comment | Filters and review editing deployed and manually accepted (3, 7). | Not executed |
 | AC08 | Employee sees the updated status and comment on return | Manager-to-employee feedback deployed and manually verified (5, 7). | Not executed |
-| AC09 | Dashboard figures match the data | All four metrics passed local checks FV01–FV04. Full live dashboard accuracy against demo data remains pending (8, 9). | Not Executed |
+| AC09 | Dashboard figures match the data | All four live metrics matched Manager Review for the current hosted dataset. Repeat in a private window after Phase 09 demo preparation (8, 9). | Passed |
 | AC10 | Refreshing any page avoids a server 404 | SPA fallback in `public/_redirects`. Production SPA refresh verified (4). | Passed |
 | AC11 | Footer links to the GitHub repository | Deployed footer link verified (9). | Passed |
 

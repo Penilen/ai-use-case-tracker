@@ -699,4 +699,23 @@ The product owner confirmed **14/14 PASS** on the local application using the [m
 | FV10–FV12 | Desktop, mobile without horizontal overflow and Safari rendering | PASS |
 | FV13–FV14 | 200% browser zoom and keyboard navigation with visible focus | PASS |
 
-PR integration and production verification remain pending. AC09 remains **Not Executed** until live accuracy verification. Retrieval spans non-transactional batches, department lookup lacks pagination and JavaScript numeric precision applies. Retain shared department helper regression checks for registration, Employee CRUD and Manager Review, hosted same-user session replacement and comprehensive assistive technology testing.
+At local acceptance, integration and production verification were pending. AC09 was **Not Executed**. Retrieval spans non-transactional batches, department lookup lacks pagination and JavaScript numeric precision applies. Retain shared department helper regression checks for registration, Employee CRUD and Manager Review, hosted same-user session replacement and comprehensive assistive technology testing.
+
+## Analytics production acceptance
+
+PR #11 merged all seven Phase 07 commits into `main` at `8e8fedf23e72559fe06e5db8eb510bf00546e74b`. The project owner verified actual development use of `$add-dashboard-metric` for weekly savings. The following owner-confirmed production results are separate from the 48 automated and 14 local manual passes.
+
+| Production check | Result |
+| --- | --- |
+| Netlify published the production deployment | PASS |
+| Manager login | PASS |
+| Manager opens Analytics | PASS |
+| Weekly total, status counts, department savings and AI tool rankings match Manager Review | PASS |
+| Dashboard visual presentation | PASS |
+| Analytics refresh | PASS |
+| Employee access denied | PASS |
+| Logout | PASS |
+
+**Phase 07 closed with 8/8 production checks passed. AC09 passed on the current hosted dataset.** Repeat AC09 in a private production window after Phase 09 sample data preparation. The browser mode for this run was not reported.
+
+Phase 08 retains the outstanding checks above. Generic retrieval errors, focus returning to the heading after authorized Manager Review revalidation and the Vite bundle-size warning remain accepted limitations.
