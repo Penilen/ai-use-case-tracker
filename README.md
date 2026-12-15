@@ -35,7 +35,7 @@ AuthProvider resolves the session and matching database profile before protected
 | `/use-cases` | Employees and managers |
 | `/manager/review`, `/manager/analytics` | Managers only. Employees see Access denied. |
 
-Only Analytics remains a placeholder. Profile errors offer refresh and sign-out. Unknown paths show a recovery link. Database policies and triggers continue to enforce authorization. The Netlify rewrite in `public/_redirects` supports direct entry. Task 02.5 implementation and [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) are complete.
+Profile errors offer refresh and sign-out. Unknown paths show a recovery link. Database policies and triggers continue to enforce authorization. The Netlify rewrite in `public/_redirects` supports direct entry. Task 02.5 implementation and [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) are complete.
 
 On 13 December 2026 the owner passed 41 routing checks and 14 post-fix retests in Chrome Incognito against hosted Supabase. BUG-AUTH-002 is closed for the reported flicker. Phase 08 retains natural hosted token renewal and manager-page gating (LIFE-M02), failure recovery, extended accessibility and network checks, and direct API regression. Phase 08 also retains full direct-entry and refresh coverage across all five routes (ROUTE-M09).
 
@@ -143,7 +143,13 @@ The repository skill [`add-dashboard-metric`](.agents/skills/add-dashboard-metri
 $add-dashboard-metric Implement total weekly hours saved for In use submissions only.
 ```
 
-Static validation and an explicit [read-only planning dry run](docs/qa/test-execution.md#phase-06-custom-codex-skill) passed. The skill awaits integration into `main` and actual use during Phase 07 dashboard development.
+Static validation and an explicit [read-only planning dry run](docs/qa/test-execution.md#phase-06-custom-codex-skill) passed. PR #10 integrated the skill into `main` at `3d40572`. The project owner reviewed its explicit use to implement [total weekly hours saved](docs/qa/test-execution.md#phase-073--total-weekly-hours-saved).
+
+## Manager analytics
+
+On `feature/dashboard`, managers can open `/manager/analytics`. Weekly hours saved overall and by submission department include only `In use` submissions. Status counts and AI tool rankings include every submission. Tools are ranked by submission count with alphabetical ties. These figures do not measure unique users or usage frequency.
+
+Run `node scripts/test-analytics-retrieval.mjs` and `node scripts/test-analytics-metrics.mjs` for offline verification. [Local acceptance](docs/qa/test-execution.md#analytics-local-acceptance) passed. Branch integration, production deployment and live accuracy verification remain pending.
 
 ## Optional Design Tooling
 

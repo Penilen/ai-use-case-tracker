@@ -2,7 +2,7 @@ import ReviewDraftBoundary from './features/manager-review/ReviewDraftBoundary'
 import ManagerReviewPage from './features/manager-review/ManagerReviewPage'
 import MyUseCasesPage from './features/use-cases/MyUseCasesPage'
 import { Link, Navigate, Route, Routes, useSearchParams } from 'react-router'
-import PageTitle from './components/PageTitle'
+import AnalyticsPage from './features/analytics/AnalyticsPage'
 import AppLayout from './components/AppLayout'
 import { useAuth } from './features/auth/AuthContext'
 import AuthLayout from './features/auth/AuthLayout'
@@ -30,16 +30,6 @@ function NotFound() {
   )
 }
 
-function Placeholder({ title, description }: { title: string; description: string }) {
-  return (
-    <>
-      <PageTitle title={title} />
-      <h1>{title}</h1>
-      <p>{description}</p>
-    </>
-  )
-}
-
 export default function App() {
   return (
     <Routes>
@@ -62,9 +52,7 @@ export default function App() {
               </Route>
             </Route>
             <Route element={<RequireManager />}>
-              <Route path="manager/analytics" element={
-                <Placeholder title="Analytics" description="Reports on AI adoption and weekly time savings will be available in a later phase." />
-              } />
+              <Route path="manager/analytics" element={<AnalyticsPage />} />
             </Route>
           </Route>
         </Route>

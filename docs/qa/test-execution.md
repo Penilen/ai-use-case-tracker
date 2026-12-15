@@ -561,7 +561,142 @@ The [security cases](test-cases.md#phase-05-manager-review) compared persisted d
 | 06.2 Static validation | YAML parsed, name matched the directory, all eight workflow sections and four metric definitions were present, and Git allowed tracking. | PASS |
 | 06.3 Explicit invocation | Codex listed the repository skill and supplied its named instructions for `$add-dashboard-metric`. The read-only run produced a weekly savings plan with an independently calculated fixture expectation of 7.75 hours. No metric code ran or hosted data was queried. | PASS |
 | 06.4.1 Local commit | `425bbf5` tracked only `.agents/skills/add-dashboard-metric/SKILL.md`. The staged whitespace check passed. | PASS |
-| Repository integration | Verify the skill on synchronized `main` after PR merge. | Pending |
-| Phase 07 development use | Record the explicit invocation, implemented metric, change reference and actual verification results. AC09 requires separate live dashboard evaluation. | Not Executed |
+| Repository integration | PR #10 merged at `3d40572`. The skill was tracked on synchronized `main`. | PASS |
+| Phase 07 development use | Project owner reviewed the explicit invocation and first-metric implementation documented in Phase 07.3. | Verified |
 
 The dry run established explicit planning use only. Autocomplete interaction and implicit triggering were not tested.
+
+## Phase 07.2 — Shared analytics retrieval
+
+Explicitly invoked `$add-dashboard-metric` to implement `listAnalyticsRows` in `src/features/analytics/analytics.ts`. The prior dry run covered planning only. This increment covers retrieval only.
+
+`node scripts/test-analytics-retrieval.mjs` passed AN-D01–AN-D13 (13/13) against offline synthetic responses using the actual retrieval module. Checks covered the projection, ordering, exact counts, capped pagination, invalid data, failed reads and cancellation. No hosted data was queried. Separate batches cannot guarantee a transactional snapshot.
+
+At this checkpoint, first-metric use was still pending. See Phase 07.3 below. AC09 remains **Not Executed**.
+
+## Phase 07.3 — Total weekly hours saved
+
+Explicitly invoked `$add-dashboard-metric` from `.agents/skills/add-dashboard-metric/SKILL.md` during first-metric implementation on `feature/dashboard` after `c01a0c8`. This records actual development use following the Phase 06 planning exercise and Phase 07.2 retrieval work.
+
+- `src/features/analytics/metrics.ts` sums only **In use** weekly hours without rounding and rejects overflow.
+- `src/features/analytics/AnalyticsPage.tsx` and `analytics.css` reuse the complete validated dataset, cancel obsolete reads, distinguish empty and zero results, and format values only for display. `src/App.tsx` replaces the placeholder inside the existing manager guard.
+- `scripts/test-analytics-metrics.mjs` tests the production function with synthetic inputs. This entry in `docs/qa/test-execution.md` records the evidence.
+
+| Offline verification | Result |
+| --- | --- |
+| `node scripts/test-analytics-metrics.mjs` | AN-M01–09 passed 9/9. Mixed total 7.75 hours, empty, no eligible rows, eligible zero, fractions, large exclusions, reversed order, frozen inputs and overflow. |
+| `node scripts/test-analytics-retrieval.mjs` | AN-D01–13 passed 13/13 with mocked Supabase responses. |
+| Temporary headless Chrome fixture, actual App routes with mocked AuthContext and retrieval | 12/12 assertions passed. Employee denial, Strict Mode loading and cleanup, empty, ineligible, zero, tiny positive, 320px reflow for the tiny value, overflow, read failure, revalidation cancellation, retry with stale response and loss of manager access. |
+| Lint, TypeScript and production build | Passed. Vite warned about the 517.50 kB minified chunk. |
+
+Separate batches still lack snapshot isolation. JavaScript numeric precision limits remain. Hosted accuracy, real session transitions, manual keyboard and assistive technology checks remain pending. The project owner confirmed review of the implementation and actual skill usage evidence. No manual dashboard browser results were reported. AC09 remains **Not Executed**.
+
+## Phase 07.4 — Use cases per status
+
+Explicitly invoked `$add-dashboard-metric` on `feature/dashboard` after `668daf2`. In `src/features/analytics/`, `metrics.ts` counts every validated submission once by status. `AnalyticsPage.tsx` publishes counts and weekly savings together from the same read. The table uses shared status order, scoped headers and tabular numbers styled in `analytics.css`. A verified empty read shows four zeros. Pending or failed reads show no table.
+
+| Offline check | Result |
+| --- | --- |
+| `node scripts/test-analytics-metrics.mjs` | 15/15 passed. AN-M01–09 savings regression and AN-M10–15 mixed counts (Idea 1, Testing 1, In use 5, Rejected 1), empty, missing categories, single status, frozen inputs and reconciliation to dataset length. |
+| `node scripts/test-analytics-retrieval.mjs` | AN-D01–13 passed 13/13. Retrieval contract unchanged. |
+| Temporary headless Chrome fixture with actual routes, synthetic AuthContext and mocked retrieval | 16/16 assertions passed, including Retry focus after two different errors. Covered employee denial, Strict Mode loading and cleanup, empty, Testing only, eligible zero, tiny savings, 320px reflow, mixed results, table headers and caption, overflow, failed read, revalidation cancellation, stale response after retry and loss of access. |
+| Lint and production build including TypeScript | Passed with the existing Vite size warning (517.96 kB minified chunk). |
+
+**Product-owner manual verification — 6/6 passed.** All four statuses appeared, counts matched Manager Review, and weekly savings remained correct. Reopening Analytics reflected status changes. Refresh and mobile presentation both worked.
+
+The owner reported that the dashboard screenshot showed **9.25 hours** saved per week across three submissions (Idea 0, Testing 1, In use 2, Rejected 0). Only the two In use submissions contributed to savings.
+
+Manual accessibility checks, real session transitions, production verification and full dashboard accuracy remain pending. Existing snapshot and numeric precision limitations apply. AC09 remains **Not Executed**.
+
+## Phase 07.5 — Weekly hours saved by department
+
+Explicitly invoked `$add-dashboard-metric` after `12d9bbc`. The Analytics page reads the existing shared dataset and calls `getDepartments` with an opt-in exact count. A missing or mismatched count fails the read. All three metrics appear together only after successful validation. `hoursByDepartment` checks every submission mapping, groups by submission department UUID, sums only In use hours and includes zero-saving departments in name order.
+
+| Offline verification | Result |
+| --- | --- |
+| `node scripts/test-analytics-metrics.mjs` | 25/25 passed. AN-M01–15 regression and AN-M16–25 same-department addition, grouping, exclusions, empty and zero categories, fractions, missing and inconsistent references, overflow, frozen inputs and ordering, and reconciliation. Expected Finance 3 + HR 0 + Sales 4.75 = 7.75 hours. The sub-unit decimal fixture allowed one epsilon per input in each summation order. |
+| `node scripts/test-analytics-retrieval.mjs` | AN-D01–13 passed 13/13. |
+| Temporary headless Chrome fixture with real routes and department helper, mocked auth, analytics rows and Supabase responses | 17/17 assertions passed. Employee denial, Strict Mode and exact count, delayed response, failed read, truncated list, missing count, unresolved mapping, retry, table semantics, 320px reflow, empty, ineligible, zero, cancellation, stale response and tiny hours, sibling cancellation and access loss. |
+| Lint and production build including TypeScript | Passed with the existing Vite size warning (519.54 kB minified chunk). |
+
+**Product-owner manual verification — 7/7 passed.** All five departments appeared. Savings matched Manager Review, departments without eligible submissions showed zero, and the breakdown reconciled to the dashboard total. Reopening Analytics reflected a status change. Refresh and mobile presentation worked. The total savings and status counts remained correct.
+
+The owner observed Finance 7.25 hours, HR 0 hours, IT 0 hours, Marketing 0 hours and Sales 2 hours. These sum to **9.25 hours per week**, matching the displayed total.
+
+Department pagination is unavailable. A capped list triggers an error with Retry. Separate reads do not guarantee a transactional snapshot. JavaScript precision limits remain. Accessibility, real-session lifecycle, shared-helper regression in Registration, Employee CRUD and Manager Review, and production checks remain pending. AC09 remains **Not Executed**.
+
+## Phase 07.6 — Most used AI tools
+
+Explicitly invoked `$add-dashboard-metric` after `ad9fb83`. In `src/features/analytics/`, `metrics.ts` counts each validated submission once across all statuses using the shared tool type. `AnalyticsPage.tsx` publishes the ranking with the other three metrics from the same reads. The caption and note styled in `analytics.css` explain that the counts measure submissions, not usage frequency or unique employees.
+
+| Offline verification | Result |
+| --- | --- |
+| `node scripts/test-analytics-metrics.mjs` | 35/35 passed. AN-M01–25 regression and AN-M26–35 mixed tools, all statuses, empty and unused categories, single tool, descending counts, alphabetical ties, frozen inputs, reordered inputs and reconciliation with status and submission totals. Expected eight submissions ranked ChatGPT 2, Claude 2, Gemini 2, Copilot 1, Other 1. |
+| `node scripts/test-analytics-retrieval.mjs` | AN-D01–13 passed 13/13. No change to retrieval. |
+| Temporary headless Chrome fixture with real routes, mocked authorization and synthetic responses | 23/23 assertions passed. Covered tool labels, rankings and ties, previous metrics, 320px and 1280px reflow, empty, ineligible and zero results, loading, department failures, retry, cancellation, stale responses, denial and access loss. |
+| Lint and production build including TypeScript | Passed with the existing Vite size warning (520.36 kB minified chunk). |
+
+**Product-owner manual verification — 8/8 passed.**
+
+| ID | Manual check | User-confirmed result |
+| --- | --- | --- |
+| T01 | All five AI tools appeared. | PASS |
+| T02 | Individual counts matched Manager Review. | PASS |
+| T03 | The ranking counted submissions across all statuses. | PASS |
+| T04 | Counts were descending with alphabetical ties. | PASS |
+| T05 | Unused tools displayed zero. | PASS |
+| T06 | Tool and status counts both totaled three submissions. | PASS |
+| T07 | The three earlier metrics remained correct. | PASS |
+| T08 | Refresh and mobile presentation worked. | PASS |
+
+The owner observed ChatGPT 1, Copilot 1, Gemini 1, Claude 0 and Other 0. The dashboard showed **3 submissions** and **9.25 hours saved per week**.
+
+Department pagination remains unavailable. Separate reads lack snapshot isolation, and JavaScript numeric precision limits apply. Accessibility, real-session lifecycle, shared-helper regression and production verification remain pending. AC09 remains **Not Executed**.
+
+## Phase 07.7.2 — Hybrid Analytics Dashboard
+
+Applied the explicitly requested project-local design instructions in separate passes. `$unslop` guided the single forest savings focal point, aligned comparisons and restrained color use. `$impeccable` guided container-aware layout, legibility, accessible labels and recovery states using the local reference workflow. No skill scripts or external design services ran.
+
+`AnalyticsPage.tsx` and `analytics.css` present the existing results in a responsive grid. The decorative SVG uses submission counts as path units with a permanent text legend. Department and tool bars scale independently to their own maximum. Zero values have no fill. The request effect, calculations, authorization and application shell are unchanged.
+
+| Offline verification | Result |
+| --- | --- |
+| Retrieval and metrics scripts | AN-D01–13 passed 13/13. AN-M01–35 passed 35/35. |
+| Temporary headless Chrome fixture on the actual route with mocked identity and reads | Verified Strict Mode loading, delayed response, no partial output, error, Retry focus and recovery, cancellation, stale response, employee denial and access loss. |
+| Synthetic data | Checked 3 submissions with 9.25 hours, 1,200 with 1,248.5 hours, donut and bar proportions, empty ring and zero bars, no eligible rows, eligible zero, tiny fractions, long names, large savings and a 125,000 count display stress case. |
+| Responsive geometry | No horizontal overflow at 1440, 1366, 1280, 1024, 960, 959, 768, 440, 375 and 320 CSS px. At 1440 the lower panels measured 526px each plus a 24px gap across 1,076px. Both 959 and 960 retained equal columns. Narrow stacked panels used the full content width. |
+| Visual inspection | Reviewed desktop, 960px, mobile and high-contrast screenshots. Verified reflow at 200% root text size in a 1280px frame. Cream on forest 6.78:1, burgundy on cream 9.24:1. Numeric equivalents remain available without graphics. |
+| Lint, TypeScript and production build | Passed. Vite reported the existing chunk-size warning at 521.67 kB. |
+
+Existing shared-helper, department pagination, snapshot and precision limitations remain. See the desktop acceptance record below for the scope of manual verification.
+
+### Phase 07.7.2 — Lower panel alignment
+
+Applied Unslop spacing and Impeccable layout guidance in separate passes. Removed the start-alignment override, used grid stretch and shared subgrid rows for two-column comparisons, unified bar thickness at 8px and added aligned explanatory footers. Stacked panels size independently.
+
+- Inspected synthetic Chrome screenshots at 1440px, 1366px, 768px and 375px. At 1366×768 the notes are below the fold and reachable by scrolling.
+- Measured equal widths and heights, full workspace use, matching heading, subtitle, standard row, bar and footer positions at 1440, 1366, 1280, 1024, 960, 959 and 768px. Verified natural stacking at 440, 375 and 320px. No horizontal overflow observed.
+- At 1280px both panels grew from 438px to 506px with long labels and to 640px with nine departments. At 375px the longer list grew independently. Mocked loading, empty, error, retry, cancellation, stale results and authorization checks passed.
+- Retrieval 13/13 and metrics 35/35 passed. Lint, TypeScript, production build and whitespace checks passed. Vite retained its chunk warning (521.74 kB). Earlier limitations and pending manual checks still apply. AC09 remains **Not Executed**.
+
+**Product-owner desktop visual review — PASS.** The owner approved Concept C and the alignment refinement. The lower panels have equal widths and heights, use the full available workspace and align headings, subtitles, chart rows and footers. The weekly savings figure leads the visual hierarchy, followed by the status distribution and the two comparisons.
+
+At the 07.7.2 checkpoint, manual mobile and Safari review, accessibility checks including browser zoom and assistive technology, real-session behavior, hosted accuracy and production verification remain pending. AC09 remains **Not Executed**.
+
+## Analytics local acceptance
+
+Phase 07.7.4 covers the four metrics implemented using `$add-dashboard-metric` and the responsive Concept C presentation reviewed with `$unslop` and `$impeccable`.
+
+Offline rerun **48/48 PASS**. `node scripts/test-analytics-retrieval.mjs` passed 13/13 and `node scripts/test-analytics-metrics.mjs` passed 35/35. Lint, TypeScript, production build and Git whitespace checks passed. Vite retained the 521.74 kB chunk warning.
+
+The product owner confirmed **14/14 PASS** on the local application using the [manual checklist](test-cases.md#analytics-release-checks).
+
+| Checks | Verified locally | Result |
+| --- | --- | --- |
+| FV01–FV04 | Total weekly savings, status counts, department savings and tool counts and ranking | PASS |
+| FV05 | Status changes reflected after reopening Analytics | PASS |
+| FV06–FV09 | Manager access, direct employee denial, logout protection and refresh with an active manager session | PASS |
+| FV10–FV12 | Desktop, mobile without horizontal overflow and Safari rendering | PASS |
+| FV13–FV14 | 200% browser zoom and keyboard navigation with visible focus | PASS |
+
+PR integration and production verification remain pending. AC09 remains **Not Executed** until live accuracy verification. Retrieval spans non-transactional batches, department lookup lacks pagination and JavaScript numeric precision applies. Retain shared department helper regression checks for registration, Employee CRUD and Manager Review, hosted same-user session replacement and comprehensive assistive technology testing.

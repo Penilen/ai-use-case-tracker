@@ -209,3 +209,24 @@ UC-MR-001 · Use controlled accounts and dedicated synthetic records. Compare pe
 | MR-CONC-01 | Read as manager, change hours as employee, then review using the old timestamp. Expect zero rows and unchanged latest data. |
 
 Run the [targeted script](../../README.md#manager-review) only with authorization. Verify owner-scoped cleanup. For lifecycle checks, verify draft retention through authorized revalidation and clearing after logout, replacement, profile failure or loss of manager access.
+
+## Analytics release checks
+
+Use controlled manager and employee accounts and known submissions. Calculate expected results independently before comparing the dashboard. Record local and production executions separately.
+
+| ID | Manual check | Expected result |
+| --- | --- | --- |
+| FV01 | Sum weekly hours for In use only | Total matches the independent sum. |
+| FV02 | Count submissions by status | All four counts match, including zeros. |
+| FV03 | Sum In use hours by submission department | Each department matches and totals reconcile. |
+| FV04 | Count tools across all statuses | Counts match, descending with alphabetical ties. |
+| FV05 | Change a status and reopen Analytics | Affected figures reflect the change. |
+| FV06 | Open Analytics as manager | Dashboard is available. |
+| FV07 | Enter /manager/analytics directly as employee | Access is denied. |
+| FV08 | Sign out and revisit the route | Protected figures remain inaccessible. |
+| FV09 | Refresh with an active manager session | Dashboard reloads after authorization. |
+| FV10 | Inspect desktop layout | Panels align and labels remain readable. |
+| FV11 | Inspect mobile layout | No horizontal overflow. |
+| FV12 | Open in Safari | Figures and labels render correctly. |
+| FV13 | Zoom to 200% | Content remains readable and usable. |
+| FV14 | Navigate by keyboard | Controls are reachable with visible focus. |
