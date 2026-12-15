@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { totalWeeklyHours } from '../src/features/analytics/metrics.ts'
+import { countByStatus, totalWeeklyHours } from '../src/features/analytics/metrics.ts'
 
 function row(index, status, hours, ai_tool = 'Claude') {
   return {
@@ -46,4 +46,31 @@ test('AN-M09 overflow', () => {
   const max = Number.MAX_VALUE
   assert.throws(() => totalWeeklyHours([row(1, 'In use', max), row(2, 'In use', max)]),
     /Invalid weekly hours total/)
+})
+
+test('AN-M10 mixed status counts', () => {
+  const expected = { Idea: 1, Testing: 1, 'In use': 5, Rejected: 1 }
+  assert.deepEqual(countByStatus(mixed), expected)
+  assert.deepEqual(countByStatus(mixed.toReversed()), expected)
+})
+test('AN-M11 empty status counts', () => {
+  assert.deepEqual(countByStatus([]), { Idea: 0, Testing: 0, 'In use': 0, Rejected: 0 })
+})
+test('AN-M12 missing categories without eligible savings', () => {
+  assert.deepEqual(countByStatus([mixed[1], mixed[2]]), { Idea: 1, Testing: 1, 'In use': 0, Rejected: 0 })
+})
+test('AN-M13 single status', () => {
+  const rows = [row(1, 'Rejected', 3), row(2, 'Rejected', 0)]
+  assert.deepEqual(countByStatus(rows), { Idea: 0, Testing: 0, 'In use': 0, Rejected: 2 })
+})
+test('AN-M14 status counting preserves input', () => {
+  const frozen = Object.freeze(structuredClone(mixed).map(Object.freeze))
+  countByStatus(frozen)
+  assert.deepEqual(frozen, mixed)
+})
+test('AN-M15 counts reconcile to submission count', () => {
+  for (const rows of [[], mixed, mixed.slice(1, 4), mixed.slice(5)]) {
+    const counts = Object.values(countByStatus(rows))
+    assert.equal(counts.reduce((sum, count) => sum + count, 0), rows.length)
+  }
 })

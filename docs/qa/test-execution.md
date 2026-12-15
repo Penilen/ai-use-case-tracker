@@ -590,3 +590,20 @@ Explicitly invoked `$add-dashboard-metric` from `.agents/skills/add-dashboard-me
 | Lint, TypeScript and production build | Passed. Vite warned about the 517.50 kB minified chunk. |
 
 Separate batches still lack snapshot isolation. JavaScript numeric precision limits remain. Hosted accuracy, real session transitions, manual keyboard and assistive technology checks remain pending. The project owner confirmed review of the implementation and actual skill usage evidence. No manual dashboard browser results were reported. AC09 remains **Not Executed**.
+
+## Phase 07.4 — Use cases per status
+
+Explicitly invoked `$add-dashboard-metric` on `feature/dashboard` after `668daf2`. In `src/features/analytics/`, `metrics.ts` counts every validated submission once by status. `AnalyticsPage.tsx` publishes counts and weekly savings together from the same read. The table uses shared status order, scoped headers and tabular numbers styled in `analytics.css`. A verified empty read shows four zeros. Pending or failed reads show no table.
+
+| Offline check | Result |
+| --- | --- |
+| `node scripts/test-analytics-metrics.mjs` | 15/15 passed. AN-M01–09 savings regression and AN-M10–15 mixed counts (Idea 1, Testing 1, In use 5, Rejected 1), empty, missing categories, single status, frozen inputs and reconciliation to dataset length. |
+| `node scripts/test-analytics-retrieval.mjs` | AN-D01–13 passed 13/13. Retrieval contract unchanged. |
+| Temporary headless Chrome fixture with actual routes, synthetic AuthContext and mocked retrieval | 16/16 assertions passed, including Retry focus after two different errors. Covered employee denial, Strict Mode loading and cleanup, empty, Testing only, eligible zero, tiny savings, 320px reflow, mixed results, table headers and caption, overflow, failed read, revalidation cancellation, stale response after retry and loss of access. |
+| Lint and production build including TypeScript | Passed with the existing Vite size warning (517.96 kB minified chunk). |
+
+**Product-owner manual verification — 6/6 passed.** All four statuses appeared, counts matched Manager Review, and weekly savings remained correct. Reopening Analytics reflected status changes. Refresh and mobile presentation both worked.
+
+The owner reported that the dashboard screenshot showed **9.25 hours** saved per week across three submissions (Idea 0, Testing 1, In use 2, Rejected 0). Only the two In use submissions contributed to savings.
+
+Manual accessibility checks, real session transitions, production verification and full dashboard accuracy remain pending. Existing snapshot and numeric precision limitations apply. AC09 remains **Not Executed**.

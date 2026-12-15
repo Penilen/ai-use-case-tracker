@@ -1,6 +1,7 @@
 .analytics { overflow-wrap: anywhere; }
 
-.analytics h2 {
+.analytics h2, .analytics caption {
+  text-align: left;
   margin-block: 24px 8px;
   font: 650 1.25rem/1.4 var(--font-heading);
 }
@@ -27,3 +28,22 @@
 }
 
 .analytics button:hover { background: var(--color-surface); }
+
+.analytics table {
+  width: min(100%, 32rem);
+  table-layout: fixed;
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+.analytics th, .analytics td {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.analytics thead th { font-weight: 600; }
+.analytics tbody th { font-weight: 400; }
+.analytics th:last-child, .analytics td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
