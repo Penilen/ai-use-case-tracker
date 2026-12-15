@@ -624,3 +624,31 @@ Explicitly invoked `$add-dashboard-metric` after `12d9bbc`. The Analytics page r
 The owner observed Finance 7.25 hours, HR 0 hours, IT 0 hours, Marketing 0 hours and Sales 2 hours. These sum to **9.25 hours per week**, matching the displayed total.
 
 Department pagination is unavailable. A capped list triggers an error with Retry. Separate reads do not guarantee a transactional snapshot. JavaScript precision limits remain. Accessibility, real-session lifecycle, shared-helper regression in Registration, Employee CRUD and Manager Review, and production checks remain pending. AC09 remains **Not Executed**.
+
+## Phase 07.6 — Most used AI tools
+
+Explicitly invoked `$add-dashboard-metric` after `ad9fb83`. In `src/features/analytics/`, `metrics.ts` counts each validated submission once across all statuses using the shared tool type. `AnalyticsPage.tsx` publishes the ranking with the other three metrics from the same reads. The caption and note styled in `analytics.css` explain that the counts measure submissions, not usage frequency or unique employees.
+
+| Offline verification | Result |
+| --- | --- |
+| `node scripts/test-analytics-metrics.mjs` | 35/35 passed. AN-M01–25 regression and AN-M26–35 mixed tools, all statuses, empty and unused categories, single tool, descending counts, alphabetical ties, frozen inputs, reordered inputs and reconciliation with status and submission totals. Expected eight submissions ranked ChatGPT 2, Claude 2, Gemini 2, Copilot 1, Other 1. |
+| `node scripts/test-analytics-retrieval.mjs` | AN-D01–13 passed 13/13. No change to retrieval. |
+| Temporary headless Chrome fixture with real routes, mocked authorization and synthetic responses | 23/23 assertions passed. Covered tool labels, rankings and ties, previous metrics, 320px and 1280px reflow, empty, ineligible and zero results, loading, department failures, retry, cancellation, stale responses, denial and access loss. |
+| Lint and production build including TypeScript | Passed with the existing Vite size warning (520.36 kB minified chunk). |
+
+**Product-owner manual verification — 8/8 passed.**
+
+| ID | Manual check | User-confirmed result |
+| --- | --- | --- |
+| T01 | All five AI tools appeared. | PASS |
+| T02 | Individual counts matched Manager Review. | PASS |
+| T03 | The ranking counted submissions across all statuses. | PASS |
+| T04 | Counts were descending with alphabetical ties. | PASS |
+| T05 | Unused tools displayed zero. | PASS |
+| T06 | Tool and status counts both totaled three submissions. | PASS |
+| T07 | The three earlier metrics remained correct. | PASS |
+| T08 | Refresh and mobile presentation worked. | PASS |
+
+The owner observed ChatGPT 1, Copilot 1, Gemini 1, Claude 0 and Other 0. The dashboard showed **3 submissions** and **9.25 hours saved per week**.
+
+Department pagination remains unavailable. Separate reads lack snapshot isolation, and JavaScript numeric precision limits apply. Accessibility, real-session lifecycle, shared-helper regression and production verification remain pending. AC09 remains **Not Executed**.

@@ -47,3 +47,15 @@ export function hoursByDepartment(rows: readonly AnalyticsRow[], departments: re
   return [...groups.values()].sort((a, b) =>
     a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id, 'en'))
 }
+
+export function countByTool(rows: readonly AnalyticsRow[]) {
+  // The shared tool union requires a bucket even for tools with no submissions.
+  const counts: Record<AnalyticsRow['ai_tool'], number> = {
+    ChatGPT: 0, Claude: 0, Copilot: 0, Gemini: 0, Other: 0,
+  }
+  for (const row of rows) counts[row.ai_tool] += 1
+
+  return Object.entries(counts)
+    .map(([tool, count]) => ({ tool, count }))
+    .sort((a, b) => b.count - a.count || a.tool.localeCompare(b.tool, 'en'))
+}

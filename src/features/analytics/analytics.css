@@ -54,3 +54,9 @@
 }
 
 .analytics .department-savings th:first-child { padding-right: 12px; }
+
+.analytics .tool-count-note {
+  display: block;
+  margin-top: 8px;
+  font: 400 0.9375rem/1.5 var(--font-sans);
+}

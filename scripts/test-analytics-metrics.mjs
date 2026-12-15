@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { countByStatus, hoursByDepartment, totalWeeklyHours } from '../src/features/analytics/metrics.ts'
+import { countByStatus, countByTool, hoursByDepartment, totalWeeklyHours } from '../src/features/analytics/metrics.ts'
 
 function row(index, status, hours, ai_tool = 'Claude') {
   return {
@@ -131,4 +131,54 @@ test('AN-M25 reconcile grouped and overall savings', () => {
   const tolerance = 2 * rows.length * Number.EPSILON
   assert.ok(Math.abs(sum - 0.6) <= tolerance)
   assert.ok(Math.abs(sum - totalWeeklyHours(rows)) <= tolerance)
+})
+
+const toolRanking = [
+  { tool: 'ChatGPT', count: 2 },
+  { tool: 'Claude', count: 2 },
+  { tool: 'Gemini', count: 2 },
+  { tool: 'Copilot', count: 1 },
+  { tool: 'Other', count: 1 },
+]
+const alphabetical = ['ChatGPT', 'Claude', 'Copilot', 'Gemini', 'Other']
+
+test('AN-M26 mixed tools and statuses', () => assert.deepEqual(countByTool(mixed), toolRanking))
+test('AN-M27 every status contributes once', () => {
+  for (const status of ['Idea', 'Testing', 'In use', 'Rejected']) {
+    assert.deepEqual(countByTool([row(1, status, 0, 'Other')])[0], { tool: 'Other', count: 1 })
+  }
+})
+test('AN-M28 empty dataset', () => {
+  assert.deepEqual(countByTool([]), alphabetical.map(tool => ({ tool, count: 0 })))
+})
+test('AN-M29 retain unused tools', () => {
+  const unused = countByTool(mixed.slice(0, 2)).filter(item => item.count === 0)
+  assert.deepEqual(unused.map(item => item.tool), ['Copilot', 'Gemini', 'Other'])
+})
+test('AN-M30 single tool', () => {
+  const rows = mixed.map(item => ({ ...item, ai_tool: 'Gemini' }))
+  assert.deepEqual(countByTool(rows).map(item => item.count), [8, 0, 0, 0, 0])
+  assert.equal(countByTool(rows)[0].tool, 'Gemini')
+})
+test('AN-M31 descending counts', () => {
+  const rows = ['Other', 'Claude', 'Other', 'Copilot', 'Other', 'Claude']
+    .map((tool, i) => row(i, 'Idea', 0, tool))
+  assert.deepEqual(countByTool(rows).map(item => item.count), [3, 2, 1, 0, 0])
+})
+test('AN-M32 alphabetical ties', () => {
+  const rows = alphabetical.toReversed().map((tool, i) => row(i, 'Testing', 0, tool))
+  assert.deepEqual(countByTool(rows).map(item => item.tool), alphabetical)
+})
+test('AN-M33 frozen input', () => {
+  const frozen = Object.freeze(structuredClone(mixed).map(Object.freeze))
+  countByTool(frozen)
+  assert.deepEqual(frozen, mixed)
+})
+test('AN-M34 reordered input', () => assert.deepEqual(countByTool(mixed.toReversed()), toolRanking))
+test('AN-M35 tool counts reconcile with submissions and statuses', () => {
+  for (const rows of [[], mixed, mixed.slice(1, 5), mixed.slice(5)]) {
+    const total = countByTool(rows).reduce((sum, item) => sum + item.count, 0)
+    assert.equal(total, rows.length)
+    assert.equal(total, Object.values(countByStatus(rows)).reduce((sum, count) => sum + count, 0))
+  }
 })

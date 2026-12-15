@@ -3,13 +3,14 @@ import { getDepartments } from '../../lib/departments'
 import PageTitle from '../../components/PageTitle'
 import { listAnalyticsRows } from './analytics'
 import { statuses } from '../use-cases/useCases'
-import { countByStatus, hoursByDepartment, totalWeeklyHours } from './metrics'
+import { countByStatus, countByTool, hoursByDepartment, totalWeeklyHours } from './metrics'
 import './analytics.css'
 
 type Result = 'loading' | 'error' | {
   total: number
   departments: ReturnType<typeof hoursByDepartment>
   counts: ReturnType<typeof countByStatus>
+  tools: ReturnType<typeof countByTool>
 }
 
 const hours = new Intl.NumberFormat('en', { maximumFractionDigits: 2 })
@@ -32,11 +33,12 @@ export default function AnalyticsPage() {
       getDepartments(signal, { requireComplete: true }),
     ]).then(([rows, departments]) => {
       if (signal.aborted) return
-      // Publish all three results together only after validating both reads.
+      // Publish all metrics together only after validating both reads.
       setResult({
         total: totalWeeklyHours(rows),
         counts: countByStatus(rows),
         departments: hoursByDepartment(rows, departments),
+        tools: countByTool(rows),
       })
     }).catch(() => {
       if (signal.aborted) return
@@ -102,6 +104,27 @@ export default function AnalyticsPage() {
             {!metrics.departments.length && (
               <tr><td colSpan={2}>No departments available.</td></tr>
             )}
+          </tbody>
+        </table>
+      )}
+      {metrics && (
+        <table>
+          <caption>
+            Most used AI tools
+            <span className="tool-count-note">
+              Each submission counts once, across all statuses. Counts do not measure usage frequency or unique employees.
+            </span>
+          </caption>
+          <thead>
+            <tr><th scope="col">AI tool</th><th scope="col">Submissions</th></tr>
+          </thead>
+          <tbody>
+            {metrics.tools.map(({ tool, count }) => (
+              <tr key={tool}>
+                <th scope="row">{tool}</th>
+                <td>{count}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       )}
