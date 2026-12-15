@@ -2,7 +2,7 @@
 
 **Academy submission deadline — extended to 17 December 2026. Exact submission time to be confirmed.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
 
-**Phases 00–06 complete. Phase 07 — Analytics Dashboard is in progress.**
+**Phases 00–08 complete within the accepted QA scope. Phase 09 — Final Deployment & Submission is next.**
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -70,9 +70,9 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
   - [x] Task 02.6.8 — Refined recovery presentation in CSS. [Recovery QA](docs/qa/test-execution.md#recovery-and-sign-out-navigation) passed 51/51 offline checks and 9/9 owner criteria, including two covered by the 6/6 sign-out retest. BUG-AUTH-003 Closed — Verified. Successful sign-out replaces the current route with `/login`.
   - [x] Task 02.6.9 — Complete the audit and five [locally verified corrections](docs/qa/test-execution.md#targeted-accessibility-and-compatibility-corrections). Owner checks A01–A04 passed. Retain comprehensive accessibility checks, including zoom, reflow, contrast, forced colors and screen-reader behavior, plus extended hosted authentication verification.
 - [x] Task 02.7 — [Focused pre-deployment authentication QA](docs/qa/test-execution.md#focused-authentication-qa) complete. Existing owner evidence and three additional lifecycle simulations support PR review.
-- [ ] Phase 08 — LIFE-M02 **Partial — Hosted verification pending**. Observe natural renewal on shared and active manager pages, confirm gating and sign out. Verify real expiry, prolonged loading, profile failures and recovery.
-- [ ] Phase 08 — Complete remaining registration and [route cases](docs/qa/test-execution.md#task-025-routing-and-layout), department loading and retry, full department UUID comparison, rapid or duplicate submissions, network recovery, validation focus and request checks, password managers, responsive errors, accessibility and browser compatibility.
-- [ ] Phase 08 — Repeat direct Data API authorization checks and cover isolated automation, rate limits, logout failures and both signup session outcomes. Reconcile test accounts before controlled cleanup. Retain the designated employee and manager until testing is complete.
+- Deferred — LIFE-M02 remains **Partial**. Natural hosted renewal, expiry and manager gating during renewal remain unverified. Prolonged loading and profile failure recovery passed locally with simulated responses.
+- Retain incomplete [registration and route cases](docs/qa/test-execution.md#task-025-routing-and-layout), including full department UUID comparison, rapid submissions, network and validation focus checks, password managers, responsive errors, accessibility and browser compatibility.
+- [x] Phase 08 repeated targeted Data API checks. Local simulations covered rate limiting, logout failure and both signup responses. Preserve controlled QA accounts and reconcile test data separately from grading data.
 - [x] Task 02.8 — PR #4 merged `feature/auth` into `main` at `5e2575c`, completing Phase 02.
 
 ### Phase 03 — Initial Netlify deployment complete
@@ -84,7 +84,7 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 **Follow-up verification**
 
 - [x] Product owner confirmed automatic Netlify redeployment after a subsequent merge to `main`. The Phase 04 production login and logout checks closed the outstanding smoke test.
-- [ ] Retain the full ROUTE-M09 direct-entry and refresh check across all five named paths for Phase 08. The initial results confirm SPA refresh without a per-path breakdown.
+- [x] ROUTE-M09 — Phase 08.3A covered production direct entry and refresh across all five named routes.
 
 ## 5. Implement employee use case management
 
@@ -100,8 +100,8 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] Task 04.6 — Prepare documentation and review the release on `feature/use-case-form`.
 - [x] PR #6 merged `083665c` into `main` at `727bb58`. Netlify Deploy Preview passed 5/5 checks.
 - [x] Netlify automatically deployed the merge. [Production acceptance](docs/qa/test-execution.md#phase-04-release) passed 9/9, including login and logout.
-- [ ] Phase 08 — Verify AC03–AC05 individually in a private production window, including cross-account isolation. Confirm protected refresh and manager owner scoping. Reconcile only controlled smoke-test data.
-- [ ] Retain CRUD Safari and account-switching checks for extended QA, alongside Phase 08 lifecycle and accessibility coverage.
+- [ ] Phase 09 — Record AC03–AC05 individually in a private production window, including cross-account isolation. Reconcile only controlled smoke-test data.
+- Accepted gaps — comprehensive Safari CRUD coverage and hosted delayed account switching. CRUD-SESSION-01 passed in local Chrome with simulated responses.
 
 ## 6. Create the manager account
 
@@ -115,7 +115,7 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] 05.4 — Verify manager review of own and employee records, protected fields, stale writes and cleanup. See [separate QA results](docs/qa/test-execution.md#phase-05-manager-review) and [limitations](docs/qa/bug-reports.md#phase-05-manager-review).
 - [x] 05.5 — [PR #8](https://github.com/Penilen/ai-use-case-tracker/pull/8) merged at `4641d38`. Netlify preview passed 6/6 and live production acceptance passed 6/6.
 - [x] 05.6 — [PR #9](https://github.com/Penilen/ai-use-case-tracker/pull/9) merged the documentation. Local and remote `main` matched at `6f681d9`.
-- [ ] Phase 08 — Verify hosted same-user session replacement and private-window AC06–AC08 individually.
+- MR-R06 passed in simulation. Hosted same-user session replacement remains unverified. Record AC06–AC08 individually in Phase 09.
 
 ## 8. Build the analytics dashboard with a custom Codex skill
 
@@ -129,18 +129,32 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 
 The original skill was committed, integrated and used during Phase 07.3. The project owner reviewed the usage evidence. Neither Impeccable nor Unslop fulfills it.
 
-### Phase 07 — Analytics Dashboard
+### Phase 07 — Analytics Dashboard (complete)
 
 - [x] 07.1–07.2 — Plan the dashboard and validate one shared, paginated submission dataset.
 - [x] 07.3–07.6 — Implement all four metrics using `$add-dashboard-metric`. Sum weekly hours overall and by submission department for `In use` only. Count submissions by status and rank AI tools across all statuses.
 - [x] 07.7 — Complete responsive Concept C design and panel alignment using `$unslop` and `$impeccable`.
 - [x] 07.7.4 — [Local acceptance](docs/qa/test-execution.md#analytics-local-acceptance) passed with 48/48 automated and 14/14 manual checks.
-- [ ] Integrate `feature/dashboard` through PR review and merge, then confirm production deployment.
-- [ ] Verify all four live metrics against independently calculated demo totals before closing Phase 07.
+- [x] PR #11 merged all seven dashboard commits into `main` at `8e8fedf`. Netlify published the release.
+- [x] [Production acceptance](docs/qa/test-execution.md#analytics-production-acceptance) passed 8/8, including comparison of all four metrics with Manager Review.
+
+### Phase 08 — QA & Security Testing (scoped closure)
+
+- [x] 08.1–08.2 — Review evidence and security. Hosted runtime 35/35, submission cleanup 4/4 and separate SEC11-F cleanup passed. All five migrations matched within the inspected scope. Targeted SEC17 review found no privileged credentials.
+- [x] 08.3 — Production authentication and routing passed 32/32 operator checks. Natural hosted renewal remains partial.
+- [x] 08.4 — Local Chrome passed 125/125 assertions with mocked Supabase. Offline analytics passed 48/48. Accessibility coverage is partial.
+- 08.5 — Defect resolution was unnecessary. No confirmed application defect required correction.
+- [x] 08.6 — [Close the verified scope and retain accepted limitations](docs/qa/test-execution.md#phase-086--scoped-qa-closure). Final Academy acceptance remains mandatory.
 
 ## 9. Prepare the demo
 
+### Phase 09 — Final Deployment & Submission (planned)
+
+- [ ] Confirm a dedicated grading manager, distinct from QA accounts. Before public access, ensure all accessible profiles and submissions are safe synthetic data. Public manager access permits review changes.
+- [ ] Confirm the final README covers local setup, deployment, demo access, verification and custom skill evidence. Keep private credentials out of version control.
+
 - [ ] Add at least 10 sample use cases across at least 3 departments.
+- [ ] Phase 09 — Recheck AC09 against independently calculated totals for the final sample data.
 - [ ] Display the demo manager account's email and password on the login page.
 - [x] Add the project GitHub link to the authenticated footer in Task 02.5.
 - [ ] Confirm anonymous repository access during final evaluation. The deployed footer link passed the initial check.
@@ -149,7 +163,7 @@ The original skill was committed, integrated and used during Phase 07.3. The pro
 
 ### Requirements Traceability Matrix
 
-Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Status after the Phase 05 release. All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. Phase 05 production acceptance passed 6/6 without separate private-window AC06–AC08 evidence. “Not executed” refers to the separate Academy checks.
+Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Evidence through Phase 08, before the final Phase 09 evaluation. All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. Phase 05 production acceptance passed 6/6 without separate private-window AC06–AC08 evidence. “Not executed” refers to the separate Academy checks.
 
 | ID | Mandatory evaluation criterion | Implementation and roadmap step | Production |
 | --- | --- | --- | --- |
@@ -161,10 +175,11 @@ Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluat
 | AC06 | Demo manager logs in and sees all cases including the grader’s | Manager-wide listing deployed. Demo credentials and all-case visibility including the grader’s case remain pending (6, 7, 9). | Partial |
 | AC07 | Manager filters by status and department, changes status and adds a comment | Filters and review editing deployed and manually accepted (3, 7). | Not executed |
 | AC08 | Employee sees the updated status and comment on return | Manager-to-employee feedback deployed and manually verified (5, 7). | Not executed |
-| AC09 | Dashboard figures match the data | All four metrics passed local checks FV01–FV04. Full live dashboard accuracy against demo data remains pending (8, 9). | Not Executed |
-| AC10 | Refreshing any page avoids a server 404 | SPA fallback in `public/_redirects`. Production SPA refresh verified (4). | Passed |
+| AC09 | Dashboard figures match the data | All four live metrics matched Manager Review for the current hosted dataset. Repeat in a private window after Phase 09 demo preparation (8, 9). | Passed |
+| AC10 | Refreshing any page avoids a server 404 | SPA fallback in `public/_redirects`. Production direct entry and refresh covered all five named routes in Phase 08.3A (4). | Passed |
 | AC11 | Footer links to the GitHub repository | Deployed footer link verified (9). | Passed |
 
+- [ ] Verify the approved final revision is published from main and the production URL, Supabase Site URL and SPA fallback work.
 - [ ] Run all 11 official evaluation checks against the live app in a private browser window.
 - [ ] Keep the Supabase project active until grading.
 - [ ] Submit the live Netlify URL.
