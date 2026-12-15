@@ -2,7 +2,7 @@
 
 **Academy submission deadline — extended to 17 December 2026. Exact submission time to be confirmed.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
 
-**Phases 00–08 complete within the accepted QA scope. Phase 09 — Final Deployment & Submission is in progress.**
+**Phases 00–08 complete within the accepted QA scope. Phase 09 development, testing and deployment are complete. Academy submission awaits owner confirmation.**
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -100,7 +100,7 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] Task 04.6 — Prepare documentation and review the release on `feature/use-case-form`.
 - [x] PR #6 merged `083665c` into `main` at `727bb58`. Netlify Deploy Preview passed 5/5 checks.
 - [x] Netlify automatically deployed the merge. [Production acceptance](docs/qa/test-execution.md#phase-04-release) passed 9/9, including login and logout.
-- [ ] Phase 09 — Record AC03–AC05 individually in a private production window, including cross-account isolation. Reconcile only controlled smoke-test data.
+- [x] Phase 09 — AC03–AC05 passed in production, including ownership isolation and temporary case deletion.
 - Accepted gaps — comprehensive Safari CRUD coverage and hosted delayed account switching. CRUD-SESSION-01 passed in local Chrome with simulated responses.
 
 ## 6. Create the manager account
@@ -115,7 +115,7 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] 05.4 — Verify manager review of own and employee records, protected fields, stale writes and cleanup. See [separate QA results](docs/qa/test-execution.md#phase-05-manager-review) and [limitations](docs/qa/bug-reports.md#phase-05-manager-review).
 - [x] 05.5 — [PR #8](https://github.com/Penilen/ai-use-case-tracker/pull/8) merged at `4641d38`. Netlify preview passed 6/6 and live production acceptance passed 6/6.
 - [x] 05.6 — [PR #9](https://github.com/Penilen/ai-use-case-tracker/pull/9) merged the documentation. Local and remote `main` matched at `6f681d9`.
-- MR-R06 passed in simulation. Hosted same-user session replacement remains unverified. Record AC06–AC08 individually in Phase 09.
+- MR-R06 passed in simulation. Hosted same-user session replacement remains unverified. AC06–AC08 passed in both final production runs.
 
 ## 8. Build the analytics dashboard with a custom Codex skill
 
@@ -148,9 +148,9 @@ The original skill was committed, integrated and used during Phase 07.3. The pro
 
 ## 9. Prepare the demo
 
-### Phase 09 — Final Deployment & Submission (in progress)
+### Phase 09 — Final Deployment & Submission (submission pending)
 
-- [x] Task 1 local preparation — [Login configuration and release procedure](README.md#academy-demo-release), [baseline and offline evidence](docs/qa/test-execution.md#phase-09--submission-preparation). No final evaluation results yet.
+- [x] Task 1 local preparation — [Login configuration and release procedure](README.md#academy-demo-release), [baseline and offline evidence](docs/qa/test-execution.md#phase-09--submission-preparation).
 
 - [x] [Hosted provisioning](README.md#hosted-demo-dataset) — Three profiles anonymized, nine cases added to the original three. Owner SQL confirmed 12 cases across five departments, 11 comments and 15.25 weekly hours.
 - [x] [Dedicated manager](docs/qa/test-execution.md#phase-09--hosted-provisioning-and-manager-access) — Registration, promotion, production login, manager navigation and three direct Data API reads confirmed.
@@ -158,32 +158,36 @@ The original skill was committed, integrated and used during Phase 07.3. The pro
 - [x] Confirm the final README covers local setup, deployment, demo access, verification and custom skill evidence. Keep private credentials out of version control.
 
 - [x] Sample volume and coverage exceed the minimum of 10 cases across three departments.
-- [ ] Phase 09 — Recheck AC09 against independently calculated totals for the final sample data.
-- [ ] Verify both configured demo values on deployed Login and successful demo manager sign-in (AC06).
+- [x] Automated AC09 reconciliation passed before, during and after the temporary case.
+- [x] Verify both configured demo values on deployed Login and successful demo manager sign-in (AC06).
 - [x] Add the project GitHub link to the authenticated footer in Task 02.5.
-- [ ] Confirm anonymous repository access during final evaluation. The deployed footer link passed the initial check.
+- [x] Production footer destination verified and anonymous repository request returned HTTP 200.
 
 ## 10. Evaluate and submit
 
 ### Requirements Traceability Matrix
 
-Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Evidence includes Phase 09 preparation. All eleven final-release checks remain pending. Use the [two-context sequence](README.md#final-private-browser-run). All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. Phase 05 production acceptance passed 6/6 without separate private-window AC06–AC08 evidence. “Not executed” refers to the separate Academy checks.
+Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. [PR #13 production automation](docs/qa/test-execution.md#phase-09--automated-production-acceptance) passed all eleven criteria. The [owner private-browser run](docs/qa/test-execution.md#phase-09--owner-acceptance-and-release-closure) passed 24/24 steps covering the same 11 criteria. The two runs are separate sources of evidence.
 
-| ID | Mandatory evaluation criterion | Implementation and roadmap step | Production |
-| --- | --- | --- | --- |
-| AC01 | HTTPS URL opens and Login loads without errors | Public HTTPS login entry verified in Incognito (4). | Passed |
-| AC02 | New user can sign up, log in and log out | The product owner registered a new employee account in production, logged out and logged back in with the same account (4). | Passed |
-| AC03 | Employee creates a case and sees it under My Use Cases as Idea | Creation and owner list deployed. Verify Idea on the live list during final evaluation (3, 5). | Not executed |
-| AC04 | Employee edits and deletes their own case | Edit and confirmed deletion deployed. Verify both in the live evaluation (3, 5). | Not executed |
-| AC05 | Employee cannot see others’ cases | Owner filter deployed. Hosted peer read filtered. Production cross-account check pending (3, 5). | Not executed |
-| AC06 | Demo manager logs in and sees all cases including the grader’s | Dedicated manager login and 12 Data API rows verified. Public Login display and all-case UI visibility including the grader’s case remain pending (6, 7, 9). | Partial |
-| AC07 | Manager filters by status and department, changes status and adds a comment | Filters and review editing deployed and manually accepted (3, 7). | Not executed |
-| AC08 | Employee sees the updated status and comment on return | Manager-to-employee feedback deployed and manually verified (5, 7). | Not executed |
-| AC09 | Dashboard figures match the data | Phase 07 live checks passed. Phase 09 local Analytics matched hosted data. Repeat on the final production release including acceptance changes (8, 9). | Passed |
-| AC10 | Refreshing any page avoids a server 404 | SPA fallback in `public/_redirects`. Production direct entry and refresh covered all five named routes in Phase 08.3A (4). | Passed |
-| AC11 | Footer links to the GitHub repository | Deployed footer link verified (9). | Passed |
+| ID | Mandatory evaluation criterion | Production evidence | Automated | Owner private run |
+| --- | --- | --- | --- | --- |
+| AC01 | HTTPS URL opens and Login loads without errors | HTTPS 200, Login ready without errors | PASS | PASS |
+| AC02 | New user can sign up, log in and log out | Immediate signup, logout and password sign-in | PASS | PASS |
+| AC03 | Employee creates a case and sees it under My Use Cases as Idea | Owner list and fresh read showed Idea | PASS | PASS |
+| AC04 | Employee edits and deletes their own case | Edited hours persisted, owner deletion verified from both sessions | PASS | PASS |
+| AC05 | Employee cannot see others’ cases | Only own row visible, known peer ID returned zero rows | PASS | PASS |
+| AC06 | Demo manager logs in and sees all cases including the grader’s | Displayed credentials worked and all 13 titles matched | PASS | PASS |
+| AC07 | Manager filters by status and department, changes status and adds a comment | Status, department and combined filtering, persisted In use and comment | PASS | PASS |
+| AC08 | Employee sees the updated status and comment on return | Employee reload and fresh read matched both review fields | PASS | PASS |
+| AC09 | Dashboard figures match the data | All four metrics matched three complete snapshots | PASS | PASS |
+| AC10 | Refreshing any page avoids a server 404 | All five named routes returned 200 on reload | PASS | PASS |
+| AC11 | Footer links to the GitHub repository | Footer URL matched the public GitHub repository (HTTP 200) | PASS | PASS |
 
-- [ ] Verify the approved final revision is published from main and the production URL, Supabase Site URL and SPA fallback work.
-- [ ] Run all 11 official evaluation checks against the live app in a private browser window.
-- [ ] Keep the Supabase project active until grading.
-- [ ] Submit the live Netlify URL.
+- [x] Netlify published main at `23dd7519755c80ace17b8e709b900f61cdefc6ce`. HTTPS, SPA fallback and immediate registration verified.
+- [x] Owner confirmed Supabase settings and Netlify build configuration. Deployment metadata established main as the source branch. The final screenshots did not show the branch setting.
+- [x] Complete the private-browser evaluation. The original 12 submissions and 15.25 weekly hours were restored. No production defects were confirmed.
+- [ ] Submit the [live Netlify URL](https://ai-use-case-tracker-5wlj.netlify.app/) as the sole Academy deliverable and confirm submission.
+
+Keep Supabase active through grading. Optional cleanup of the two zero-submission employee accounts requires separate owner confirmation of both UUIDs.
+
+**Optional UI enhancement** — Add sequential row numbering to the Manager Review use-case list to improve readability. Outside the mandatory criteria.
