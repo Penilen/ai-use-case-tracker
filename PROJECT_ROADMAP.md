@@ -2,7 +2,7 @@
 
 **Academy submission deadline — extended to 17 December 2026. Exact submission time to be confirmed.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
 
-**Phases 00–08 complete within the accepted QA scope. Phase 09 — Final Deployment & Submission is next.**
+**Phases 00–08 complete within the accepted QA scope. Phase 09 — Final Deployment & Submission is in progress.**
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -148,14 +148,18 @@ The original skill was committed, integrated and used during Phase 07.3. The pro
 
 ## 9. Prepare the demo
 
-### Phase 09 — Final Deployment & Submission (planned)
+### Phase 09 — Final Deployment & Submission (in progress)
 
-- [ ] Confirm a dedicated grading manager, distinct from QA accounts. Before public access, ensure all accessible profiles and submissions are safe synthetic data. Public manager access permits review changes.
-- [ ] Confirm the final README covers local setup, deployment, demo access, verification and custom skill evidence. Keep private credentials out of version control.
+- [x] Task 1 local preparation — [Login configuration and release procedure](README.md#academy-demo-release), [baseline and offline evidence](docs/qa/test-execution.md#phase-09--submission-preparation). No final evaluation results yet.
 
-- [ ] Add at least 10 sample use cases across at least 3 departments.
+- [x] [Hosted provisioning](README.md#hosted-demo-dataset) — Three profiles anonymized, nine cases added to the original three. Owner SQL confirmed 12 cases across five departments, 11 comments and 15.25 weekly hours.
+- [x] [Dedicated manager](docs/qa/test-execution.md#phase-09--hosted-provisioning-and-manager-access) — Registration, promotion, production login, manager navigation and three direct Data API reads confirmed.
+- [x] [Release readiness](docs/qa/test-execution.md#phase-09--release-readiness) — Neutral demo identity, fresh-session privacy and hosted object inventory checked within scope. Local sign-in and four metrics verified against hosted data. Netlify public demo variables configured.
+- [x] Confirm the final README covers local setup, deployment, demo access, verification and custom skill evidence. Keep private credentials out of version control.
+
+- [x] Sample volume and coverage exceed the minimum of 10 cases across three departments.
 - [ ] Phase 09 — Recheck AC09 against independently calculated totals for the final sample data.
-- [ ] Display the demo manager account's email and password on the login page.
+- [ ] Verify both configured demo values on deployed Login and successful demo manager sign-in (AC06).
 - [x] Add the project GitHub link to the authenticated footer in Task 02.5.
 - [ ] Confirm anonymous repository access during final evaluation. The deployed footer link passed the initial check.
 
@@ -163,7 +167,7 @@ The original skill was committed, integrated and used during Phase 07.3. The pro
 
 ### Requirements Traceability Matrix
 
-Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Evidence through Phase 08, before the final Phase 09 evaluation. All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. Phase 05 production acceptance passed 6/6 without separate private-window AC06–AC08 evidence. “Not executed” refers to the separate Academy checks.
+Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluation”, in original order. Evidence includes Phase 09 preparation. All eleven final-release checks remain pending. Use the [two-context sequence](README.md#final-private-browser-run). All 11 checks require a private browser window on the live Netlify site. The Phase 04 release passed 9/9 checks. The aggregate result does not establish individual AC03–AC05 evaluation results. Phase 05 production acceptance passed 6/6 without separate private-window AC06–AC08 evidence. “Not executed” refers to the separate Academy checks.
 
 | ID | Mandatory evaluation criterion | Implementation and roadmap step | Production |
 | --- | --- | --- | --- |
@@ -172,10 +176,10 @@ Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluat
 | AC03 | Employee creates a case and sees it under My Use Cases as Idea | Creation and owner list deployed. Verify Idea on the live list during final evaluation (3, 5). | Not executed |
 | AC04 | Employee edits and deletes their own case | Edit and confirmed deletion deployed. Verify both in the live evaluation (3, 5). | Not executed |
 | AC05 | Employee cannot see others’ cases | Owner filter deployed. Hosted peer read filtered. Production cross-account check pending (3, 5). | Not executed |
-| AC06 | Demo manager logs in and sees all cases including the grader’s | Manager-wide listing deployed. Demo credentials and all-case visibility including the grader’s case remain pending (6, 7, 9). | Partial |
+| AC06 | Demo manager logs in and sees all cases including the grader’s | Dedicated manager login and 12 Data API rows verified. Public Login display and all-case UI visibility including the grader’s case remain pending (6, 7, 9). | Partial |
 | AC07 | Manager filters by status and department, changes status and adds a comment | Filters and review editing deployed and manually accepted (3, 7). | Not executed |
 | AC08 | Employee sees the updated status and comment on return | Manager-to-employee feedback deployed and manually verified (5, 7). | Not executed |
-| AC09 | Dashboard figures match the data | All four live metrics matched Manager Review for the current hosted dataset. Repeat in a private window after Phase 09 demo preparation (8, 9). | Passed |
+| AC09 | Dashboard figures match the data | Phase 07 live checks passed. Phase 09 local Analytics matched hosted data. Repeat on the final production release including acceptance changes (8, 9). | Passed |
 | AC10 | Refreshing any page avoids a server 404 | SPA fallback in `public/_redirects`. Production direct entry and refresh covered all five named routes in Phase 08.3A (4). | Passed |
 | AC11 | Footer links to the GitHub repository | Deployed footer link verified (9). | Passed |
 

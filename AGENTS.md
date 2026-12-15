@@ -176,7 +176,7 @@ Keep `AGENTS.md` and `PROJECT_ROADMAP.md` updated as the project evolves. Store 
 
 ## Current Scope
 
-Phase 08 closed within the [accepted QA scope](docs/qa/test-execution.md#phase-086--scoped-qa-closure). Phase 09 is next. Preserve the distinction between operator-confirmed production checks and local simulations. Final acceptance requires all eleven live checks in a private browser window. Use dedicated synthetic grading data and keep QA credentials private.
+Phase 08 closed within the [accepted QA scope](docs/qa/test-execution.md#phase-086--scoped-qa-closure). Phase 09 preparation is in progress. Follow the [demo release procedure](README.md#academy-demo-release). Both VITE_DEMO_MANAGER variables are intentionally public. Keep private input labels out of Git. Run the one-time demo transaction before account registration, never as a migration or automated build step. Keep the demo variables unset until the owner approves a dedicated grading identity and all manager-visible data. Preserve the distinction between operator-confirmed production checks and local simulations. Final acceptance requires all eleven live checks in a private browser window. Use dedicated synthetic grading data and keep QA credentials private.
 
 Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`.
 
