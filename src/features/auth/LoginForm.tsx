@@ -5,6 +5,10 @@ import PasswordInput from './PasswordInput'
 
 type Errors = { email?: string; password?: string }
 
+// Vite embeds both values publicly. Only configure a dedicated grading account.
+const demoEmail = import.meta.env.VITE_DEMO_MANAGER_EMAIL?.trim()
+const demoPassword = import.meta.env.VITE_DEMO_MANAGER_PASSWORD
+
 function loginError(error: unknown) {
   if (error && typeof error === 'object' && 'status' in error) {
     if (error.status === 429) return 'Too many attempts. Wait a few minutes and try again.'
@@ -82,7 +86,18 @@ export default function LoginForm() {
       <button type="submit" disabled={busy} aria-live="polite">
         {busy ? 'Signing in…' : 'Sign in'}
       </button>
-      {!busy && <p>Don't have an account? <Link to="/register">Create account</Link></p>}
+      {!busy && <p>New employee? <Link to="/register">Create your own account</Link></p>}
+      {demoEmail && demoPassword?.trim() && (
+        <section aria-labelledby="demo-title" className="border-t border-divider pt-4 text-sm">
+          <h2 id="demo-title" className="font-heading text-base font-semibold text-secondary">Demo manager</h2>
+          <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
+            <dt className="font-semibold">Email</dt>
+            <dd className="select-all">{demoEmail}</dd>
+            <dt className="font-semibold">Password</dt>
+            <dd className="select-all whitespace-pre-wrap">{demoPassword}</dd>
+          </dl>
+        </section>
+      )}
     </form>
   )
 }
