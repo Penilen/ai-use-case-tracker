@@ -6,7 +6,7 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 ## Current status
 
-**Phase 07 — Analytics Dashboard is complete.** PR #11 merged at `8e8fedf` and Netlify published the dashboard. [Phase 08 QA](docs/qa/test-execution.md#phase-086--scoped-qa-closure) closed within its verified scope. Phase 09 demo data and manager login are verified. The public demo pair is configured for the next build. Production publication and final acceptance remain pending.
+**Phase 07 — Analytics Dashboard is complete.** PR #11 merged at `8e8fedf` and Netlify published the dashboard. [Phase 08 QA](docs/qa/test-execution.md#phase-086--scoped-qa-closure) closed within its verified scope. Phase 09 demo data and manager login are verified. PR #13 is live at `23dd751`. [Automated production acceptance](docs/qa/test-execution.md#phase-09--automated-production-acceptance) passed 11/11. [Owner acceptance](docs/qa/test-execution.md#phase-09--owner-acceptance-and-release-closure) passed 24/24 steps covering all eleven criteria. Mandatory development, testing and deployment are complete. Only confirmation of Academy submission remains.
 
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
@@ -279,7 +279,7 @@ Verify both skill paths with `git check-ignore -v`. Check that a future original
 
 ## Academy demo release
 
-**Public credential release pending.** Managers can read all profiles and submissions and edit reviews. Anyone using the shared account can act as its owner. Preserve the completed dataset and review any new or changed content before publication. Keep grading data fictional.
+**Public demo access is live.** Managers can read all profiles and submissions and edit reviews. Anyone using the shared account can act as its owner. Preserve the completed dataset and review any new or changed content throughout grading. Keep grading data fictional.
 
 ### Inventory and independent dashboard check
 
@@ -333,15 +333,15 @@ Local Analytics against hosted data matched the fixture before grader changes. S
 
 ### Demo access and release
 
-The owner verified the displayed demo pair, manager sign-in and all four Analytics metrics locally against hosted data. On the final release, use the **Demo manager** email and password shown on Login. Employees can create their own accounts. Never reuse personal or QA credentials.
+The owner verified the displayed demo pair, manager sign-in and all four Analytics metrics locally against hosted data. Use the **Demo manager** email and password shown on Login. Employees can create their own accounts. Never reuse personal or QA credentials.
 
 The existing manager’s email and stale Auth metadata were updated. Fresh sessions passed the [targeted privacy review](docs/qa/test-execution.md#phase-09--release-readiness). Older tokens may retain previous claims until expiry. Monitor shared access and use fictional data throughout grading.
 
-For approved local demo testing, set `VITE_DEMO_MANAGER_EMAIL` and `VITE_DEMO_MANAGER_PASSWORD` in ignored `.env.local` and restart Vite. Netlify already has both intentionally public variables alongside the unchanged Supabase settings. After manual PR approval and merge, verify the automatic production build from main, published commit, HTTPS Login and SPA fallback. Confirm the Supabase Site URL matches production and email confirmation remains disabled.
+For approved local demo testing, set `VITE_DEMO_MANAGER_EMAIL` and `VITE_DEMO_MANAGER_PASSWORD` in ignored `.env.local` and restart Vite. Netlify already has both intentionally public variables alongside the unchanged Supabase settings. The published SHA matched main. Production HTTPS, Login, SPA reload and immediate signup passed. The owner confirmed the production Site URL and Netlify build settings. Keep the project active through grading.
 
 ### Final private browser run
 
-Use the [eleven official checks](PROJECT_ROADMAP.md#requirements-traceability-matrix) on the final deployment. Record each result separately.
+The owner completed the following [eleven official checks](PROJECT_ROADMAP.md#requirements-traceability-matrix) on the production release. Both acceptance runs ended with 12 cases across five departments and 15.25 hours saved per week.
 
 - In isolated private context A, check HTTPS and Login, register a synthetic employee, log out and log back in (AC01–02). Create one uniquely titled case, verify Idea, edit it and check isolation against known peer data (AC03, edit portion of AC04, AC05). Keep it for review.
 - In a separate private browser profile B, use the displayed pair. Check all cases including A's, filter by status and department, then review that case with a new status and comment (AC06–07). Reopen My Use Cases in A to see both changes (AC08).

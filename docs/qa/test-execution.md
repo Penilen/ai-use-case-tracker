@@ -966,4 +966,48 @@ Local Analytics matched these pre-acceptance values.
 - Weekly hours — Finance 9.75, HR 0, IT 1.5, Marketing 0.75, Sales 3.25.
 - Tool submissions — ChatGPT 3, Copilot 3, Gemini 3, Claude 2, Other 1.
 
-**Final production acceptance pending.** Verify the merged SHA and run [AC01–AC11](../../PROJECT_ROADMAP.md#requirements-traceability-matrix) in isolated contexts. Recalculate AC09 with any grader changes and after approved cleanup. Keep the [Phase 08 limitations](#phase-086--scoped-qa-closure) in force.
+**At pre-release review** the next steps were to verify the merged SHA and run [AC01–AC11](../../PROJECT_ROADMAP.md#requirements-traceability-matrix) in isolated contexts. Recalculate AC09 with any grader changes and after approved cleanup. Keep the [Phase 08 limitations](#phase-086--scoped-qa-closure) in force.
+
+## Phase 09 — Automated production acceptance
+
+15 December 2026 · [PR #13](https://github.com/Penilen/ai-use-case-tracker/pull/13) merged. Netlify published deployment metadata showed ready, production, main and `23dd7519755c80ace17b8e709b900f61cdefc6ce`, matching local and remote main. All four feature commits are ancestors.
+
+**11/11 automated PASS** on the [live application](https://ai-use-case-tracker-5wlj.netlify.app/). Two isolated headless Chrome contexts used the deployed UI and real Supabase sessions. The Phase 08 browser harness was adapted for production without mocks. A preliminary manager navigation assertion stopped before signup. A boolean DOM assertion resolved the harness issue. The complete run reported zero browser errors. See the [criterion matrix](../../PROJECT_ROADMAP.md#requirements-traceability-matrix) for individual outcomes.
+
+- AC01–02 — Login loaded over HTTPS. One synthetic employee registered with an immediate session, signed out and logged back in. Auth settings returned signup enabled and automatic email confirmation.
+- AC03–05 — A known peer ID was readable by the manager and returned zero rows to the employee. The employee initially saw no cases and then only their new Marketing / Other case, Idea, no comment. A fresh read verified the hours edit from 1.25 to 1.75.
+- AC06–08 — The manager used the public Login pair. All 13 displayed titles matched the complete read. Idea, Marketing and combined filters each matched independent subsets. A fresh read confirmed only the temporary case gained In use status, the intended comment and a new timestamp. Employee reload and a separate read confirmed feedback.
+- AC09 — Exact counts and complete ordered manager reads supplied the independent calculation. Totals used integer hundredths on this dataset. Only In use contributed savings by submission department. Status and tool counts covered all rows with alphabetical tool ties. All rendered values and ranks matched at each checkpoint.
+
+| Checkpoint | Cases | Weekly hours | Idea / Testing / In use / Rejected | Finance / HR / IT / Marketing / Sales | ChatGPT / Copilot / Gemini / Claude / Other |
+| --- | ---: | ---: | --- | --- | --- |
+| Before | 12 | 15.25 | 1 / 4 / 6 / 1 | 9.75 / 0 / 1.5 / 0.75 / 3.25 | 3 / 3 / 3 / 2 / 1 |
+| Reviewed | 13 | 17 | 1 / 4 / 7 / 1 | 9.75 / 0 / 1.5 / 2.5 / 3.25 | 3 / 3 / 3 / 2 / 2 |
+| After deletion | 12 | 15.25 | 1 / 4 / 6 / 1 | 9.75 / 0 / 1.5 / 0.75 / 3.25 | 3 / 3 / 3 / 2 / 1 |
+
+- AC10–11 — Direct entry and reload returned HTTP 200 on /login, /register, /use-cases, /manager/review and /manager/analytics with the expected content. Footer href matched the public repository, which returned HTTP 200 anonymously.
+- Cleanup — After feedback and intermediate reconciliation, the owner session deleted the single temporary case. Employee read returned zero cases. All columns of all 12 original rows matched the initial snapshot. Both sessions signed out. The synthetic Auth account and profile remain pending separate removal approval. No demo accounts were removed.
+
+Current public metadata did not expose the Supabase Site URL or private Netlify variable and build settings. Prior owner configuration evidence and successful runtime behavior remain distinct from a current dashboard inspection. Preserve the Phase 08 limitations and older token caveat. Owner verification followed in the closure record below.
+
+## Phase 09 — Owner acceptance and release closure
+
+The owner confirmed **24/24 private-browser steps passed** on the live PR #13 application. These steps covered [AC01–AC11](../../PROJECT_ROADMAP.md#requirements-traceability-matrix) and complement the 11 automated passes. No production defects were confirmed.
+
+- HTTPS Login, signup, authentication and logout passed. The employee created an Idea, edited it, saw only their own cases and deleted the temporary case after review.
+- The dedicated public manager saw the new submission, filtered by status and department and saved a status and comment. The employee saw both changes. Route refresh and the GitHub footer passed.
+- All four Analytics metrics reconciled independently. The final dataset returned to 12 submissions across five departments and 15.25 weekly hours.
+
+### Final configuration evidence
+
+The owner confirmed the active Supabase project uses `https://ai-use-case-tracker-5wlj.netlify.app` as Site URL. Registration and email authentication are enabled. Email confirmation and anonymous sign-ins are disabled.
+
+Netlify builds are enabled with Node.js 24.x LTS, `npm run build`, `dist` and all four required variables configured. The owner observed 149 remaining credits and PR #13 live. Published deployment metadata established main as the source of `23dd7519755c80ace17b8e709b900f61cdefc6ce`. The final dashboard screenshots did not independently establish the production branch setting.
+
+### Remaining actions
+
+A read-only manager inventory matched the nine original profiles and found two additional employee profiles, each owning zero submissions. No account was deleted. Optional cleanup requires the owner to confirm both exact Auth identities, then a fresh ownership check before any removal. Preserve the demo manager and all original data.
+
+The [Phase 08 limitations](#phase-086--scoped-qa-closure) and prior-token caveat remain in effect. The owner’s suggestion to add sequential row numbering to the Manager Review use-case list is an optional usability enhancement. It does not affect acceptance.
+
+Mandatory development, testing and deployment are complete. Academy submission remains pending owner confirmation. Submit only the live URL and keep Supabase active through grading.
