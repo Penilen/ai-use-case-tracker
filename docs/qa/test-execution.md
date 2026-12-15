@@ -565,3 +565,11 @@ The [security cases](test-cases.md#phase-05-manager-review) compared persisted d
 | Phase 07 development use | Record the explicit invocation, implemented metric, change reference and actual verification results. AC09 requires separate live dashboard evaluation. | Not Executed |
 
 The dry run established explicit planning use only. Autocomplete interaction and implicit triggering were not tested.
+
+## Phase 07.2 — Shared analytics retrieval
+
+Explicitly invoked `$add-dashboard-metric` to implement `listAnalyticsRows` in `src/features/analytics/analytics.ts`. The prior dry run covered planning only. This increment covers retrieval only.
+
+`node scripts/test-analytics-retrieval.mjs` passed AN-D01–AN-D13 (13/13) against offline synthetic responses using the actual retrieval module. Checks covered the projection, ordering, exact counts, capped pagination, invalid data, failed reads and cancellation. No hosted data was queried. Separate batches cannot guarantee a transactional snapshot.
+
+First-metric skill usage verification and final Academy acceptance remain pending. AC09 remains **Not Executed**.
