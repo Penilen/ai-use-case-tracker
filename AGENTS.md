@@ -176,6 +176,8 @@ Keep `AGENTS.md` and `PROJECT_ROADMAP.md` updated as the project evolves. Store 
 
 ## Current Scope
 
+Phase 08 closed within the [accepted QA scope](docs/qa/test-execution.md#phase-086--scoped-qa-closure). Phase 09 is next. Preserve the distinction between operator-confirmed production checks and local simulations. Final acceptance requires all eleven live checks in a private browser window. Use dedicated synthetic grading data and keep QA credentials private.
+
 Phase 00 — Project Planning & Setup is complete. PR #1 merged into `main` at `3c2bec6`.
 
 Phase 01 — Database & Security is complete. PR #2 merged `feature/database-security` into `main` at `c8a5cb7`, completing Task 01.11.
@@ -188,7 +190,7 @@ Task 02.3 — Employee Registration is available at `/register`. Send only `full
 
 Task 02.4 — Login and logout are implemented. Signed-out visitors see login at `/login`. [Current acceptance](docs/qa/test-execution.md#task-024-login-and-logout) is complete. Extended QA remains open. Keep session and profile changes in AuthProvider.
 
-Task 02.5 — Protected routing and AppLayout are implemented. Keep protected pages under ResolveAuth and RequireAuth, with manager pages under RequireManager. RLS and triggers enforce data access. Only Analytics remains a placeholder. [Current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) is complete for both roles. Preserve the designated employee and manager accounts for extended QA.
+Task 02.5 — Protected routing and AppLayout are implemented. Keep protected pages under ResolveAuth and RequireAuth, with manager pages under RequireManager. RLS and triggers enforce data access. Analytics is live at `/manager/analytics` with all four metrics and manager-only access. [Current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) is complete for both roles. Preserve the designated employee and manager accounts for extended QA.
 
 Follow the [profile freshness policy](README.md#authentication-lifecycle). During `revalidating`, shared routes may retain state, but manager controls and pages must wait for fresh authorization.
 

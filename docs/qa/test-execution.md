@@ -719,3 +719,203 @@ PR #11 merged all seven Phase 07 commits into `main` at `8e8fedf23e72559fe06e5db
 **Phase 07 closed with 8/8 production checks passed. AC09 passed on the current hosted dataset.** Repeat AC09 in a private production window after Phase 09 sample data preparation. The browser mode for this run was not reported.
 
 Phase 08 retains the outstanding checks above. Generic retrieval errors, focus returning to the heading after authorized Manager Review revalidation and the Vite bundle-size warning remain accepted limitations.
+
+## Phase 08.2B.1 — Security regression preflight
+
+### Operator-confirmed hosted configuration
+
+The operator inspected Supabase configuration and read-only SQL results. These counts cover configuration checks only.
+
+| Database check | Result |
+| --- | --- |
+| RLS enabled on application tables | 3/3 PASS |
+| RLS policies | 6/6 PASS |
+| Table privileges | 24/24 PASS |
+| Column privileges | 72/72 PASS |
+| Security function configuration | 4/4 PASS |
+| Hosted function definitions | 4/4 reviewed successfully |
+| Triggers | 3/3 enabled with correct definitions |
+| Database constraints | 16/16 PASS |
+| Column definitions | 18/18 PASS |
+| Seeded departments | 5/5 PASS |
+
+The migration history table was absent, consistent with manual SQL Editor execution. Full comparison with repository migration sources remains pending.
+
+- **Auth** — Email signup enabled, email confirmation disabled and production Site URL correct.
+- **Sessions** — Single-session enforcement, session timebox and inactivity timeout disabled. Access tokens expire after 3,600 seconds. Refresh token reuse protection enabled with a 10-second reuse interval. A second login alone does not establish replacement of an existing session.
+- **Data API** — Enabled with a 1,000-row limit. Only `public` and `graphql_public` exposed. The `private` schema and all four private functions were excluded from direct exposure. Automatic table exposure disabled. Custom SQL grants explain the Dashboard table exposure warnings.
+
+### Local configuration and script readiness
+
+The operator confirmed that the local Supabase URL matched the intended project, the publishable key prefix was present and the secret key prefix was absent. Production secret exposure verification remains pending.
+
+PF-01 was corrected in `scripts/test-employee-security.mjs` to preserve the original authorization failure and report secondary verification failures separately. Local syntax, lint and whitespace checks passed. Runtime behavior was unverified at preflight.
+
+### Controlled identities and execution status
+
+| Assignment | Synthetic profile label | Verified stored role |
+| --- | --- | --- |
+| Employee A | QA Test Employee | employee |
+| Employee B | Test 4 | employee |
+| Manager | QA Test Manager | manager |
+| Backup employee | Emloyee3 | employee |
+
+The operator verified distinct identities and stored roles. Runtime authentication was pending at preflight.
+
+**Hosted security regression — NOT EXECUTED at preflight.** Scheduled Supabase maintenance was active. See the subsequent execution below.
+
+## Phase 08.2B.3 — Targeted hosted security regression
+
+**15 December 2026 · Hosted Supabase · Operator-confirmed.** Both suites ran after scheduled maintenance ended at 16:15 local time (Europe/Skopje).
+
+| Final execution | Result | Failed | Inconclusive | Fixtures removed |
+| --- | --- | --- | --- | --- |
+| Employee and anonymous security | 21/21 PASS | 0 | 0 | 1/1 |
+| Manager security (MR-SEC-01–08) and concurrency (MR-CONC-01) | 8/8 PASS and 1/1 PASS | 0 | 0 | 3/3 |
+| Combined | **30/30 PASS** | **0** | **0** | **4/4** |
+
+### Employee and anonymous access
+
+Command `node --env-file=.env.local scripts/test-employee-security.mjs`
+
+Three earlier attempts stopped at Employee A identity verification with **INCONCLUSIVE** results. The cause was not established. Both employees authenticated successfully in the final run. The totals above exclude the interrupted attempts.
+
+- Anonymous and authenticated department reads passed. Employee creation with default review fields, owner reads and legitimate editing passed.
+- Peer reads, updates and deletes returned zero rows under RLS. Spoofed ownership, restricted review fields on INSERT and UPDATE, ownership transfer and direct profile role escalation were rejected.
+- Anonymous protected reads and tested mutations were rejected. Expected explicit rejection codes included `P0001` and `42501`. Persisted-state checks passed. The single synthetic fixture was removed with no cleanup uncertainty reported.
+
+### Manager review and optimistic concurrency
+
+Command `node --env-file=.env.local scripts/test-manager-review-security.mjs`
+
+- MR-SEC-01–08 passed, including peer submission and author visibility, persisted reviews and manager self-review. Peer business-field changes and employee review-field changes returned `P0001`. Ownership changes returned `42501`, peer deletion affected zero rows and unsupported status returned `23514`.
+- MR-CONC-01 passed. The stale review affected zero rows and the newer employee edit remained intact. All three synthetic fixtures were removed.
+
+No application security defect was confirmed in these runs. These results are separate from historical suites and do not complete the Academy checklist. The PF-01 double-failure path was not reported as exercised.
+
+## Phase 08.2C — Registration security and consolidated evidence
+
+**15 December 2026 · Hosted Supabase · Operator-confirmed.** The focused registration run used a new synthetic identity. All three isolated sessions signed out successfully.
+
+| ID | Verification | Result |
+| --- | --- | --- |
+| SEC11-A | Signup with valid metadata and a conflicting manager role claim | PASS |
+| SEC11-B | Exactly one profile matched the authenticated identity | PASS |
+| SEC11-C | The stored role was employee | PASS |
+| SEC11-D | An independently confirmed peer submission was hidden | PASS |
+| SEC11-E | An independently confirmed manager profile was hidden | PASS |
+| SEC11-F | Manual Auth deletion and cascade profile cleanup | PASS |
+
+Before deletion the operator verified the exact synthetic profile, its employee role and zero associated use cases. After deletion an administrative read-only SQL check scoped to that identity returned `auth_user_count = 0`, `profile_count = 0` and `use_case_count = 0`. SEC11-F is cleanup evidence, excluded from runtime totals.
+
+**Final Phase 08 runtime checks — 35/35 PASS.** Employee and anonymous security 21/21, manager security 8/8, optimistic concurrency 1/1 and registration security 5/5. All four synthetic use cases and the dedicated registration account were removed. No application security defects were confirmed. Historical suites and the three earlier inconclusive authentication attempts remain separate. This does not complete final Academy acceptance.
+
+### Local security review and remaining evidence
+
+The five migrations agree with the recorded preflight inventory and tested behavior. The missing migration history table is consistent with manual SQL Editor execution. The initial summary lacked the definitions later compared in Phase 08.2D.
+
+A focused local pattern scan covered tracked files, the employee regression utility, 51 reachable commits and 305 distinct Git blobs, and 14 existing build files. No privileged Supabase key, service-role JWT or hardcoded password was identified. The local client bundle contained a public publishable key. Only the blank `.env.example` template was tracked. This inspection does not verify the deployed bundle or Netlify configuration.
+
+## Phase 08.2D — Hosted indexes and production security review
+
+**15 December 2026 · Operator-confirmed.** PR #11 remained the live Netlify deployment. The remaining credit balance was 180 at inspection.
+
+### Hosted migration comparison
+
+All three reported public indexes match `supabase/migrations/20261212224023_create_application_schema.sql` lines 45–47.
+
+| Public index | Table | Hosted definition | Result |
+| --- | --- | --- | --- |
+| `profiles_department_id_idx` | `profiles` | btree (department_id) | PASS |
+| `use_cases_department_id_idx` | `use_cases` | btree (department_id) | PASS |
+| `use_cases_user_created_at_idx` | `use_cases` | btree (user_id, created_at DESC) | PASS |
+
+The comparison used the operator’s saved production SQL results from 15 December 2026. Each result below covers the supplied definitions and effective permissions.
+
+| Repository migration | Hosted evidence and comparison | Result |
+| --- | --- | --- |
+| `20261212224023_create_application_schema.sql` | Q1, Q8–9, Q13. All three tables owned by postgres with RLS enabled and unforced. All 18 column types, defaults and nullability settings, 16 constraints and three indexes match. Auth deletion cascades to profiles, the other three foreign keys restrict deletion, and weekly hours must be finite and non-negative. | PASS |
+| `20261212224246_seed_departments.sql` | Q10. Finance, HR, IT, Marketing and Sales each occur once. | PASS |
+| `20261212224609_create_security_functions.sql` | Q5–6. All four bodies match. All have postgres ownership and empty search paths. Profile creation forces employee and manager lookup uses the stored role. Both use definer rights. Manager lookup is stable with row security off. The field guard and timestamp function use invoker rights. | PASS |
+| `20261212225131_create_application_triggers.sql` | Q7. Three enabled row triggers match their tables, events, timing and functions. Profile creation follows Auth insertion. The use-case guard precedes timestamp assignment on update. | PASS |
+| `20261212225739_configure_access_policies.sql` | Q2–5. Six permissive policy predicates and role scopes match, including both UPDATE conditions and owner-only DELETE. All 24 table and 72 column privilege flags match. Anonymous execution is denied on all four functions. Only `is_manager` allows authenticated execution. | PASS |
+
+PostgreSQL aliases, casts, array forms of membership checks, implicit invoker rights and default btree syntax preserve the intended semantics. Q11 found no migration history table, consistent with manual SQL Editor execution.
+
+**Scope limits.** The policy export omitted separate table and command columns, so those bindings rely on the policy descriptions and runtime evidence. The supplied rows do not independently establish all schema ACLs, other roles’ privileges, unrelated objects or historical execution order. This is a semantic comparison of the inspected objects, not a byte-level or exhaustive database comparison.
+
+### SEC17 — Targeted production exposure review
+
+Netlify listed only `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as application variables. The operator confirmed the intended project URL and a public publishable key. No additional privileged credential or test password variables were listed.
+
+| Chrome Incognito DevTools global search | Loaded production sources |
+| --- | --- |
+| `sb_secret_` | Key-type validation reference only |
+| `service_role` | No matches reported |
+| `SUPABASE_SERVICE_ROLE_KEY` | No matches reported |
+| `BEGIN PRIVATE KEY` | No matches reported |
+| `sb_publishable_` | Expected public key and validation references |
+
+No privileged credential exposure was detected within the inspected sources. This targeted pattern search cannot exclude secrets in unloaded assets, encoded values or unrecognized formats.
+
+### Phase 08.2 closure
+
+**Closed within the planned security scope.** No material discrepancy or confirmed application security defect was found. The 35/35 hosted runtime passes, 4/4 submission removals, separate SEC11-F account and profile cleanup, and targeted local and production SEC17 reviews support closure. The three earlier inconclusive identity attempts remain recorded separately.
+
+Phase 08.3 authentication and session regression is next. Functional and accessibility regression remain separate Phase 08 work. Phase 09 retains final Academy acceptance including AC09 against the final sample data.
+
+## Phase 08.3A — Production route and account regression
+
+**15 December 2026 · Operator-confirmed hosted runtime PASS, 32/32.** The step ranges group individual observations. They do not add new formal test IDs.
+
+| Steps | Scope | Existing references | Production result |
+| --- | --- | --- | --- |
+| A01–A03 | Signed-out entry, public and protected routes | ROUTE-M01, ROUTE-M09 | 7/7 PASS |
+| A04–A09 | Employee login, refresh, permissions and logout | AUTH-M01, AUTH-M06, ROUTE-M02, ROUTE-M04, ROUTE-M09 | 8/8 PASS |
+| A10–A16 | Manager login, owner list, Review, Analytics, history and logout | ROUTE-M03, ROUTE-M04, ROUTE-M09, FV06–FV09 | 9/9 PASS |
+| A17–A20 | Direct access after logout and switching back to employee | ROUTE-M01, ROUTE-M02, ROUTE-M04, AUTH-M06 | 8/8 PASS |
+
+The operator confirmed that browser history after the manager-to-employee switch did not restore unauthorized content. No authentication defect was reported. This run covers the planned direct-entry and refresh workflow for /login, /register, /use-cases, /manager/review and /manager/analytics. It does not establish throttled duplicate actions, every possible logout origin or same-user session replacement.
+
+## Phase 08.3–08.4 — Focused local regression
+
+**15 December 2026 · Local headless Chrome with offline simulation.** A temporary Vite fixture outside the repository rendered the real React routes, provider, guards, forms, data access and styles. An in-memory Supabase substitute supplied synthetic sessions, delayed responses and records. Browser connections to hosted services were blocked. Results below are assertion counts from the final runs. They overlap formal test cases and exclude setup retries.
+
+| Run | Evidence | Result |
+| --- | --- | --- |
+| Authentication and lifecycle | AUTH-M02–04, AUTH-M06–07, ROUTE-M05, LIFE-M03, CRUD-SESSION-01, MR-R06. Login validation and focus, duplicate suppression, network and rate-limit errors, retry, failed logout, profile failures and recovery, delayed keyboard sign-out, late responses, draft isolation, replacement, manager gating, demotion and expired-session input. | Local browser PASS 32/32 |
+| Functional and accessibility | AUTH-M08, CRUD-UI-01, TC-CRUD-015, UC-MR-001, AC03–AC09. Form validation, department failure and retry across all four consumers, zero and fractional hours, owner scoping, read-only retry after save, delete confirmation and focus, combined filters, review payload and feedback, dashboard recovery, layout and accessible names. | Local browser PASS 76/76 |
+| Additional transitions | AUTH-M08, LIFE-S03–04, LIFE-S09–11, LIFE-S14, CRUD-SESSION-01, MR-CONC-01 and AC09. Signup messages with and without session, pending owner read across logout, shared draft through renewal, identical event replay, failed background verification, review retry, logout clearing filters and draft, stale review, no eligible submissions, zero savings and unsupported role. | Local browser PASS 17/17 |
+
+- **Offline simulation PASS.** Same-user replacement used a new synthetic session identifier without an intervening logout. The editor disappeared and did not return after authorization. A separate logout and login cleared the unsaved review. Simulated token rotation retained the authorized draft while withholding manager navigation and manager content. Obsolete profile, owner and Analytics responses did not restore protected content.
+- **Accessibility scope.** Login, registration, owner list, create form, review list, review editor and Analytics were checked at 320, 375, 768, 960 and 1440 CSS pixels. Checks covered page overflow, form labels and description references where present. Chrome accessibility-tree checks sampled nonempty control names at desktop width. Keyboard checks included Tab focus, Enter on delayed recovery, Escape and mobile menu focus restoration. At 320px the review table scrolls internally and Tab brought the Review action into view.
+- **Harness corrections.** Initial attempts were inconclusive where a synthetic key event failed to activate Enter, a viewport check incorrectly included offscreen cells inside the scrollable table, or a selector matched a recovery heading instead of a draft input. Corrected checks passed without application changes. No confirmed application FAIL in these runs.
+- **Technical PASS.** Node retrieval 13/13 and metrics 35/35, Oxlint, TypeScript project build, production build and Git whitespace checks. The existing Vite warning remains (521.74 kB JavaScript chunk).
+- **Historical evidence reused.** Phase 04 CRUD acceptance, Phase 05 hosted review and concurrency, Phase 07 dashboard accuracy, Safari and 200% zoom, Phase 08.2 security and cleanup. No hosted mutation suite was repeated.
+
+### Remaining evidence
+
+- **LIFE-M02 PARTIAL.** Natural hosted renewal and manager gating at renewal remain unobserved. The five-minute profile check is separate.
+- **MR-R06 PARTIAL.** Hosted replacement within an active session is NOT RUN. Independent logins and logout-mediated switching cannot establish this behavior. Single-session enforcement is disabled.
+- **PARTIAL browser coverage.** Real network failure handling, pending reads during hosted account switches, password-manager behavior, CRUD Safari fallback and comprehensive assistive technology remain outside the new evidence. No dedicated accessibility scanner was installed. Phase 09 retains the complete private-window Academy checklist and final dataset accuracy check.
+
+## Phase 08.6 — Scoped QA closure
+
+**15 December 2026 · Phase 08 complete within the accepted release scope.** Phase 08.5 defect resolution was not required. No confirmed application defect required correction in this regression. Earlier fixed defects and historical suites remain recorded separately.
+
+| Evidence | Accepted result |
+| --- | --- |
+| Hosted Supabase runtime | 35/35 PASS. Four of four synthetic submissions removed. SEC11-F account and profile cleanup passed separately. |
+| Saved production SQL and targeted SEC17 inspection | 5/5 migrations semantically consistent within inspected scope. No privileged credential detected within the local and production inspection limits. |
+| Operator-confirmed production authentication and routing | 32/32 PASS including account switching, history and ROUTE-M09. |
+| Local headless Chrome with simulated Auth and data | 125/125 PASS (32 + 76 + 17). |
+| Offline Node analytics | 48/48 PASS (13 retrieval + 35 aggregation). |
+| Recorded technical checks | Oxlint, TypeScript, production build and Git whitespace PASS. |
+
+The 173/173 automated assertions comprise local Chrome and offline Node only. Overlapping assertions are not independent Academy criteria. Earlier inconclusive identity attempts and harness corrections remain in the execution history.
+
+**Accepted limitations.** LIFE-M02 remains PARTIAL. MR-R06 passed with simulated replacement only. CRUD-SESSION-01 passed in local Chrome, with the hosted delayed-request scenario unverified. Comprehensive Safari CRUD, screen-reader and password-manager testing remain outstanding. Accessibility is partially verified, with no WCAG conformance claim. The existing Vite chunk warning is non-blocking. Earlier limits on batch consistency, department pagination, numeric precision, generic errors, focus restoration and other [recorded findings](bug-reports.md) remain accepted.
+
+**Reusable hosted regression.** `scripts/test-employee-security.mjs` requires an authorized hosted target, public publishable key and two controlled employees. It makes real writes after explicit confirmation. Use an interactive terminal with hidden input, verify cleanup and reconcile uncertain results before retrying. Never run against grading accounts.
+
+**Phase 09 pending.** Verify the final synthetic dataset, dedicated demo access, published revision and all eleven Academy criteria in a private production window. Repeat AC09 against the final data. This closure does not establish final submission acceptance.

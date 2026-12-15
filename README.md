@@ -4,7 +4,7 @@ AI Use-Case Tracker is a Brainster AI Implementers Academy project. Its goal is 
 
 ## Current status
 
-**Phase 07 — Analytics Dashboard is complete.** PR #11 merged at `8e8fedf` and Netlify published the dashboard. Phase 08 — QA & Security Testing is next.
+**Phase 07 — Analytics Dashboard is complete.** PR #11 merged at `8e8fedf` and Netlify published the dashboard. [Phase 08 QA](docs/qa/test-execution.md#phase-086--scoped-qa-closure) closed within its verified scope. Phase 09 demo preparation and final Academy acceptance remain pending.
 
 **Phase 01 — Database & Security** is complete. PR #2 merged into `main` at `c8a5cb7`, completing Task 01.11.
 
@@ -39,7 +39,7 @@ AuthProvider resolves the session and matching database profile before protected
 
 Profile errors offer refresh and sign-out. Unknown paths show a recovery link. Database policies and triggers continue to enforce authorization. The Netlify rewrite in `public/_redirects` supports direct entry. Task 02.5 implementation and [current acceptance](docs/qa/test-execution.md#task-025-routing-and-layout) are complete.
 
-On 13 December 2026 the owner passed 41 routing checks and 14 post-fix retests in Chrome Incognito against hosted Supabase. BUG-AUTH-002 is closed for the reported flicker. Phase 08 retains natural hosted token renewal and manager-page gating (LIFE-M02), failure recovery, extended accessibility and network checks, and direct API regression. Phase 08 also retains full direct-entry and refresh coverage across all five routes (ROUTE-M09).
+On 13 December 2026 the owner passed 41 routing checks and 14 post-fix retests in Chrome Incognito against hosted Supabase. BUG-AUTH-002 is closed for the reported flicker. Phase 08.3A covered production direct entry and refresh across all five named routes (ROUTE-M09). Natural hosted renewal and manager gating at renewal (LIFE-M02) remain partially verified.
 
 ### Authentication lifecycle
 
