@@ -1,3 +1,4 @@
+import type { Department } from '../../lib/departments'
 import type { Status } from '../use-cases/useCases'
 import type { AnalyticsRow } from './analytics'
 
@@ -16,4 +17,33 @@ export function countByStatus(rows: readonly AnalyticsRow[]): Record<Status, num
   const counts: Record<Status, number> = { Idea: 0, Testing: 0, 'In use': 0, Rejected: 0 }
   for (const row of rows) counts[row.status] += 1
   return counts
+}
+
+const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i
+
+export function hoursByDepartment(rows: readonly AnalyticsRow[], departments: readonly Department[]) {
+  const groups = new Map<string, Department & { hours: number }>()
+  const names = new Set<string>()
+  for (const department of departments) {
+    if (!department) throw new Error('Missing department.')
+    const { id, name } = department
+    if (typeof id !== 'string' || !uuid.test(id) || groups.has(id.toLowerCase()) ||
+        typeof name !== 'string' || !name.trim() || names.has(name.trim())) {
+      throw new Error('Invalid department mapping.')
+    }
+    groups.set(id.toLowerCase(), { id, name, hours: 0 })
+    names.add(name.trim())
+  }
+
+  for (const row of rows) {
+    // Check every submission reference, even when its savings are excluded.
+    const group = typeof row.department_id === 'string' && groups.get(row.department_id.toLowerCase())
+    if (!group) throw new Error('Unknown submission department.')
+    if (row.status !== 'In use') continue
+    group.hours += row.hours_saved_per_week
+    if (!Number.isFinite(group.hours)) throw new Error('Invalid department hours total.')
+  }
+
+  return [...groups.values()].sort((a, b) =>
+    a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id, 'en'))
 }

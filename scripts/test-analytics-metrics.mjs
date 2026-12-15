@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { countByStatus, totalWeeklyHours } from '../src/features/analytics/metrics.ts'
+import { countByStatus, hoursByDepartment, totalWeeklyHours } from '../src/features/analytics/metrics.ts'
 
 function row(index, status, hours, ai_tool = 'Claude') {
   return {
@@ -73,4 +73,62 @@ test('AN-M15 counts reconcile to submission count', () => {
     const counts = Object.values(countByStatus(rows))
     assert.equal(counts.reduce((sum, count) => sum + count, 0), rows.length)
   }
+})
+
+const finance = { id: mixed[0].department_id, name: 'Finance' }
+const sales = { id: 'bbbbbbbb-0000-4000-8000-000000000002', name: 'Sales' }
+const hr = { id: 'bbbbbbbb-0000-4000-8000-000000000003', name: 'HR' }
+const departments = [sales, hr, finance]
+const assigned = mixed.map((item, i) => ({
+  ...item, department_id: [3, 6].includes(i) ? sales.id : finance.id,
+}))
+
+test('AN-M16 sum multiple submissions in one department', () => {
+  assert.deepEqual(hoursByDepartment(mixed, [finance]), [{ ...finance, hours: 7.75 }])
+})
+test('AN-M17 group by submission ID mapping across departments', () => {
+  // Finance: 2.5 + 0.5 + 0. Sales: 3.25 + 1.5. HR: no submissions.
+  assert.deepEqual(hoursByDepartment(assigned, departments), [
+    { ...finance, hours: 3 }, { ...hr, hours: 0 }, { ...sales, hours: 4.75 },
+  ])
+})
+test('AN-M18 exclude Idea, Testing and Rejected', () => {
+  assert.deepEqual(hoursByDepartment([mixed[1], mixed[2], mixed[4]], [finance]),
+    [{ ...finance, hours: 0 }])
+})
+test('AN-M19 retain departments with no rows', () => {
+  assert.deepEqual(hoursByDepartment([], [hr, finance]), [{ ...finance, hours: 0 }, { ...hr, hours: 0 }])
+  assert.deepEqual(hoursByDepartment([], []), [])
+})
+test('AN-M20 zero and small fractions', () => {
+  assert.equal(hoursByDepartment([mixed[7], row(9, 'In use', 0.001)], [finance])[0].hours, 0.001)
+})
+test('AN-M21 missing mappings even for excluded submissions', () => {
+  for (const item of [mixed[0], mixed[1]]) {
+    assert.throws(() => hoursByDepartment([item], [hr]), /Unknown submission department/)
+  }
+})
+test('AN-M22 malformed or inconsistent directory', () => {
+  for (const bad of [null, { ...hr, id: 'bad' }, { ...hr, name: ' ' },
+    { ...hr, id: finance.id.toUpperCase() }, { ...hr, name: finance.name }]) {
+    assert.throws(() => hoursByDepartment([], [finance, bad]), /department/)
+  }
+})
+test('AN-M23 department overflow', () => {
+  const rows = [1, 2].map(i => row(i, 'In use', Number.MAX_VALUE))
+  assert.throws(() => hoursByDepartment(rows, [finance]), /Invalid department hours total/)
+})
+test('AN-M24 frozen inputs and deterministic ordering', () => {
+  const freeze = items => Object.freeze(structuredClone(items).map(Object.freeze))
+  assert.deepEqual(hoursByDepartment(freeze(assigned), freeze(departments)),
+    hoursByDepartment(assigned.toReversed(), departments.toReversed()))
+})
+test('AN-M25 reconcile grouped and overall savings', () => {
+  const rows = [row(1, 'In use', 0.1), { ...row(2, 'In use', 0.2), department_id: sales.id },
+    row(3, 'In use', 0.3)]
+  const sum = hoursByDepartment(rows, departments).reduce((n, group) => n + group.hours, 0)
+  // Allow one scaled epsilon per addition in each of the two summation orders.
+  const tolerance = 2 * rows.length * Number.EPSILON
+  assert.ok(Math.abs(sum - 0.6) <= tolerance)
+  assert.ok(Math.abs(sum - totalWeeklyHours(rows)) <= tolerance)
 })

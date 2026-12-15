@@ -607,3 +607,20 @@ Explicitly invoked `$add-dashboard-metric` on `feature/dashboard` after `668daf2
 The owner reported that the dashboard screenshot showed **9.25 hours** saved per week across three submissions (Idea 0, Testing 1, In use 2, Rejected 0). Only the two In use submissions contributed to savings.
 
 Manual accessibility checks, real session transitions, production verification and full dashboard accuracy remain pending. Existing snapshot and numeric precision limitations apply. AC09 remains **Not Executed**.
+
+## Phase 07.5 — Weekly hours saved by department
+
+Explicitly invoked `$add-dashboard-metric` after `12d9bbc`. The Analytics page reads the existing shared dataset and calls `getDepartments` with an opt-in exact count. A missing or mismatched count fails the read. All three metrics appear together only after successful validation. `hoursByDepartment` checks every submission mapping, groups by submission department UUID, sums only In use hours and includes zero-saving departments in name order.
+
+| Offline verification | Result |
+| --- | --- |
+| `node scripts/test-analytics-metrics.mjs` | 25/25 passed. AN-M01–15 regression and AN-M16–25 same-department addition, grouping, exclusions, empty and zero categories, fractions, missing and inconsistent references, overflow, frozen inputs and ordering, and reconciliation. Expected Finance 3 + HR 0 + Sales 4.75 = 7.75 hours. The sub-unit decimal fixture allowed one epsilon per input in each summation order. |
+| `node scripts/test-analytics-retrieval.mjs` | AN-D01–13 passed 13/13. |
+| Temporary headless Chrome fixture with real routes and department helper, mocked auth, analytics rows and Supabase responses | 17/17 assertions passed. Employee denial, Strict Mode and exact count, delayed response, failed read, truncated list, missing count, unresolved mapping, retry, table semantics, 320px reflow, empty, ineligible, zero, cancellation, stale response and tiny hours, sibling cancellation and access loss. |
+| Lint and production build including TypeScript | Passed with the existing Vite size warning (519.54 kB minified chunk). |
+
+**Product-owner manual verification — 7/7 passed.** All five departments appeared. Savings matched Manager Review, departments without eligible submissions showed zero, and the breakdown reconciled to the dashboard total. Reopening Analytics reflected a status change. Refresh and mobile presentation worked. The total savings and status counts remained correct.
+
+The owner observed Finance 7.25 hours, HR 0 hours, IT 0 hours, Marketing 0 hours and Sales 2 hours. These sum to **9.25 hours per week**, matching the displayed total.
+
+Department pagination is unavailable. A capped list triggers an error with Retry. Separate reads do not guarantee a transactional snapshot. JavaScript precision limits remain. Accessibility, real-session lifecycle, shared-helper regression in Registration, Employee CRUD and Manager Review, and production checks remain pending. AC09 remains **Not Executed**.

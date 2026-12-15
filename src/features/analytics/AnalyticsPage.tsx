@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
+import { getDepartments } from '../../lib/departments'
 import PageTitle from '../../components/PageTitle'
 import { listAnalyticsRows } from './analytics'
 import { statuses } from '../use-cases/useCases'
-import { countByStatus, totalWeeklyHours } from './metrics'
+import { countByStatus, hoursByDepartment, totalWeeklyHours } from './metrics'
 import './analytics.css'
 
 type Result = 'loading' | 'error' | {
   total: number
+  departments: ReturnType<typeof hoursByDepartment>
   counts: ReturnType<typeof countByStatus>
 }
 
@@ -25,12 +27,21 @@ export default function AnalyticsPage() {
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
-    listAnalyticsRows(signal).then(rows => {
+    Promise.all([
+      listAnalyticsRows(signal),
+      getDepartments(signal, { requireComplete: true }),
+    ]).then(([rows, departments]) => {
       if (signal.aborted) return
-      // Publish both metrics together only after the complete read succeeds.
-      setResult({ total: totalWeeklyHours(rows), counts: countByStatus(rows) })
+      // Publish all three results together only after validating both reads.
+      setResult({
+        total: totalWeeklyHours(rows),
+        counts: countByStatus(rows),
+        departments: hoursByDepartment(rows, departments),
+      })
     }).catch(() => {
-      if (!signal.aborted) setResult('error')
+      if (signal.aborted) return
+      controller.abort() // Stop the other read if it is still pending.
+      setResult('error')
     })
     return () => controller.abort()
   }, [attempt])
@@ -72,6 +83,25 @@ export default function AnalyticsPage() {
                 <td>{metrics.counts[status]}</td>
               </tr>
             ))}
+          </tbody>
+        </table>
+      )}
+      {metrics && (
+        <table className="department-savings">
+          <caption>Weekly hours saved by department</caption>
+          <thead>
+            <tr><th scope="col">Department</th><th scope="col">Hours (In use only)</th></tr>
+          </thead>
+          <tbody>
+            {metrics.departments.map(({ id, name, hours }) => (
+              <tr key={id}>
+                <th scope="row">{name}</th>
+                <td>{formatHours(hours)}</td>
+              </tr>
+            ))}
+            {!metrics.departments.length && (
+              <tr><td colSpan={2}>No departments available.</td></tr>
+            )}
           </tbody>
         </table>
       )}
