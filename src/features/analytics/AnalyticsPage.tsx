@@ -6,7 +6,7 @@ import { statuses } from '../use-cases/useCases'
 import { countByStatus, countByTool, hoursByDepartment, totalWeeklyHours } from './metrics'
 import './analytics.css'
 
-type Result = 'loading' | 'error' | {
+type Metrics = {
   total: number
   departments: ReturnType<typeof hoursByDepartment>
   counts: ReturnType<typeof countByStatus>
@@ -15,14 +15,13 @@ type Result = 'loading' | 'error' | {
 
 const hours = new Intl.NumberFormat('en', { maximumFractionDigits: 2 })
 
-function formatHours(total: number) {
-  if (total > 0 && total < 0.01) return 'Less than 0.01 hours'
-  const value = hours.format(total)
-  return value + (value === '1' ? ' hour' : ' hours')
+function hourParts(total: number) {
+  const value = total > 0 && total < 0.01 ? 'Less than 0.01' : hours.format(total)
+  return { value, unit: value === '1' ? 'hour' : 'hours' }
 }
 
 export default function AnalyticsPage() {
-  const [result, setResult] = useState<Result>('loading')
+  const [result, setResult] = useState<'loading' | 'error' | Metrics>('loading')
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
@@ -53,14 +52,9 @@ export default function AnalyticsPage() {
     <section className="analytics">
       <PageTitle title="Analytics" />
       <h1>Analytics</h1>
-      <h2>Total weekly hours saved</h2>
       <div role="status" aria-atomic="true">
         {result === 'loading' && 'Loading analytics…'}
-        {metrics && (metrics.counts['In use'] > 0
-          ? <strong>{formatHours(metrics.total)}</strong>
-          : statuses.some(status => metrics.counts[status] > 0)
-            ? 'No submissions are marked “In use” yet.'
-            : 'No use cases submitted yet.')}
+        {metrics && <span className="sr-only">Analytics loaded.</span>}
       </div>
       {result === 'error' && (
         <>
@@ -71,63 +65,125 @@ export default function AnalyticsPage() {
           }}>Retry</button>
         </>
       )}
-      <p>Only submissions marked “In use” contribute to weekly savings.</p>
-      {metrics && (
-        <table>
-          <caption>Use cases per status</caption>
-          <thead>
-            <tr><th scope="col">Status</th><th scope="col">Submissions</th></tr>
-          </thead>
-          <tbody>
+      {metrics && <Dashboard metrics={metrics} />}
+    </section>
+  )
+}
+
+function Dashboard({ metrics }: { metrics: Metrics }) {
+  const { counts, total, departments, tools } = metrics
+  const submissions = statuses.reduce((sum, status) => sum + counts[status], 0)
+  // Use submission counts as SVG path units to avoid rounded percentages.
+  const segments = statuses.filter(status => counts[status] > 0).map((status, index, visible) => ({
+    status,
+    start: visible.slice(0, index).reduce((sum, key) => sum + counts[key], 0),
+  }))
+  const eligible = counts['In use']
+  const weekly = hourParts(total)
+
+  return (
+    <div className="analytics-grid">
+      <section className="weekly-savings">
+        <h2>Total weekly hours saved</h2>
+        {eligible ? (
+          <div className="weekly-value">
+            <strong>{weekly.value}</strong>
+            <span>{weekly.unit} per week</span>
+          </div>
+        ) : (
+          <strong>{submissions ? 'No submissions are marked “In use” yet.' : 'No use cases submitted yet.'}</strong>
+        )}
+        <div className="weekly-note">
+          {eligible ? `Based on ${eligible.toLocaleString('en')} ${eligible === 1 ? 'submission' : 'submissions'} marked “In use”.`
+            : 'Only submissions marked “In use” contribute to savings.'}
+        </div>
+      </section>
+
+      <section className="status-summary">
+        <h2>Use cases per status</h2>
+        <div className="status-breakdown">
+          <div className="status-ring">
+            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              {!submissions && <circle cx="50" cy="50" r="42" stroke="var(--color-divider)" />}
+              {segments.map(({ status, start }) => (
+                <circle key={status} data-status={status} cx="50" cy="50" r="42"
+                  pathLength={submissions} stroke="currentColor"
+                  strokeDasharray={`${counts[status]} ${submissions}`} strokeDashoffset={-start} />
+              ))}
+              {/* Separate dark neighbors only when the line cannot obscure a small segment. */}
+              {segments.length > 1 && segments.every(({ status }) => counts[status] / submissions > 0.01) &&
+                segments.map(({ status, start }) => (
+                  <line key={status} x1="86" x2="98" y1="50" y2="50" stroke="white"
+                    strokeWidth="1" transform={`rotate(${start / submissions * 360} 50 50)`} />
+                ))}
+            </svg>
+            <div>
+              <strong className={submissions >= 10000 ? 'large-count' : undefined}>
+                {submissions.toLocaleString('en')}
+              </strong>{' '}
+              {submissions === 1 ? 'submission' : 'submissions'}
+            </div>
+          </div>
+          <dl>
             {statuses.map(status => (
-              <tr key={status}>
-                <th scope="row">{status}</th>
-                <td>{metrics.counts[status]}</td>
-              </tr>
+              <div key={status}>
+                <dt data-status={status}>{status}</dt>
+                <dd>{counts[status].toLocaleString('en')}</dd>
+              </div>
             ))}
-          </tbody>
-        </table>
+          </dl>
+        </div>
+      </section>
+
+      <Comparison title="Savings by department" note="Hours per week · In use only"
+        rows={departments.map(({ id, name, hours }) => ({ id, name, value: hours }))}
+        unit="hours" />
+      <Comparison title="Most used AI tools" note="Submissions · All statuses"
+        rows={tools.map(({ tool, count }) => ({ id: tool, name: tool, value: count }))}
+        unit="submissions" />
+    </div>
+  )
+}
+
+type ComparisonProps = {
+  title: string
+  note: string
+  rows: { id: string; name: string; value: number }[]
+  unit: 'hours' | 'submissions'
+}
+
+function formattedHours(total: number) {
+  const { value, unit } = hourParts(total)
+  return value + ' ' + unit
+}
+
+function Comparison({ title, note, rows, unit }: ComparisonProps) {
+  // Each panel has its own zero baseline and scale. Keep labels independent of bar width.
+  const maximum = rows.reduce((max, row) => Math.max(max, row.value), 0)
+  return (
+    <section className="analytics-comparison" data-unit={unit}>
+      <h2>{title}</h2>
+      <div className="comparison-note">{note}</div>
+      {!rows.length ? <p>No departments available.</p> : (
+        <dl>
+          {rows.map(({ id, name, value }) => (
+            <div key={id}>
+              <dt>{name}</dt>
+              <dd>
+                {unit === 'hours' ? formattedHours(value) : value.toLocaleString('en')}
+                <span aria-hidden="true" className="comparison-track">
+                  <span style={{ width: maximum ? `${value / maximum * 100}%` : '0%' }} />
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       )}
-      {metrics && (
-        <table className="department-savings">
-          <caption>Weekly hours saved by department</caption>
-          <thead>
-            <tr><th scope="col">Department</th><th scope="col">Hours (In use only)</th></tr>
-          </thead>
-          <tbody>
-            {metrics.departments.map(({ id, name, hours }) => (
-              <tr key={id}>
-                <th scope="row">{name}</th>
-                <td>{formatHours(hours)}</td>
-              </tr>
-            ))}
-            {!metrics.departments.length && (
-              <tr><td colSpan={2}>No departments available.</td></tr>
-            )}
-          </tbody>
-        </table>
-      )}
-      {metrics && (
-        <table>
-          <caption>
-            Most used AI tools
-            <span className="tool-count-note">
-              Each submission counts once, across all statuses. Counts do not measure usage frequency or unique employees.
-            </span>
-          </caption>
-          <thead>
-            <tr><th scope="col">AI tool</th><th scope="col">Submissions</th></tr>
-          </thead>
-          <tbody>
-            {metrics.tools.map(({ tool, count }) => (
-              <tr key={tool}>
-                <th scope="row">{tool}</th>
-                <td>{count}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      <div className="comparison-footnote">
+        {unit === 'hours'
+          ? 'Savings are grouped by the department selected on each submission.'
+          : 'Counts submitted use cases, not usage frequency or unique employees.'}
+      </div>
     </section>
   )
 }

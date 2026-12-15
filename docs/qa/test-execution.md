@@ -652,3 +652,33 @@ Explicitly invoked `$add-dashboard-metric` after `ad9fb83`. In `src/features/ana
 The owner observed ChatGPT 1, Copilot 1, Gemini 1, Claude 0 and Other 0. The dashboard showed **3 submissions** and **9.25 hours saved per week**.
 
 Department pagination remains unavailable. Separate reads lack snapshot isolation, and JavaScript numeric precision limits apply. Accessibility, real-session lifecycle, shared-helper regression and production verification remain pending. AC09 remains **Not Executed**.
+
+## Phase 07.7.2 — Hybrid Analytics Dashboard
+
+Applied the explicitly requested project-local design instructions in separate passes. `$unslop` guided the single forest savings focal point, aligned comparisons and restrained color use. `$impeccable` guided container-aware layout, legibility, accessible labels and recovery states using the local reference workflow. No skill scripts or external design services ran.
+
+`AnalyticsPage.tsx` and `analytics.css` present the existing results in a responsive grid. The decorative SVG uses submission counts as path units with a permanent text legend. Department and tool bars scale independently to their own maximum. Zero values have no fill. The request effect, calculations, authorization and application shell are unchanged.
+
+| Offline verification | Result |
+| --- | --- |
+| Retrieval and metrics scripts | AN-D01–13 passed 13/13. AN-M01–35 passed 35/35. |
+| Temporary headless Chrome fixture on the actual route with mocked identity and reads | Verified Strict Mode loading, delayed response, no partial output, error, Retry focus and recovery, cancellation, stale response, employee denial and access loss. |
+| Synthetic data | Checked 3 submissions with 9.25 hours, 1,200 with 1,248.5 hours, donut and bar proportions, empty ring and zero bars, no eligible rows, eligible zero, tiny fractions, long names, large savings and a 125,000 count display stress case. |
+| Responsive geometry | No horizontal overflow at 1440, 1366, 1280, 1024, 960, 959, 768, 440, 375 and 320 CSS px. At 1440 the lower panels measured 526px each plus a 24px gap across 1,076px. Both 959 and 960 retained equal columns. Narrow stacked panels used the full content width. |
+| Visual inspection | Reviewed desktop, 960px, mobile and high-contrast screenshots. Verified reflow at 200% root text size in a 1280px frame. Cream on forest 6.78:1, burgundy on cream 9.24:1. Numeric equivalents remain available without graphics. |
+| Lint, TypeScript and production build | Passed. Vite reported the existing chunk-size warning at 521.67 kB. |
+
+Existing shared-helper, department pagination, snapshot and precision limitations remain. See the desktop acceptance record below for the scope of manual verification.
+
+### Phase 07.7.2 — Lower panel alignment
+
+Applied Unslop spacing and Impeccable layout guidance in separate passes. Removed the start-alignment override, used grid stretch and shared subgrid rows for two-column comparisons, unified bar thickness at 8px and added aligned explanatory footers. Stacked panels size independently.
+
+- Inspected synthetic Chrome screenshots at 1440px, 1366px, 768px and 375px. At 1366×768 the notes are below the fold and reachable by scrolling.
+- Measured equal widths and heights, full workspace use, matching heading, subtitle, standard row, bar and footer positions at 1440, 1366, 1280, 1024, 960, 959 and 768px. Verified natural stacking at 440, 375 and 320px. No horizontal overflow observed.
+- At 1280px both panels grew from 438px to 506px with long labels and to 640px with nine departments. At 375px the longer list grew independently. Mocked loading, empty, error, retry, cancellation, stale results and authorization checks passed.
+- Retrieval 13/13 and metrics 35/35 passed. Lint, TypeScript, production build and whitespace checks passed. Vite retained its chunk warning (521.74 kB). Earlier limitations and pending manual checks still apply. AC09 remains **Not Executed**.
+
+**Product-owner desktop visual review — PASS.** The owner approved Concept C and the alignment refinement. The lower panels have equal widths and heights, use the full available workspace and align headings, subtitles, chart rows and footers. The weekly savings figure leads the visual hierarchy, followed by the status distribution and the two comparisons.
+
+Manual mobile and Safari review, accessibility checks including browser zoom and assistive technology, real-session behavior, hosted accuracy and production verification remain pending. AC09 remains **Not Executed**.
