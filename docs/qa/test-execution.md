@@ -932,6 +932,38 @@ The 173/173 automated assertions comprise local Chrome and offline Node only. Ov
 
 ## Phase 09 — Task 2 provisioning readiness
 
-- **Owner-confirmed hosted inventory** supersedes the Task 1 inventory gap. Eight profiles, no dedicated demo manager. Three commented cases across three departments. Meeting summaries (Testing, Marketing, ChatGPT, 2), Customer support automation (In use, Sales, Copilot, 2) and Automated monthly reports (In use, Finance, Gemini, 7.25). Weekly savings 9.25 hours. Owner reviewed problems and comments. Three personal profile labels still block public access.
+- **Owner-confirmed hosted inventory** supersedes the Task 1 inventory gap. Eight profiles, no dedicated demo manager. Three commented cases across three departments. Meeting summaries (Testing, Marketing, ChatGPT, 2), Customer support automation (In use, Sales, Copilot, 2) and Automated monthly reports (In use, Finance, Gemini, 7.25). Weekly savings 9.25 hours. Owner reviewed problems and comments. Three personal labels required anonymization at that point.
 - **Local only** — lint, TypeScript, production build and whitespace passed. Existing bundle warning retained. Task 1 Login code unchanged since the 19 offline checks. In-memory SQLite exercised the SQL fixture values and matching predicate with seven dataset assertions and four match assertions including incorrect author, changed status and missing comment. This does not validate PostgreSQL execution, Auth claims or hosted RLS.
-- **Pending** — [transaction and expected dashboard values](../../README.md#approved-dataset-plan--hosted-execution-pending), independent post-commit inventory, access review, demo manager creation and promotion, real credentials, final deployment and all eleven checks. Keep prior limitations. No hosted writes or new production acceptance results.
+- **Pending at preparation time** — [transaction and expected dashboard values](../../README.md#hosted-demo-dataset), independent post-commit inventory, access review, demo manager creation and promotion, real credentials, final deployment and all eleven checks. Keep prior limitations. No hosted writes or new production acceptance results.
+
+## Phase 09 — Hosted provisioning and manager access
+
+Owner-reported hosted results supersede the earlier preparation gaps. No hosted checks were repeated during documentation review.
+
+| Evidence | Confirmed outcome |
+| --- | --- |
+| Provisioning SQL | 12 cases, five represented departments, 15.25 weekly hours in use, 11 comments and three anonymized profiles. |
+| Production | Dedicated Academy Demo Manager registered through the app and promoted manually. Sign-in succeeded. Manager role, Manager Review and Analytics navigation visible. |
+| Public client, dedicated manager | PASS profiles 9, PASS use_cases 12, PASS departments 5. Each exact visible count matched the returned length. Every row had precisely the expected column names. The profile-name list matched the expected nine including all three aliases. |
+
+The inspected verifier checked the operator-supplied project reference, publishable key format, fresh login, Auth user ID and email, and exactly one matching manager profile. It found neither of the two original name strings nor an @ character in serialized responses. It attempted local sign-out in cleanup. The three PASS lines do not independently confirm sign-out, every field value, absence of all personal data, denial of peer Auth metadata, or other API paths.
+
+Repository migrations define three application tables and no application views. Only private.is_manager is granted to authenticated among the four private functions. It returns a boolean for the caller. Phase 08 recorded public and graphql_public exposure.
+
+## Phase 09 — Release readiness
+
+| Scope | Evidence |
+| --- | --- |
+| Hosted Auth | The existing demo account moved to a neutral address. Old-address login returned `invalid_credentials`. Updating only the stale email metadata preserved the UUID, password, profile and manager role. A fresh login, session user, getUser response and decoded JWT payload contained no previous address. Previously issued tokens may retain old claims until expiry. |
+| Hosted Data API after cleanup | PASS profiles 9, use_cases 12 and departments 5. No session cleanup warning. |
+| Owner-reviewed hosted catalog | The only returned functions were `auth.email()`, `auth.jwt()`, `auth.role()`, `auth.uid()`, `graphql_public.graphql()` and `private.is_manager()`. Only public.departments, public.profiles and public.use_cases were returned as relations, all with RLS enabled. No unexpected objects within the inspected scope. This inventory does not establish direct HTTP exposure of every function or exhaustive privacy coverage. |
+| Owner local browser with hosted data | PASS neutral credential display, demo manager login, Analytics access and all four metrics. The 12 submissions yielded 15.25 weekly hours. |
+| Owner Netlify configuration | Both public demo variables added without secret flags. Existing Supabase variables preserved. 165 credits reported. No manual deployment. PR #12 remained live at configuration time. |
+
+Local Analytics matched these pre-acceptance values.
+
+- Status counts — Idea 1, Testing 4, In use 6, Rejected 1.
+- Weekly hours — Finance 9.75, HR 0, IT 1.5, Marketing 0.75, Sales 3.25.
+- Tool submissions — ChatGPT 3, Copilot 3, Gemini 3, Claude 2, Other 1.
+
+**Final production acceptance pending.** Verify the merged SHA and run [AC01–AC11](../../PROJECT_ROADMAP.md#requirements-traceability-matrix) in isolated contexts. Recalculate AC09 with any grader changes and after approved cleanup. Keep the [Phase 08 limitations](#phase-086--scoped-qa-closure) in force.
