@@ -1,0 +1,29 @@
+.analytics { overflow-wrap: anywhere; }
+
+.analytics h2 {
+  margin-block: 24px 8px;
+  font: 650 1.25rem/1.4 var(--font-heading);
+}
+
+.analytics strong {
+  color: var(--color-secondary);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.analytics [role="alert"] { color: var(--color-primary); }
+
+.analytics button {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.analytics button:hover { background: var(--color-surface); }

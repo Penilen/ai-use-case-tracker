@@ -561,8 +561,8 @@ The [security cases](test-cases.md#phase-05-manager-review) compared persisted d
 | 06.2 Static validation | YAML parsed, name matched the directory, all eight workflow sections and four metric definitions were present, and Git allowed tracking. | PASS |
 | 06.3 Explicit invocation | Codex listed the repository skill and supplied its named instructions for `$add-dashboard-metric`. The read-only run produced a weekly savings plan with an independently calculated fixture expectation of 7.75 hours. No metric code ran or hosted data was queried. | PASS |
 | 06.4.1 Local commit | `425bbf5` tracked only `.agents/skills/add-dashboard-metric/SKILL.md`. The staged whitespace check passed. | PASS |
-| Repository integration | Verify the skill on synchronized `main` after PR merge. | Pending |
-| Phase 07 development use | Record the explicit invocation, implemented metric, change reference and actual verification results. AC09 requires separate live dashboard evaluation. | Not Executed |
+| Repository integration | PR #10 merged at `3d40572`. The skill was tracked on synchronized `main`. | PASS |
+| Phase 07 development use | Project owner reviewed the explicit invocation and first-metric implementation documented in Phase 07.3. | Verified |
 
 The dry run established explicit planning use only. Autocomplete interaction and implicit triggering were not tested.
 
@@ -572,4 +572,21 @@ Explicitly invoked `$add-dashboard-metric` to implement `listAnalyticsRows` in `
 
 `node scripts/test-analytics-retrieval.mjs` passed AN-D01–AN-D13 (13/13) against offline synthetic responses using the actual retrieval module. Checks covered the projection, ordering, exact counts, capped pagination, invalid data, failed reads and cancellation. No hosted data was queried. Separate batches cannot guarantee a transactional snapshot.
 
-First-metric skill usage verification and final Academy acceptance remain pending. AC09 remains **Not Executed**.
+At this checkpoint, first-metric use was still pending. See Phase 07.3 below. AC09 remains **Not Executed**.
+
+## Phase 07.3 — Total weekly hours saved
+
+Explicitly invoked `$add-dashboard-metric` from `.agents/skills/add-dashboard-metric/SKILL.md` during first-metric implementation on `feature/dashboard` after `c01a0c8`. This records actual development use following the Phase 06 planning exercise and Phase 07.2 retrieval work.
+
+- `src/features/analytics/metrics.ts` sums only **In use** weekly hours without rounding and rejects overflow.
+- `src/features/analytics/AnalyticsPage.tsx` and `analytics.css` reuse the complete validated dataset, cancel obsolete reads, distinguish empty and zero results, and format values only for display. `src/App.tsx` replaces the placeholder inside the existing manager guard.
+- `scripts/test-analytics-metrics.mjs` tests the production function with synthetic inputs. This entry in `docs/qa/test-execution.md` records the evidence.
+
+| Offline verification | Result |
+| --- | --- |
+| `node scripts/test-analytics-metrics.mjs` | AN-M01–09 passed 9/9. Mixed total 7.75 hours, empty, no eligible rows, eligible zero, fractions, large exclusions, reversed order, frozen inputs and overflow. |
+| `node scripts/test-analytics-retrieval.mjs` | AN-D01–13 passed 13/13 with mocked Supabase responses. |
+| Temporary headless Chrome fixture, actual App routes with mocked AuthContext and retrieval | 12/12 assertions passed. Employee denial, Strict Mode loading and cleanup, empty, ineligible, zero, tiny positive, 320px reflow for the tiny value, overflow, read failure, revalidation cancellation, retry with stale response and loss of manager access. |
+| Lint, TypeScript and production build | Passed. Vite warned about the 517.50 kB minified chunk. |
+
+Separate batches still lack snapshot isolation. JavaScript numeric precision limits remain. Hosted accuracy, real session transitions, manual keyboard and assistive technology checks remain pending. The project owner confirmed review of the implementation and actual skill usage evidence. No manual dashboard browser results were reported. AC09 remains **Not Executed**.

@@ -2,7 +2,7 @@
 
 **Academy submission deadline — extended to 17 December 2026. Exact submission time to be confirmed.** Prioritize mandatory Academy functionality, security and deployment. Defer CSS-001 semantic token consolidation until mandatory functionality is complete.
 
-**Phases 00–05 complete. Phase 06 — Custom Codex Skill is in progress.** The skill is committed locally. Its pull request and merge are pending.
+**Phases 00–06 complete. Phase 07 — Analytics Dashboard is in progress.**
 
 The numbered steps follow the Academy specification's suggested order. Checked items are complete. Unchecked items are pending.
 
@@ -125,14 +125,14 @@ Before using the Supabase CLI, reconcile its migration history with the hosted d
 - [x] 06.2 — Create `.agents/skills/add-dashboard-metric/SKILL.md` and validate its YAML, structure and Git eligibility.
 - [x] 06.3 — Explicitly invoke `$add-dashboard-metric` for a read-only weekly savings plan. See [verification evidence](docs/qa/test-execution.md#phase-06-custom-codex-skill).
 - [x] 06.4.1 — Commit the skill locally as `425bbf5`.
-- [ ] Open and merge the skill PR, then verify the skill on synchronized `main`.
+- [x] PR #10 merged. Verified the tracked skill on synchronized `main` at `3d40572`.
 
-The Academy requirement remains open until repository integration and actual Phase 07 development use are verified. Neither Impeccable nor Unslop fulfills it.
+The original skill was committed, integrated and used during Phase 07.3. The project owner reviewed the usage evidence. Neither Impeccable nor Unslop fulfills it.
 
 ### Phase 07 — Analytics Dashboard
 
-- [ ] Invoke `$add-dashboard-metric` during at least one metric implementation and record the metric, resulting changes and verification evidence.
-- [ ] Show total weekly hours saved, counting only use cases with status `In use`.
+- [x] Invoked `$add-dashboard-metric` to implement [total weekly hours saved](docs/qa/test-execution.md#phase-073--total-weekly-hours-saved).
+- [x] Implement total weekly hours saved for `In use` submissions. Offline checks passed. Hosted verification is pending.
 - [ ] Show the number of use cases per status.
 - [ ] Sum weekly hours by submission department for `In use` cases only.
 - [ ] Rank AI tools by submitted use cases across all statuses. Count submissions, not employees or usage events.
@@ -160,7 +160,7 @@ Source — Academy *AI Use-Case Tracker Project Spec*, “Submission and evaluat
 | AC06 | Demo manager logs in and sees all cases including the grader’s | Manager-wide listing deployed. Demo credentials and all-case visibility including the grader’s case remain pending (6, 7, 9). | Partial |
 | AC07 | Manager filters by status and department, changes status and adds a comment | Filters and review editing deployed and manually accepted (3, 7). | Not executed |
 | AC08 | Employee sees the updated status and comment on return | Manager-to-employee feedback deployed and manually verified (5, 7). | Not executed |
-| AC09 | Dashboard figures match the data | Skill committed locally. Integration, development use, dashboard figures and demo data verification remain pending (8, 9). | Not executed |
+| AC09 | Dashboard figures match the data | Skill integration and first-metric use verified. Full live dashboard accuracy against demo data remains pending (8, 9). | Not Executed |
 | AC10 | Refreshing any page avoids a server 404 | SPA fallback in `public/_redirects`. Production SPA refresh verified (4). | Passed |
 | AC11 | Footer links to the GitHub repository | Deployed footer link verified (9). | Passed |
 
